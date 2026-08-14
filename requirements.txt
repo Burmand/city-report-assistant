@@ -3,3 +3,6 @@ fastapi
 pytest
 httpx
 psycopg[binary]
+sqlalchemy
+alembic
+python-dotenv
