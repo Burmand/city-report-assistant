@@ -1,9 +1,10 @@
+# Define how application data is stored in PostgreSQL tables
 from datetime import datetime
 from sqlalchemy import DateTime, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 from database import Base
 
-# Table Complaint
+# Define complaints table and its columns
 class Complaint(Base):
     __tablename__ = "complaints"
 
