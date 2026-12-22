@@ -7,6 +7,7 @@ from pathlib import Path
 DATA_DIR = Path(os.environ.get("KOELN_DATA_DIR", "D:/data/koeln-sags-uns"))
 RAW_DIR = DATA_DIR / "raw"
 DATASET_DIR = DATA_DIR / "dataset"
+LABEL_DIR = DATA_DIR / "labels"
 
 # Name, first day, last day, and which days to download (11 means every 11th day)
 # Tuning and test cover fewer months, so they use more days per month

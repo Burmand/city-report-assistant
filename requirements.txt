@@ -6,3 +6,4 @@ psycopg[binary]
 sqlalchemy
 alembic
 python-dotenv
+scikit-learn
