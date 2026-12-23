@@ -9,7 +9,8 @@ from city_reports.settings import DATASET_DIR, LABEL_DIR
 
 SEED = 2026
 # Practice reports come from the tuning period, so they may also be used to improve the prompt
-SAMPLES = [("practice", "tune", 2), ("test", "test", 12)]
+# "tune" is only for the category, so nobody has to label it by hand
+SAMPLES = [("practice", "tune", 2), ("tune", "tune", 5), ("test", "test", 12)]
 
 
 # Take the same number of random reports from each category

@@ -1,0 +1,115 @@
+{
+  "category": {
+    "reports": 85,
+    "accuracy": 0.518,
+    "macro_f1": 0.488,
+    "categories": {
+      "Wilder Müll": {
+        "reports": 5,
+        "precision": 0.385,
+        "recall": 1.0,
+        "f1": 0.556
+      },
+      "Graffiti": {
+        "reports": 5,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.889
+      },
+      "Altkleider- und Glascontainer": {
+        "reports": 5,
+        "precision": 0.667,
+        "recall": 0.4,
+        "f1": 0.5
+      },
+      "Schrottfahrräder": {
+        "reports": 5,
+        "precision": 0.333,
+        "recall": 0.6,
+        "f1": 0.429
+      },
+      "Gully verstopft": {
+        "reports": 5,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6
+      },
+      "Ampel defekt": {
+        "reports": 5,
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.769
+      },
+      "Ampelschaltung": {
+        "reports": 5,
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1": 0.444
+      },
+      "Schrott-Kfz": {
+        "reports": 5,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.333
+      },
+      "Defekte Oberfläche": {
+        "reports": 5,
+        "precision": 0.444,
+        "recall": 0.8,
+        "f1": 0.571
+      },
+      "Straßenmarkierung": {
+        "reports": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Defekte Verkehrszeichen": {
+        "reports": 5,
+        "precision": 0.429,
+        "recall": 0.6,
+        "f1": 0.5
+      },
+      "Straßenbaustellen": {
+        "reports": 5,
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4
+      },
+      "Straßenbeleuchtung": {
+        "reports": 5,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.889
+      },
+      "Umlaufsperren": {
+        "reports": 5,
+        "precision": 0.333,
+        "recall": 0.2,
+        "f1": 0.25
+      },
+      "Kölner Grün": {
+        "reports": 5,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.333
+      },
+      "Spiel- und Bolzplätze": {
+        "reports": 5,
+        "precision": 1.0,
+        "recall": 0.2,
+        "f1": 0.333
+      },
+      "Sonstiges": {
+        "reports": 5,
+        "precision": 0.429,
+        "recall": 0.6,
+        "f1": 0.5
+      }
+    }
+  },
+  "median_seconds": 5.6,
+  "problems": {
+    "place not in text": 17
+  }
+}

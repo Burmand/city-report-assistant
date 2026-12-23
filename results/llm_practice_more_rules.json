@@ -1,0 +1,151 @@
+{
+  "category": {
+    "reports": 34,
+    "accuracy": 0.647,
+    "macro_f1": 0.578,
+    "categories": {
+      "Wilder Müll": {
+        "reports": 2,
+        "precision": 0.333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "Graffiti": {
+        "reports": 2,
+        "precision": 0.667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "Altkleider- und Glascontainer": {
+        "reports": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "Schrottfahrräder": {
+        "reports": 2,
+        "precision": 0.667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "Gully verstopft": {
+        "reports": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.667
+      },
+      "Ampel defekt": {
+        "reports": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Ampelschaltung": {
+        "reports": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Schrott-Kfz": {
+        "reports": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Defekte Oberfläche": {
+        "reports": 2,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.667
+      },
+      "Straßenmarkierung": {
+        "reports": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Defekte Verkehrszeichen": {
+        "reports": 2,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.667
+      },
+      "Straßenbaustellen": {
+        "reports": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Straßenbeleuchtung": {
+        "reports": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Umlaufsperren": {
+        "reports": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Kölner Grün": {
+        "reports": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Spiel- und Bolzplätze": {
+        "reports": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Sonstiges": {
+        "reports": 2,
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1": 0.333
+      }
+    }
+  },
+  "median_seconds": 6.4,
+  "problems": {
+    "place not in text": 5
+  },
+  "place": {
+    "reports": 34,
+    "with_place": 16,
+    "same": 5,
+    "partly": 7,
+    "wrong": 1,
+    "missed": 3,
+    "invented": 5,
+    "correct empty": 13
+  },
+  "danger": {
+    "reports": 34,
+    "accuracy": 0.618,
+    "yes_recall": 0.778,
+    "yes_precision": 0.538,
+    "table": {
+      "yes": {
+        "yes": 7,
+        "no": 0,
+        "not clear": 2,
+        "no answer": 0
+      },
+      "no": {
+        "yes": 6,
+        "no": 14,
+        "not clear": 5,
+        "no answer": 0
+      },
+      "not clear": {
+        "yes": 0,
+        "no": 0,
+        "not clear": 0,
+        "no answer": 0
+      }
+    }
+  }
+}

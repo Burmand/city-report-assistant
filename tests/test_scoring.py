@@ -1,4 +1,4 @@
-from city_reports.scoring import score_categories
+from city_reports.scoring import compare_places, score_categories, score_danger
 
 
 def test_macro_f1_shows_what_accuracy_hides():
@@ -16,3 +16,21 @@ def test_perfect_result_with_all_categories_is_one():
 
     correct = list(MERGED_CATEGORIES)
     assert score_categories(correct, correct)["macro_f1"] == 1
+
+
+def test_places_are_compared_without_small_words_and_punctuation():
+    assert compare_places("Musterstr. 5", "in der Musterstr 5,") == "same"
+    assert compare_places("Musterstr. 5", "Musterstr") == "partly"
+    assert compare_places("Musterstr. 5", "Beispielweg") == "wrong"
+    assert compare_places("Musterstr. 5", "am") == "wrong"
+    assert compare_places("Musterstr. 5", None) == "missed"
+    assert compare_places(None, "Beispielweg") == "invented"
+    assert compare_places(None, None) == "correct empty"
+
+
+def test_danger_scores():
+    scores = score_danger(["yes", "yes", "no", "not clear"], ["yes", None, "yes", "not clear"])
+    assert scores["yes_recall"] == 0.5
+    assert scores["yes_precision"] == 0.5
+    assert scores["accuracy"] == 0.5
+    assert scores["table"]["yes"]["no answer"] == 1
