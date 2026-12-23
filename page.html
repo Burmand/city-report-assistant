@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City report assistant</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 680px; margin: 0 auto; padding: 24px 16px; color: #1d2733; background: #f4f6f8; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  label { display: block; font-weight: 600; margin: 18px 0 6px; }
+  textarea, input, select, button { font: inherit; color: inherit; border: 1px solid #a9b4bf; border-radius: 6px; background: #fff; padding: 9px 12px; }
+  textarea, input, select { width: 100%; box-sizing: border-box; }
+  button { cursor: pointer; margin-top: 16px; background: #14507a; border-color: #14507a; color: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #e0912f; outline-offset: 1px; }
+  .hint { color: #53606d; margin: 0; }
+  #form { margin-top: 28px; padding-top: 4px; border-top: 1px solid #ccd4dc; }
+  #check { margin: 18px 0 0; padding: 10px 14px; border-left: 4px solid #e0912f; background: #fdf3e4; }
+  #check.clear { border-color: #1c6b3c; background: #e8f3ec; }
+  #save { background: #1c6b3c; border-color: #1c6b3c; }
+  #status { min-height: 24px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<h1>City report assistant</h1>
+<p class="hint">Paste a German message from a citizen. The assistant fills in the form, and you check it.</p>
+
+<label for="message">Message</label>
+<textarea id="message" rows="5" minlength="10" maxlength="5000"></textarea>
+<button id="fill">Fill in the form</button>
+
+<div id="form" hidden>
+  <p id="check"></p>
+  <label for="category">Category</label>
+  <select id="category"></select>
+  <label for="place">Place (empty if the message names none)</label>
+  <input id="place" maxlength="300" autocomplete="off">
+  <label for="danger">Danger: will a person probably get hurt soon if nobody does anything?</label>
+  <select id="danger">
+    <option value="">Please choose</option>
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+    <option value="not clear">Not clear</option>
+  </select>
+  <button id="save">Confirm and save</button>
+</div>
+<p id="status" role="status"></p>
+
+<script>
+const element = (id) => document.getElementById(id);
+// The message that belongs to the form. The text field could change afterwards
+let message = "";
+
+function showStatus(text) {
+  element("status").textContent = text;
+}
+
+async function send(url, data) {
+  const response = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const answer = await response.json();
+  if (!response.ok) {
+    throw new Error(typeof answer.detail === "string" ? answer.detail : "Please check the fields.");
+  }
+  return answer;
+}
+
+// Do one step, and block the button so that nothing is sent twice
+async function work(button, text, step) {
+  button.disabled = true;
+  showStatus(text);
+  try {
+    await step();
+  } catch (error) {
+    showStatus("Not possible: " + error.message);
+  }
+  button.disabled = false;
+}
+
+element("fill").onclick = () => work(element("fill"), "Reading the message. This can take some seconds.", async () => {
+  const text = element("message").value.trim();
+  if (text.length < 10) throw new Error("the message is too short.");
+  element("form").hidden = true;
+  const form = await send("/suggestions", { message: text });
+  message = text;
+  element("category").value = form.category;
+  element("place").value = form.place ?? "";
+  element("danger").value = form.danger ?? "";
+  element("check").textContent = form.check.length ? "Please check: " + form.check.join(", ") : "Nothing unusual found. Please confirm.";
+  element("check").classList.toggle("clear", form.check.length === 0);
+  element("form").hidden = false;
+  showStatus("");
+});
+
+element("save").onclick = () => work(element("save"), "Saving.", async () => {
+  if (!element("danger").value) throw new Error("please choose the danger.");
+  const report = await send("/reports", {
+    message,
+    category: element("category").value,
+    place: element("place").value.trim() || null,
+    danger: element("danger").value,
+  });
+  element("form").hidden = true;
+  element("message").value = "";
+  showStatus("Saved as report " + report.id + ".");
+});
+
+fetch("/categories").then((response) => response.json()).then((categories) => {
+  for (const category of categories) element("category").add(new Option(category, category));
+});
+</script>
+</body>
+</html>

@@ -1,17 +1,32 @@
 # Define and validate structured data used by the application and API
 from datetime import datetime
-from pydantic import BaseModel, Field, ConfigDict
+from typing import Annotated, Literal
 
-# Define and validate the complaint data recieved from the client
-class ComplaintCreate(BaseModel):
-    account_id:str = Field(min_length=1, max_length=100)
-    message:str = Field(min_length=10, max_length=5000)
-    region:str = Field(min_length=1, max_length=100)
-    affected_service:str = Field(min_length=1, max_length=100)
-    reported_at:datetime
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 
-# Define the complaint data returned to the client
-class ComplaintResponse(ComplaintCreate):
+from city_reports.categories import MERGED_CATEGORIES
+
+
+def check_category(category: str) -> str:
+    if category not in MERGED_CATEGORIES:
+        raise ValueError("Unknown category")
+    return category
+
+
+# A new message from a citizen
+class Message(BaseModel):
+    message: str = Field(min_length=10, max_length=5000)
+
+
+# The form after a person has checked it
+class ReportCreate(Message):
+    category: Annotated[str, AfterValidator(check_category)]
+    place: str | None = Field(default=None, min_length=1, max_length=300)
+    danger: Literal["yes", "no", "not clear"]
+
+
+# The saved report that the API returns
+class ReportResponse(ReportCreate):
     model_config = ConfigDict(from_attributes=True)
-    id:int
-
+    id: int
+    reported_at: datetime

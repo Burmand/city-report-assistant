@@ -1,29 +1,28 @@
 import pytest
 from pydantic import ValidationError
-from schemas import ComplaintCreate
 
-def test_valid_complaint_is_accepted():
-    complaint = ComplaintCreate.model_validate(
-        {
-            "account_id": "customer-42",
-            "message": "The API has been failing since 14:20.",
-            "region": "de-south",
-            "affected_service": "api",
-            "reported_at": "2026-08-14T14:20:00+02:00",
-        }
-    )
+from schemas import ReportCreate
 
-    assert complaint.account_id == "customer-42"
-    assert complaint.reported_at.year == 2026
+REPORT = {
+    "message": "Auf dem Radweg am Musterplatz ist ein tiefes Loch.",
+    "category": "Defekte Oberfläche",
+    "place": "am Musterplatz",
+    "danger": "yes",
+}
 
-def test_short_message_is_rejected():
+
+def test_good_report_is_accepted():
+    assert ReportCreate.model_validate(REPORT).place == "am Musterplatz"
+
+
+def test_place_can_be_empty():
+    assert ReportCreate.model_validate({**REPORT, "place": None}).place is None
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [{"message": "Loch"}, {"category": "Raumschiffe"}, {"danger": "maybe"}, {"danger": None}, {"place": ""}],
+)
+def test_wrong_field_is_rejected(wrong):
     with pytest.raises(ValidationError):
-        ComplaintCreate.model_validate(
-            {
-                "account_id": "customer-42",
-                "message": "Short",
-                "region": "de-south",
-                "affected_service": "api",
-                "reported_at": "2026-08-14T14:20:00+02:00",
-            }
-        )
+        ReportCreate.model_validate({**REPORT, **wrong})
