@@ -1,0 +1,258 @@
+{
+  "id": "cityreports0001",
+  "name": "City report assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "New city report",
+        "formDescription": "Paste the German message of a citizen.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "city-report"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "node-new-report",
+      "name": "New report",
+      "webhookId": "city-report"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/suggestions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.Message }) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "node-fill",
+      "name": "Fill in the form"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "clear",
+              "leftValue": "={{ $json.check.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "node-clear",
+      "name": "Nothing to check?"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/reports",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $('New report').item.json.Message, category: $json.category, place: $json.place, danger: $json.danger }) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        -120
+      ],
+      "id": "node-save-clear",
+      "name": "Save clear report"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Saved",
+        "completionMessage": "=The report was saved with number {{ $json.id }}.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -120
+      ],
+      "id": "node-end-clear",
+      "name": "Clear report saved",
+      "webhookId": "node-end-clear"
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "={{ JSON.stringify([\n  { fieldLabel: \"Check\", fieldType: \"html\", elementName: \"reasons\", html: \"<p>Please check: \" + $json.check.join(\", \") + \"</p>\" },\n  { fieldLabel: \"Category\", fieldType: \"dropdown\", requiredField: true, defaultValue: $json.category, fieldOptions: { values: [\"Wilder Müll\", \"Graffiti\", \"Altkleider- und Glascontainer\", \"Schrottfahrräder\", \"Gully verstopft\", \"Ampel defekt\", \"Ampelschaltung\", \"Schrott-Kfz\", \"Defekte Oberfläche\", \"Straßenmarkierung\", \"Defekte Verkehrszeichen\", \"Straßenbaustellen\", \"Straßenbeleuchtung\", \"Umlaufsperren\", \"Kölner Grün\", \"Spiel- und Bolzplätze\", \"Sonstiges\"].map(name => ({ option: name })) } },\n  { fieldLabel: \"Place\", fieldType: \"text\", defaultValue: $json.place || \"\" },\n  { fieldLabel: \"Danger\", fieldType: \"dropdown\", requiredField: true, defaultValue: $json.danger || \"\", fieldOptions: { values: [\"yes\", \"no\", \"not clear\"].map(name => ({ option: name })) } }\n]) }}",
+        "options": {
+          "formTitle": "Check the report",
+          "buttonLabel": "Confirm and save"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        660,
+        120
+      ],
+      "id": "node-person",
+      "name": "A person checks",
+      "webhookId": "node-person"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/reports",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $('New report').item.json.Message, category: $json.Category, place: $json.Place || null, danger: $json.Danger }) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        120
+      ],
+      "id": "node-save-checked",
+      "name": "Save checked report"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Saved",
+        "completionMessage": "=The report was saved with number {{ $json.id }}.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        120
+      ],
+      "id": "node-end-checked",
+      "name": "Checked report saved",
+      "webhookId": "node-end-checked"
+    }
+  ],
+  "connections": {
+    "New report": {
+      "main": [
+        [
+          {
+            "node": "Fill in the form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fill in the form": {
+      "main": [
+        [
+          {
+            "node": "Nothing to check?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nothing to check?": {
+      "main": [
+        [
+          {
+            "node": "Save clear report",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "A person checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save clear report": {
+      "main": [
+        [
+          {
+            "node": "Clear report saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "A person checks": {
+      "main": [
+        [
+          {
+            "node": "Save checked report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save checked report": {
+      "main": [
+        [
+          {
+            "node": "Checked report saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

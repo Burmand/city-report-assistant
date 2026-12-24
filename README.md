@@ -89,7 +89,19 @@ TF-IDF has a different weak point: rare categories. It reaches only 0.25 for roa
 - TF-IDF suggests the category. The language model fills in place and danger.
 - If both methods choose the same category, TF-IDF is right in 84 % of the test reports. If not, only in 57 %. So the form says "category not sure" when they disagree.
 - If the language model is not running, the form still works and the person fills in the empty fields.
-- Nothing is saved before a person confirms it.
+- On the page, nothing is saved before a person confirms it.
+
+### n8n workflow
+
+The workflow in [`n8n/city_report_workflow.json`](n8n/city_report_workflow.json) connects a form with the API. It contains no logic of its own except one decision:
+
+1. Someone pastes a message into the n8n form.
+2. n8n asks the API to fill in the form.
+3. If the API found something to check, a person sees the filled form, corrects it and confirms it. If not, the report is saved directly.
+
+![The checking step in n8n](docs/n8n_check.jpg)
+
+**Saving directly is not reliable enough for real use yet.** On the test reports, 46 of 204 had nothing to check. TF-IDF chose the right category for 35 of these 46, and one of them was dangerous. For real use, a person should see every report.
 
 ## How the comparison stays fair
 
@@ -143,6 +155,16 @@ python -m uvicorn main:app
 ```
 
 Open http://127.0.0.1:8000. The API description is at http://127.0.0.1:8000/docs.
+
+The n8n workflow is optional. Import it while n8n is stopped, and keep the app running on port 8000:
+
+```powershell
+docker compose --profile n8n run --rm n8n import:workflow --input=/workflow/city_report_workflow.json
+docker compose --profile n8n run --rm n8n publish:workflow --id=cityreports0001
+docker compose --profile n8n up -d n8n
+```
+
+The form is at http://127.0.0.1:5678/form/city-report.
 
 ## Repeat the measurements
 

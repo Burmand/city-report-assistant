@@ -24,6 +24,22 @@ services:
     volumes:
       - ollama_models:/root/.ollama
 
+  # Workflow around the API. Start only when it is needed: docker compose --profile n8n up -d n8n
+  n8n:
+    image: n8nio/n8n:3.7.5
+    profiles: ["n8n"]
+    environment:
+      GENERIC_TIMEZONE: Europe/Berlin
+      TZ: Europe/Berlin
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    ports:
+      - "127.0.0.1:5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflow:ro
+
 volumes:
   postgres_data:
   ollama_models:
+  n8n_data:

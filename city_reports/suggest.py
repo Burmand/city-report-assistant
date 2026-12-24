@@ -14,6 +14,18 @@ class Suggestion(BaseModel):
     check: list[str]
 
 
+def reasons_to_check(category: str, form: Form) -> list[str]:
+    check = list(form.problems)
+    # On the tuning reports the category was right much more often when both methods agreed
+    if form.category is not None and form.category != category:
+        check.append("category not sure")
+    if form.danger == "yes":
+        check.append("possible danger")
+    elif form.danger == "not clear":
+        check.append("danger not clear")
+    return check
+
+
 # The simple method suggests the category, because it was better on the tuning reports
 # The language model fills in the place and the danger
 def suggest(message: str, category_model, client: httpx.Client, instructions: str) -> Suggestion:
@@ -27,12 +39,6 @@ def suggest(message: str, category_model, client: httpx.Client, instructions: st
         # The page still works without the language model. The person fills in the empty fields
         form = Form(place=None, danger=None, category=None, problems=["language model not available"])
 
-    check = list(form.problems)
-    # On the tuning reports the category was right much more often when both methods agreed
-    if form.category is not None and form.category != category:
-        check.append("category not sure")
-    if form.danger == "yes":
-        check.append("possible danger")
-    elif form.danger == "not clear":
-        check.append("danger not clear")
-    return Suggestion(category=category, place=form.place, danger=form.danger, check=check)
+    return Suggestion(
+        category=category, place=form.place, danger=form.danger, check=reasons_to_check(category, form)
+    )
