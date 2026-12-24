@@ -6,7 +6,7 @@ The main question: **how well does a small local language model sort real German
 
 ## Result
 
-A simple classifier is better and much faster at choosing the category. The language model is useful for the fields where no training labels exist, but a person must check them.
+A simple classifier is better and much faster at choosing the category. For place and danger, the language model finds more than simple rules, but it also makes many more false claims. A person must check both fields.
 
 Category, measured on 204 real reports, 12 from each of 17 categories:
 
@@ -22,29 +22,30 @@ Macro F1 is the average of the scores of all categories, so a rare category coun
 
 The language model was tested without any training reports in its instructions. TF-IDF learned from 5,052 reports. So this compares two practical solutions, not the two models under the same conditions.
 
-### Place and danger, filled in by the language model
+### Place and danger
 
-I labelled both fields by hand for the same 204 reports ([rules](docs/labelling_rules.md)).
+I labelled both fields by hand for the same 204 reports ([rules](docs/labelling_rules.md)). The simple rules are a pattern for street names and a list of danger words such as "Loch" or "Unfall".
 
-| Place | Reports |
-|---|---|
-| The text names a place | 111 |
-| exactly the same as my label | 34 |
-| partly the same, for example without the postcode | 41 |
-| wrong place | 8 |
-| no answer | 28 |
-| The text names no place | 93 |
-| correctly left empty | 63 |
-| something else copied as a place | 30 |
+| Place | Language model | Simple rules |
+|---|---|---|
+| **The text names a place (111 reports)** | | |
+| exactly the same as my label | 34 | 19 |
+| partly the same, for example without the postcode | 41 | 42 |
+| wrong place | 8 | 12 |
+| no answer | 28 | 38 |
+| **The text names no place (93 reports)** | | |
+| correctly left empty | 63 | 86 |
+| something else given as a place | 30 | 7 |
 
-| Danger | Value |
-|---|---|
-| Dangerous reports that were found | 35 of 46 (76 %) |
-| "Yes" answers that were right | 35 of 83 (42 %) |
-| Accuracy over yes, no and not clear | 0.61 |
-| Accuracy of a method that always says "no" | 0.71 |
+| Danger | Language model | Simple rules |
+|---|---|---|
+| Dangerous reports that were found (recall) | **35 of 46 (76 %)** | 20 of 46 (43 %) |
+| "Yes" answers that were right (precision) | 35 of 83 (42 %) | **20 of 30 (67 %)** |
+| Accuracy over yes, no and not clear | 0.61 | 0.77 |
 
-The danger field is not reliable enough to decide anything alone. It can only help a person to look at some reports first.
+A method that always says "no" would reach an accuracy of 0.71 for danger and find nothing. So accuracy alone says little here.
+
+The app uses the language model for these fields because a missed danger is worse than a false alarm, and a person checks the form anyway. The danger field is not reliable enough to decide anything alone.
 
 <details>
 <summary>F1 for each category</summary>
@@ -76,7 +77,7 @@ Each category has only 12 reports here, so single values are uncertain.
 
 The examples are invented, but each one shows a pattern from the test reports.
 
-1. **It sees rubbish everywhere.** "Neben dem Altkleidercontainer liegt Müll" becomes "Wilder Müll" and not the container category. The training reports show that the city itself sorts such reports almost evenly into both.
+1. **It sees rubbish everywhere.** "Neben dem Altkleidercontainer liegt Müll" becomes "Wilder Müll" and not the container category. The city itself is not consistent here and uses both categories.
 2. **It mixes up similar categories.** An old car becomes "Schrottfahrräder" (old bikes), and a broken traffic light becomes "Ampelschaltung" (signal timing).
 3. **It says "danger" too often.** Blocked drains, old cars and dirty containers are annoying, but nobody gets hurt soon.
 4. **It copies places without a name.** For "Auf dem Spielplatz liegt Müll" it answers "Spielplatz". That does not help to find the right playground.
@@ -101,12 +102,14 @@ The workflow in [`n8n/city_report_workflow.json`](n8n/city_report_workflow.json)
 
 ![The checking step in n8n](docs/n8n_check.jpg)
 
-**Saving directly is not reliable enough for real use yet.** On the test reports, 46 of 204 had nothing to check. TF-IDF chose the right category for 35 of these 46, and one of them was dangerous. For real use, a person should see every report.
+**Saving directly is not reliable enough for real use yet.** On the test reports, 46 of 204 had nothing to check. The category was right for 35 of these 46, the place was wrong or missing for 10, and one report was dangerous. So the database marks every report that no person has checked. For real use, a person should see every report.
 
 ## How the comparison stays fair
 
 - **Split by time.** The methods learn from 2024 and 2025. Settings and prompts were chosen on January to March 2026. The test reports are from April to September 2026.
 - **The test reports were used once per method**, after the settings and the prompt were fixed. The script refuses to run other prompts on them.
+- **The simple rules for place and danger came last**, after I had seen the mistakes of the language model on the test reports. Their word lists come only from the training reports, and I tried them on the practice reports first.
+- **Copies do not explain the result.** Only 4 of the 1,589 test texts are nearly the same as a training text. Without them, the macro F1 of TF-IDF stays at 0.71.
 - **Four prompts were compared** on 85 tuning reports. The best one had rules and six invented examples. A fourth version with more rules was worse (macro F1 0.49 instead of 0.54).
 
 ## Limits
@@ -116,6 +119,7 @@ The workflow in [`n8n/city_report_workflow.json`](n8n/city_report_workflow.json)
 - 204 reports are a small test set, and they are balanced. In real life some categories are much more common.
 - Only reports with at least five words were used. Photos were not used.
 - The rules for personal data find common patterns, but not every name.
+- The app saves the original message, with names and phone numbers if someone writes them, because the city may need them. Only the two methods get the cleaned text.
 - Only one language model was tested, on a laptop without a graphics card.
 - The app has no login. It is made for one computer, not for the internet.
 
@@ -133,7 +137,7 @@ You need Docker, Python 3.14 or newer and about 3 GB of free memory for the lang
 Copy-Item .env.example .env
 ```
 
-Set your own local password in `.env`, then:
+Open `.env` and set your own local password in **both** lines, with letters and digits only. Also choose a data folder outside the repository. Then:
 
 ```powershell
 python -m venv .venv
@@ -144,10 +148,9 @@ docker compose exec ollama ollama pull qwen2.5:3b
 python -m alembic upgrade head
 ```
 
-The data stays outside the repository. Choose a folder and prepare the category model. The download is slow on purpose, so that it does not load the city's server.
+Prepare the category model. The download is slow on purpose, so that it does not load the city's server.
 
 ```powershell
-$env:KOELN_DATA_DIR = "D:/data/koeln-sags-uns"
 python -m city_reports.download_reports
 python -m city_reports.prepare_dataset
 python -m city_reports.train_category_model
@@ -168,14 +171,25 @@ The form is at http://127.0.0.1:5678/form/city-report.
 
 ## Repeat the measurements
 
+Category, first with the tuning reports and then with the test reports:
+
 ```powershell
+python -m city_reports.select_reports
 python -m city_reports.tfidf
 python -m city_reports.measure_simple_methods
-python -m city_reports.select_reports
+python -m city_reports.run_llm tune examples
+python -m city_reports.score_llm tune examples
+python -m city_reports.compare_methods tune
+```
+
+The labels for place and danger are not published, because they contain parts of the reports. You need your own labels for the next steps. The labelling page opens at http://127.0.0.1:8010.
+
+```powershell
 python -m city_reports.label_app
 python -m city_reports.run_llm test examples
 python -m city_reports.score_llm test examples
-python -m city_reports.compare_methods
+python -m city_reports.simple_rules test
+python -m city_reports.compare_methods test
 ```
 
 All scores are in [`results`](results). The tests run with `python -m pytest` and need PostgreSQL.

@@ -33,6 +33,10 @@ def score_run(reports: list[dict], labels: dict, answers: list[dict]) -> dict:
         scores["place"] = score_places(
             [labels[id]["place"] for id in labelled], [by_id[id]["place"] for id in labelled]
         )
+        # How often the text has a place, but our check removed the answer of the model
+        scores["place"]["missed_because_removed"] = sum(
+            labels[id]["place"] is not None and "place not in text" in by_id[id]["problems"] for id in labelled
+        )
         scores["danger"] = score_danger(
             [labels[id]["danger"] for id in labelled], [by_id[id]["danger"] for id in labelled]
         )

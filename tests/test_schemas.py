@@ -8,6 +8,7 @@ REPORT = {
     "category": "Defekte Oberfläche",
     "place": "am Musterplatz",
     "danger": "yes",
+    "checked_by_person": True,
 }
 
 
@@ -21,7 +22,7 @@ def test_place_can_be_empty():
 
 @pytest.mark.parametrize(
     "wrong",
-    [{"message": "Loch"}, {"category": "Raumschiffe"}, {"danger": "maybe"}, {"danger": None}, {"place": ""}],
+    [{"message": "Loch"}, {"category": "Raumschiffe"}, {"danger": "maybe"}, {"danger": None}, {"place": ""}, {"checked_by_person": None}],
 )
 def test_wrong_field_is_rejected(wrong):
     with pytest.raises(ValidationError):

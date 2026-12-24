@@ -1,0 +1,38 @@
+{
+  "place": {
+    "reports": 34,
+    "with_place": 16,
+    "same": 8,
+    "partly": 3,
+    "wrong": 2,
+    "missed": 3,
+    "invented": 1,
+    "correct empty": 17
+  },
+  "danger": {
+    "reports": 34,
+    "accuracy": 0.824,
+    "yes_recall": 0.556,
+    "yes_precision": 0.714,
+    "table": {
+      "yes": {
+        "yes": 5,
+        "no": 4,
+        "not clear": 0,
+        "no answer": 0
+      },
+      "no": {
+        "yes": 2,
+        "no": 23,
+        "not clear": 0,
+        "no answer": 0
+      },
+      "not clear": {
+        "yes": 0,
+        "no": 0,
+        "not clear": 0,
+        "no answer": 0
+      }
+    }
+  }
+}

@@ -3,8 +3,12 @@ import os
 from datetime import date
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # The data stays outside the repository because the texts can contain personal data
-DATA_DIR = Path(os.environ.get("KOELN_DATA_DIR", "D:/data/koeln-sags-uns"))
+DATA_DIR = Path(os.environ.get("KOELN_DATA_DIR", Path.home() / "koeln-sags-uns"))
 RAW_DIR = DATA_DIR / "raw"
 DATASET_DIR = DATA_DIR / "dataset"
 LABEL_DIR = DATA_DIR / "labels"

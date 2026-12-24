@@ -18,11 +18,12 @@ class Message(BaseModel):
     message: str = Field(min_length=10, max_length=5000)
 
 
-# The form after a person has checked it
+# The finished form
 class ReportCreate(Message):
     category: Annotated[str, AfterValidator(check_category)]
     place: str | None = Field(default=None, min_length=1, max_length=300)
     danger: Literal["yes", "no", "not clear"]
+    checked_by_person: bool
 
 
 # The saved report that the API returns

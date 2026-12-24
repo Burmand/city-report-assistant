@@ -1,0 +1,16 @@
+{
+  "tfidf": {
+    "accuracy": 0.671,
+    "macro_f1": 0.653
+  },
+  "agreement": {
+    "agree": {
+      "reports": 55,
+      "tfidf_accuracy": 0.782
+    },
+    "disagree": {
+      "reports": 30,
+      "tfidf_accuracy": 0.467
+    }
+  }
+}

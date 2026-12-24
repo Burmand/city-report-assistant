@@ -120,7 +120,8 @@
     "wrong": 1,
     "missed": 1,
     "invented": 6,
-    "correct empty": 12
+    "correct empty": 12,
+    "missed_because_removed": 1
   },
   "danger": {
     "reports": 34,

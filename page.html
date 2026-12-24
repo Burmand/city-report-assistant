@@ -85,6 +85,7 @@ element("fill").onclick = () => work(element("fill"), "Reading the message. This
   if (text.length < 10) throw new Error("the message is too short.");
   element("form").hidden = true;
   const form = await send("/suggestions", { message: text });
+  if (element("message").value.trim() !== text) throw new Error("the message was changed. Please fill in the form again.");
   message = text;
   element("category").value = form.category;
   element("place").value = form.place ?? "";
@@ -95,6 +96,9 @@ element("fill").onclick = () => work(element("fill"), "Reading the message. This
   showStatus("");
 });
 
+// A changed message needs a new form. Otherwise the old text would be saved
+element("message").oninput = () => { element("form").hidden = true; };
+
 element("save").onclick = () => work(element("save"), "Saving.", async () => {
   if (!element("danger").value) throw new Error("please choose the danger.");
   const report = await send("/reports", {
@@ -102,6 +106,7 @@ element("save").onclick = () => work(element("save"), "Saving.", async () => {
     category: element("category").value,
     place: element("place").value.trim() || null,
     danger: element("danger").value,
+    checked_by_person: true,
   });
   element("form").hidden = true;
   element("message").value = "";

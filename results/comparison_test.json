@@ -1,0 +1,35 @@
+{
+  "tfidf": {
+    "accuracy": 0.73,
+    "macro_f1": 0.723
+  },
+  "agreement": {
+    "agree": {
+      "reports": 123,
+      "tfidf_accuracy": 0.837
+    },
+    "disagree": {
+      "reports": 81,
+      "tfidf_accuracy": 0.568
+    }
+  },
+  "clear_reports": {
+    "reports": 46,
+    "category_right": 35,
+    "danger_missed": 1,
+    "place": {
+      "same": 11,
+      "partly": 10,
+      "correct empty": 15,
+      "wrong": 2,
+      "invented": 7,
+      "missed": 1
+    }
+  },
+  "danger_always_no_accuracy": 0.711,
+  "categories_changed_by_labeller": 2,
+  "all_test_reports": {
+    "nearly_same_as_training": 4,
+    "tfidf_macro_f1_without_them": 0.711
+  }
+}

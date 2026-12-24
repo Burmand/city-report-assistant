@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Real reports and models must never get into the repository
+*.jsonl
+*.joblib
+data/
+D:/

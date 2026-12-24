@@ -12,6 +12,7 @@ REPORT = {
     "category": "Defekte Oberfläche",
     "place": "am Musterplatz",
     "danger": "yes",
+    "checked_by_person": True,
 }
 
 

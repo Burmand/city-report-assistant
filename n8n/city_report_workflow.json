@@ -89,7 +89,7 @@
         "url": "http://host.docker.internal:8000/reports",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ message: $('New report').item.json.Message, category: $json.category, place: $json.place, danger: $json.danger }) }}",
+        "jsonBody": "={{ JSON.stringify({ message: $('New report').item.json.Message, category: $json.category, place: $json.place, danger: $json.danger, checked_by_person: false }) }}",
         "options": {
           "timeout": 200000
         }
@@ -145,7 +145,7 @@
         "url": "http://host.docker.internal:8000/reports",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ message: $('New report').item.json.Message, category: $json.Category, place: $json.Place || null, danger: $json.Danger }) }}",
+        "jsonBody": "={{ JSON.stringify({ message: $('New report').item.json.Message, category: $json.Category, place: $json.Place || null, danger: $json.Danger, checked_by_person: true }) }}",
         "options": {
           "timeout": 200000
         }
@@ -253,6 +253,7 @@
     }
   },
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
   }
 }

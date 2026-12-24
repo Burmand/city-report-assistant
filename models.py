@@ -7,7 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from database import Base
 
 
-# One report that a person has checked and confirmed
+# One saved report with its finished form
 class Report(Base):
     __tablename__ = "reports"
 
@@ -17,4 +17,6 @@ class Report(Base):
     # Empty if the text names no place
     place: Mapped[str | None] = mapped_column(String(300))
     danger: Mapped[str] = mapped_column(String(20))
+    # False if n8n saved the report directly, because there was nothing to check
+    checked_by_person: Mapped[bool]
     reported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

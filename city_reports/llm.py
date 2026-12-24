@@ -6,6 +6,7 @@ import httpx
 from pydantic import BaseModel, ValidationError
 
 from city_reports.categories import MERGED_CATEGORIES
+from city_reports.similar_reports import add_similar_reports
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
@@ -61,7 +62,7 @@ def read_answer(answer: str, report_text: str) -> Form:
     return form
 
 
-def ask_model(client: httpx.Client, instructions: str, report_text: str) -> str:
+def ask_model(client: httpx.Client, instructions: str, question: str) -> str:
     response = client.post(
         f"{OLLAMA_URL}/api/chat",
         json={
@@ -72,7 +73,7 @@ def ask_model(client: httpx.Client, instructions: str, report_text: str) -> str:
             # The instructions are always the same and come first, so Ollama can reuse them
             "messages": [
                 {"role": "system", "content": instructions},
-                {"role": "user", "content": f"Meldung: {report_text}"},
+                {"role": "user", "content": question},
             ],
         },
     )
@@ -80,5 +81,7 @@ def ask_model(client: httpx.Client, instructions: str, report_text: str) -> str:
     return response.json()["message"]["content"]
 
 
-def fill_form(client: httpx.Client, instructions: str, report_text: str) -> Form:
-    return read_answer(ask_model(client, instructions, report_text), report_text)
+# "similar" are earlier reports that help with the category
+def fill_form(client: httpx.Client, instructions: str, report_text: str, similar: list[dict] | None = None) -> Form:
+    question = add_similar_reports(report_text, similar) if similar else f"Meldung: {report_text}"
+    return read_answer(ask_model(client, instructions, question), report_text)

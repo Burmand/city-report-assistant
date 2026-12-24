@@ -66,13 +66,13 @@ def categories() -> list[str]:
     return list(MERGED_CATEGORIES)
 
 
-# Fill in the form, but save nothing. A person must confirm it first
+# Fill in the form, but save nothing
 @app.post("/suggestions")
 def create_suggestion(data: Message, category_model: CategoryModel, client: LlmClient) -> Suggestion:
     return suggest(data.message, category_model, client, PROMPTS[FINAL_PROMPT])
 
 
-# Save a report after a person has confirmed it
+# Save a finished form. The caller must say whether a person has checked it
 @app.post("/reports", response_model=ReportResponse, status_code=status.HTTP_201_CREATED)
 def create_report(data: ReportCreate, session: SessionDependency) -> Report:
     report = Report(**data.model_dump(), reported_at=datetime.now(timezone.utc))

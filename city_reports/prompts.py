@@ -73,8 +73,7 @@ Meldung: Ampel defekt, bitte prüfen.
 
 # Version 4: version 3 with extra rules, written after reading the mistakes on the practice and tuning reports
 # It was worse than version 3 on the tuning reports. More rules do not always help a small model
-# The category rules were checked with counts in the training reports, for example 62 % of the
-# reports with a site barrier ("Bake", "Absperrung") belong to Straßenbaustellen
+# Only category rules that fit most training reports with these words were added
 WITH_MORE_RULES = WITH_EXAMPLES + """
 
 Meldung: Vor dem Haus parken Autos auf dem Gehweg, das ist gefährlich und nervt.
@@ -94,4 +93,18 @@ Achte besonders auf diese Fälle
 - Aufkleber oder Farbe auf einem Verkehrsschild: Defekte Verkehrszeichen
 - Vergessene Baken und Absperrungen: Straßenbaustellen"""
 
-PROMPTS = {"short": SHORT, "rules": WITH_RULES, "examples": WITH_EXAMPLES, "more_rules": WITH_MORE_RULES}
+# Version 5: version 3, and each question also contains similar training reports with their category
+WITH_SIMILAR_REPORTS = WITH_EXAMPLES + """
+
+Vor der neuen Meldung stehen frühere Meldungen mit der Kategorie, die die Stadt gewählt hat.
+Nutze sie nur als Hilfe für category. place und danger kommen nur aus der neuen Meldung."""
+
+PROMPTS = {
+    "short": SHORT,
+    "rules": WITH_RULES,
+    "examples": WITH_EXAMPLES,
+    "more_rules": WITH_MORE_RULES,
+    "similar": WITH_SIMILAR_REPORTS,
+}
+# These prompts need similar training reports in each question
+NEEDS_SIMILAR_REPORTS = {"similar"}

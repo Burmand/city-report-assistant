@@ -7,7 +7,7 @@ from pathlib import Path
 
 from city_reports.files import read_json, read_lines, write_json
 from city_reports.scoring import score_categories
-from city_reports.settings import DATA_DIR, DATASET_DIR, LABEL_DIR
+from city_reports.settings import DATASET_DIR, LABEL_DIR
 from city_reports.tfidf import RESULT_FILE as TUNING_FILE
 from city_reports.tfidf import build_model
 
@@ -44,11 +44,6 @@ def main() -> None:
                 "seconds_per_report": round(seconds / len(reports), 5),
             },
         }
-        # Single answers stay outside the repository, next to the texts
-        write_json(
-            DATA_DIR / "predictions" / f"tfidf_{set_name}.json",
-            {report["id"]: category for report, category in zip(reports, predicted)},
-        )
         for method, scores in results[set_name].items():
             print(f"{set_name:8}{method:15} accuracy {scores['accuracy']:.3f}  macro F1 {scores['macro_f1']:.3f}")
 

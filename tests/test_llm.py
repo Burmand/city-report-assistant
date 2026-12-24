@@ -83,11 +83,27 @@ def test_finished_run_does_not_call_the_model(tmp_path):
     assert calls == []
 
 
-def test_half_written_line_is_removed(tmp_path):
+def test_half_written_line_is_asked_again(tmp_path):
     path = tmp_path / "answers.jsonl"
     path.write_text('{"id": "0"}\n{"id": "1", "sec', encoding="utf-8")
     assert load_finished(path) == [{"id": "0"}]
-    assert path.read_text(encoding="utf-8") == '{"id": "0"}\n'
+    run(make_client([]), REPORTS, "Regeln", path)
+    assert [answer["id"] for answer in load_finished(path)] == ["0", "1", "2"]
+
+
+# Scoring must never change the file of a run that is still writing
+def test_reading_does_not_change_the_file(tmp_path):
+    path = tmp_path / "answers.jsonl"
+    path.write_text('{"id": "0"}\n{"id": "1", "sec', encoding="utf-8")
+    load_finished(path)
+    assert path.read_text(encoding="utf-8") == '{"id": "0"}\n{"id": "1", "sec'
+
+
+def test_broken_line_in_the_middle_is_an_error(tmp_path):
+    path = tmp_path / "answers.jsonl"
+    path.write_text('{"id": "0"}\n{"id": \n{"id": "2"}\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="Line 2"):
+        load_finished(path)
 
 
 def test_unfinished_run_is_not_scored():
