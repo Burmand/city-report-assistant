@@ -1,0 +1,14 @@
+{
+  "agreement": {
+    "agree": {
+      "reports": 123,
+      "tfidf_accuracy": 0.837
+    },
+    "disagree": {
+      "reports": 81,
+      "tfidf_accuracy": 0.568
+    }
+  },
+  "danger_always_no_accuracy": 0.711,
+  "categories_changed_by_labeller": 2
+}

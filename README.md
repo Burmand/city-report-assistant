@@ -1,3 +1,159 @@
-# Technical Complaint Triage
+# City report assistant
 
-Investigating technical customer complaints against operational data and producing evidence-linked reports for human review
+A citizen writes to the city what is broken. This project turns the German message into a filled form with a category, a place and a danger level. A person checks the form before it is saved.
+
+The main question: **how well does a small local language model sort real German reports, compared with simple methods?**
+
+## Result
+
+A simple classifier is better and much faster at choosing the category. The language model is useful for the fields where no training labels exist, but a person must check them.
+
+Category, measured on 204 real reports, 12 from each of 17 categories:
+
+| Method | Accuracy | Macro F1 | Time per report |
+|---|---|---|---|
+| Always the most frequent category | 0.06 | 0.01 | none |
+| TF-IDF with logistic regression | **0.73** | **0.72** | under 0.001 s |
+| qwen2.5:3b in Ollama, closed category list | 0.58 | 0.57 | 5.6 s (median) |
+
+On all 1,589 test reports, with the natural mix of categories, TF-IDF reaches an accuracy of 0.82 and a macro F1 of 0.71. The language model was not measured there, because it is too slow on the laptop.
+
+Macro F1 is the average of the scores of all categories, so a rare category counts as much as a common one. This matters because "Wilder Müll" alone is 28 % of the test reports.
+
+The language model was tested without any training reports in its instructions. TF-IDF learned from 5,052 reports. So this compares two practical solutions, not the two models under the same conditions.
+
+### Place and danger, filled in by the language model
+
+I labelled both fields by hand for the same 204 reports ([rules](docs/labelling_rules.md)).
+
+| Place | Reports |
+|---|---|
+| The text names a place | 111 |
+| exactly the same as my label | 34 |
+| partly the same, for example without the postcode | 41 |
+| wrong place | 8 |
+| no answer | 28 |
+| The text names no place | 93 |
+| correctly left empty | 63 |
+| something else copied as a place | 30 |
+
+| Danger | Value |
+|---|---|
+| Dangerous reports that were found | 35 of 46 (76 %) |
+| "Yes" answers that were right | 35 of 83 (42 %) |
+| Accuracy over yes, no and not clear | 0.61 |
+| Accuracy of a method that always says "no" | 0.71 |
+
+The danger field is not reliable enough to decide anything alone. It can only help a person to look at some reports first.
+
+<details>
+<summary>F1 for each category</summary>
+
+| Category | TF-IDF | Language model |
+|---|---|---|
+| Gully verstopft | 0.96 | 0.96 |
+| Straßenbeleuchtung | 0.96 | 0.85 |
+| Schrottfahrräder | 0.92 | 0.65 |
+| Schrott-Kfz | 0.88 | 0.60 |
+| Altkleider- und Glascontainer | 0.86 | 0.56 |
+| Ampel defekt | 0.83 | 0.53 |
+| Ampelschaltung | 0.82 | 0.77 |
+| Kölner Grün | 0.78 | 0.32 |
+| Graffiti | 0.76 | 0.53 |
+| Defekte Verkehrszeichen | 0.74 | 0.58 |
+| Wilder Müll | 0.69 | 0.55 |
+| Spiel- und Bolzplätze | 0.67 | 0.29 |
+| Sonstiges | 0.67 | 0.26 |
+| Defekte Oberfläche | 0.62 | 0.53 |
+| Straßenbaustellen | 0.54 | 0.46 |
+| Umlaufsperren | 0.35 | 0.56 |
+| Straßenmarkierung | 0.25 | 0.70 |
+
+Each category has only 12 reports here, so single values are uncertain.
+</details>
+
+## Typical mistakes
+
+The examples are invented, but each one shows a pattern from the test reports.
+
+1. **It sees rubbish everywhere.** "Neben dem Altkleidercontainer liegt Müll" becomes "Wilder Müll" and not the container category. The training reports show that the city itself sorts such reports almost evenly into both.
+2. **It mixes up similar categories.** An old car becomes "Schrottfahrräder" (old bikes), and a broken traffic light becomes "Ampelschaltung" (signal timing).
+3. **It says "danger" too often.** Blocked drains, old cars and dirty containers are annoying, but nobody gets hurt soon.
+4. **It copies places without a name.** For "Auf dem Spielplatz liegt Müll" it answers "Spielplatz". That does not help to find the right playground.
+5. **It changes the place a little.** "Musterstraße 5 50999 Köln" becomes "Musterstraße 5, Köln". Sometimes it writes "nicht spezifiziert" (not specified) and not an empty field. A check removes every place that is not in the text word for word. This stops invented places, but it also caused 22 of the 28 missing places.
+
+TF-IDF has a different weak point: rare categories. It reaches only 0.25 for road markings and 0.35 for barriers. The language model is better in both.
+
+## What the app does with this
+
+- TF-IDF suggests the category. The language model fills in place and danger.
+- If both methods choose the same category, TF-IDF is right in 84 % of the test reports. If not, only in 57 %. So the form says "category not sure" when they disagree.
+- If the language model is not running, the form still works and the person fills in the empty fields.
+- Nothing is saved before a person confirms it.
+
+## How the comparison stays fair
+
+- **Split by time.** The methods learn from 2024 and 2025. Settings and prompts were chosen on January to March 2026. The test reports are from April to September 2026.
+- **The test reports were used once per method**, after the settings and the prompt were fixed. The script refuses to run other prompts on them.
+- **Four prompts were compared** on 85 tuning reports. The best one had rules and six invented examples. A fourth version with more rules was worse (macro F1 0.49 instead of 0.54).
+
+## Limits
+
+- One person labelled place and danger, and nobody checked the labels a second time.
+- The city's categories are not always consistent. No method can get all of them right.
+- 204 reports are a small test set, and they are balanced. In real life some categories are much more common.
+- Only reports with at least five words were used. Photos were not used.
+- The rules for personal data find common patterns, but not every name.
+- Only one language model was tested, on a laptop without a graphics card.
+- The app has no login. It is made for one computer, not for the internet.
+
+## Data
+
+Source: city of Köln, "Sag's uns", through the [open data interface](https://sags-uns.stadt-koeln.de/georeport/v2/requests.json).
+
+9,802 reports from January 2024 to September 2026 were downloaded, and 7,829 were usable. Names, phone numbers, email addresses, bank numbers and number plates are removed with rules before the texts are used. The reports are not in this repository, because some can still contain personal data.
+
+## Start the app
+
+You need Docker, Python 3.14 or newer and about 3 GB of free memory for the language model.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Set your own local password in `.env`, then:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+docker compose up -d db ollama
+docker compose exec ollama ollama pull qwen2.5:3b
+python -m alembic upgrade head
+```
+
+The data stays outside the repository. Choose a folder and prepare the category model. The download is slow on purpose, so that it does not load the city's server.
+
+```powershell
+$env:KOELN_DATA_DIR = "D:/data/koeln-sags-uns"
+python -m city_reports.download_reports
+python -m city_reports.prepare_dataset
+python -m city_reports.train_category_model
+python -m uvicorn main:app
+```
+
+Open http://127.0.0.1:8000. The API description is at http://127.0.0.1:8000/docs.
+
+## Repeat the measurements
+
+```powershell
+python -m city_reports.tfidf
+python -m city_reports.measure_simple_methods
+python -m city_reports.select_reports
+python -m city_reports.label_app
+python -m city_reports.run_llm test examples
+python -m city_reports.score_llm test examples
+python -m city_reports.compare_methods
+```
+
+All scores are in [`results`](results). The tests run with `python -m pytest` and need PostgreSQL.

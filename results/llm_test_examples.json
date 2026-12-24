@@ -1,0 +1,151 @@
+{
+  "category": {
+    "reports": 204,
+    "accuracy": 0.583,
+    "macro_f1": 0.568,
+    "categories": {
+      "Wilder Müll": {
+        "reports": 12,
+        "precision": 0.393,
+        "recall": 0.917,
+        "f1": 0.55
+      },
+      "Graffiti": {
+        "reports": 12,
+        "precision": 0.714,
+        "recall": 0.417,
+        "f1": 0.526
+      },
+      "Altkleider- und Glascontainer": {
+        "reports": 12,
+        "precision": 0.833,
+        "recall": 0.417,
+        "f1": 0.556
+      },
+      "Schrottfahrräder": {
+        "reports": 12,
+        "precision": 0.5,
+        "recall": 0.917,
+        "f1": 0.647
+      },
+      "Gully verstopft": {
+        "reports": 12,
+        "precision": 0.923,
+        "recall": 1.0,
+        "f1": 0.96
+      },
+      "Ampel defekt": {
+        "reports": 12,
+        "precision": 0.714,
+        "recall": 0.417,
+        "f1": 0.526
+      },
+      "Ampelschaltung": {
+        "reports": 12,
+        "precision": 0.714,
+        "recall": 0.833,
+        "f1": 0.769
+      },
+      "Schrott-Kfz": {
+        "reports": 12,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
+      },
+      "Defekte Oberfläche": {
+        "reports": 12,
+        "precision": 0.409,
+        "recall": 0.75,
+        "f1": 0.529
+      },
+      "Straßenmarkierung": {
+        "reports": 12,
+        "precision": 0.875,
+        "recall": 0.583,
+        "f1": 0.7
+      },
+      "Defekte Verkehrszeichen": {
+        "reports": 12,
+        "precision": 0.474,
+        "recall": 0.75,
+        "f1": 0.581
+      },
+      "Straßenbaustellen": {
+        "reports": 12,
+        "precision": 0.5,
+        "recall": 0.417,
+        "f1": 0.455
+      },
+      "Straßenbeleuchtung": {
+        "reports": 12,
+        "precision": 0.786,
+        "recall": 0.917,
+        "f1": 0.846
+      },
+      "Umlaufsperren": {
+        "reports": 12,
+        "precision": 0.833,
+        "recall": 0.417,
+        "f1": 0.556
+      },
+      "Kölner Grün": {
+        "reports": 12,
+        "precision": 0.429,
+        "recall": 0.25,
+        "f1": 0.316
+      },
+      "Spiel- und Bolzplätze": {
+        "reports": 12,
+        "precision": 1.0,
+        "recall": 0.167,
+        "f1": 0.286
+      },
+      "Sonstiges": {
+        "reports": 12,
+        "precision": 0.273,
+        "recall": 0.25,
+        "f1": 0.261
+      }
+    }
+  },
+  "median_seconds": 5.6,
+  "problems": {
+    "place not in text": 36
+  },
+  "place": {
+    "reports": 204,
+    "with_place": 111,
+    "same": 34,
+    "partly": 41,
+    "wrong": 8,
+    "missed": 28,
+    "invented": 30,
+    "correct empty": 63
+  },
+  "danger": {
+    "reports": 204,
+    "accuracy": 0.608,
+    "yes_recall": 0.761,
+    "yes_precision": 0.422,
+    "table": {
+      "yes": {
+        "yes": 35,
+        "no": 2,
+        "not clear": 9,
+        "no answer": 0
+      },
+      "no": {
+        "yes": 43,
+        "no": 86,
+        "not clear": 16,
+        "no answer": 0
+      },
+      "not clear": {
+        "yes": 5,
+        "no": 5,
+        "not clear": 3,
+        "no answer": 0
+      }
+    }
+  }
+}
