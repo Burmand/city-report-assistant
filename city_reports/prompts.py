@@ -94,6 +94,7 @@ Achte besonders auf diese Fälle
 - Vergessene Baken und Absperrungen: Straßenbaustellen"""
 
 # Version 5: version 3, and each question also contains similar training reports with their category
+# It was a little worse than version 3 on the tuning reports and almost twice as slow, so the app does not use it
 WITH_SIMILAR_REPORTS = WITH_EXAMPLES + """
 
 Vor der neuen Meldung stehen frühere Meldungen mit der Kategorie, die die Stadt gewählt hat.

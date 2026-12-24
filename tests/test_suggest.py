@@ -6,6 +6,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 import main
+from city_reports.prompts import NEEDS_SIMILAR_REPORTS, PROMPTS
+from city_reports.settings import FINAL_PROMPT
 from city_reports.suggest import suggest
 
 MESSAGE = "Auf dem Radweg am Musterplatz ist ein tiefes Loch. Kontakt: 0221 1234567"
@@ -87,3 +89,9 @@ def test_missing_category_model_is_explained(monkeypatch, tmp_path):
     response = TestClient(main.app).post("/suggestions", json={"message": MESSAGE})
     assert response.status_code == 503
     assert "train_category_model" in response.json()["detail"]
+
+
+# The app sends no similar reports, so it must not use a prompt that announces them
+def test_final_prompt_fits_the_app():
+    assert FINAL_PROMPT in PROMPTS
+    assert FINAL_PROMPT not in NEEDS_SIMILAR_REPORTS

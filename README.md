@@ -20,7 +20,7 @@ On all 1,589 test reports, with the natural mix of categories, TF-IDF reaches an
 
 Macro F1 is the average of the scores of all categories, so a rare category counts as much as a common one. This matters because "Wilder Müll" alone is 28 % of the test reports.
 
-The language model was tested without any training reports in its instructions. TF-IDF learned from 5,052 reports. So this compares two practical solutions, not the two models under the same conditions.
+TF-IDF learned from 5,052 reports. The language model only got instructions and six invented examples. So this compares two practical solutions, not two models under the same conditions. Giving the language model similar training reports did not help (see below).
 
 ### Place and danger
 
@@ -110,7 +110,18 @@ The workflow in [`n8n/city_report_workflow.json`](n8n/city_report_workflow.json)
 - **The test reports were used once per method**, after the settings and the prompt were fixed. The script refuses to run other prompts on them.
 - **The simple rules for place and danger came last**, after I had seen the mistakes of the language model on the test reports. Their word lists come only from the training reports, and I tried them on the practice reports first.
 - **Copies do not explain the result.** Only 4 of the 1,589 test texts are nearly the same as a training text. Without them, the macro F1 of TF-IDF stays at 0.71.
-- **Four prompts were compared** on 85 tuning reports. The best one had rules and six invented examples. A fourth version with more rules was worse (macro F1 0.49 instead of 0.54).
+- **Five versions of the language model were compared** on 85 tuning reports, 5 from each category. Only the best one was measured on the test reports.
+
+| Version on the tuning reports | Accuracy | Macro F1 |
+|---|---|---|
+| Category names only | 0.51 | 0.48 |
+| With rules | 0.54 | 0.52 |
+| **With rules and six invented examples** | **0.57** | **0.54** |
+| The same with more rules | 0.52 | 0.49 |
+| The same with five similar training reports in each question | 0.55 | 0.52 |
+| For comparison: TF-IDF | 0.67 | 0.65 |
+
+With 85 reports, small differences can be chance. TF-IDF has a small advantage in this table, because its settings were chosen on reports from the same months.
 
 ## Limits
 
