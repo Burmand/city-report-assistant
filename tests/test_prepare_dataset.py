@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from city_reports.categories import MERGED_CATEGORIES, merge_category
-from city_reports.prepare_dataset import find_period, prepare_reports
+from city_reports.prepare_dataset import find_period, prepare_more_reports, prepare_reports
 
 
 def make_report(number: int, day: str, text: str, code: str = "1.1") -> dict:
@@ -84,3 +84,22 @@ def test_every_code_belongs_to_one_category():
 def test_unknown_code_is_an_error():
     with pytest.raises(ValueError):
         merge_category("9.9")
+
+
+def test_more_reports_never_repeat_a_test_text():
+    text = "Hier liegt ein altes Sofa"
+    periods, _ = prepare_reports([make_report(1, "2026-05-01", text)])
+    more = prepare_more_reports(
+        [
+            make_report(2, "2024-05-02", text.lower()),
+            make_report(3, "2024-05-03", "Sofa auf dem Weg"),
+            make_report(4, "2024-05-04", "Dort steht ein alter Schrank"),
+            make_report(5, "2026-11-04", "Dort steht ein alter Schrank"),
+            make_report(6, "2026-11-05", "Zu kurz"),
+        ],
+        periods,
+    )
+
+    # Short reports are only for learning, and a repeated text stays in the test
+    assert [report["id"] for report in more["train_more"]] == ["3"]
+    assert [report["id"] for report in more["new_test"]] == ["5"]

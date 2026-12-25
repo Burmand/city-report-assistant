@@ -220,6 +220,8 @@ __marimo__/
 
 # Real reports and models must never get into the repository
 *.jsonl
+# These messages are invented, so they may be public
+!demo_messages/*.jsonl
 *.joblib
 data/
 D:/

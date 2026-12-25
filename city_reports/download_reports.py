@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from city_reports.settings import PERIODS, POSITION_DIR, RAW_DIR
+from city_reports.settings import MORE_PERIODS, MORE_RAW_DIR, PERIODS, POSITION_DIR, RAW_DIR
 
 API_URL = "https://sags-uns.stadt-koeln.de/georeport/v2/requests.json"
 PARALLEL_REQUESTS = 2
@@ -31,9 +31,9 @@ POSITION_FIELDS = ["service_request_id", "lat", "long"]
 
 
 # List the days to download, for example every 11th day of the training period
-def sample_days() -> list[date]:
+def sample_days(periods: list[tuple] = PERIODS) -> list[date]:
     days = []
-    for _, first_day, last_day, step in PERIODS:
+    for _, first_day, last_day, step in periods:
         day = first_day
         while day <= last_day:
             days.append(day)
@@ -101,10 +101,16 @@ def download_day(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--positions", action="store_true", help="load only the coordinates, for the map")
-    fields, target_dir = (POSITION_FIELDS, POSITION_DIR) if parser.parse_args().positions else (KEPT_FIELDS, RAW_DIR)
+    parser.add_argument("--more", action="store_true", help="load the other days too, for the demo (about 20 minutes)")
+    arguments = parser.parse_args()
+    fields, target_dir = (POSITION_FIELDS, POSITION_DIR) if arguments.positions else (KEPT_FIELDS, RAW_DIR)
+    days = sample_days()
+    if arguments.more:
+        target_dir = MORE_RAW_DIR
+        # The days of the first download are already there
+        days = [day for day in sample_days(MORE_PERIODS) if day not in days]
 
     target_dir.mkdir(parents=True, exist_ok=True)
-    days = sample_days()
     total = 0
     failed = []
 

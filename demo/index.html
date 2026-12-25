@@ -45,7 +45,7 @@
       </div>
       <div class="field">
         <label for="place">Ort</label>
-        <input id="place" autocomplete="off" placeholder="Nicht genannt">
+        <input id="place" autocomplete="off" placeholder="Noch offen">
       </div>
       <div class="field">
         <label for="danger">Gefahr</label>
@@ -69,23 +69,23 @@
     <div>
       <h2>Was Köln meldet</h2>
       <p><span id="dot-count"></span> echte Meldungen von 2024 bis 2026, jede ein Punkt. Mehr als jede vierte betrifft wilden Müll.</p>
-      <p>Aus <span data-fact="learned"></span> älteren hat die KI gelernt. Mit neueren habe ich sie geprüft.</p>
+      <p>Gelernt hat die KI aus <span data-fact="learned"></span> Meldungen. Mit <span data-fact="tested"></span> neueren habe ich sie geprüft.</p>
       <ul id="topics"></ul>
     </div>
     <div class="map">
       <svg id="map" role="img" aria-label="Karte von Köln mit einem Punkt für jede Meldung"></svg>
       <p id="place-info"></p>
-      <p class="source">Die Punkte sind nur auf etwa 100 Meter genau. Karte und Meldungen: Stadt Köln, <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a></p>
+      <p class="source">Die Punkte sind nur auf etwa 100 Meter genau. Karte und Meldungen: Stadt Köln. Straßen und Orte: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a></p>
     </div>
   </section>
 
   <section>
     <h2><span data-percent="right"></span> richtig erkannt</h2>
-    <p class="intro">So oft fand die KI das richtige von 17 Themen, bei <span data-fact="tested"></span> neuen Meldungen.</p>
+    <p class="intro">So oft fand die KI das richtige von 17 Themen, bei <span data-fact="tested"></span> neuen Meldungen. Seltene Themen sind schwerer: Straßenmarkierungen erkannte sie nur in <span id="weak"></span> der Fälle.</p>
     <h3>Und in einem schwierigeren Test?</h3>
     <p class="intro"><span data-fact="compared"></span> Meldungen, 12 aus jedem Thema, auch aus den seltenen. Hier war meine Lösung besser als ein kleines Sprachmodell.</p>
     <dl class="bars">
-      <div><dt>Meine Lösung</dt><dd data-bar="tfidf"></dd></div>
+      <div><dt>Meine Lösung</dt><dd data-bar="demo"></dd></div>
       <div><dt>Kleines Sprachmodell</dt><dd data-bar="language_model"></dd></div>
     </dl>
     <p class="source">Sprachmodelle sind die Technik hinter ChatGPT. Dieses ist viel kleiner und läuft auf meinem Laptop.</p>
@@ -95,19 +95,19 @@
     <h2>Wo die KI sich irrt</h2>
     <ul class="columns tries">
       <li>
-        <h3>Zwei Themen in einem Satz</h3>
-        <p>Container oder Müll? Die KI legt sich fest, obwohl beides stimmt.</p>
-        <button type="button" data-hint="Die KI ist sich zu sicher. Auch „Wilder Müll“ wäre richtig." data-text="Neben dem Altkleidercontainer liegen ein altes Sofa und mehrere Müllsäcke.">Container testen</button>
+        <h3>Zwei Probleme</h3>
+        <p>Das Formular hat nur Platz für ein Thema. Das zweite geht verloren.</p>
+        <button type="button" data-hint="Der Müll fehlt. Dafür bräuchte es eine zweite Meldung." data-text="Im Park ist die Bank kaputt und überall liegt Müll.">Park testen</button>
       </li>
       <li>
-        <h3>Seltene Themen</h3>
-        <p>Straßenmarkierungen erkennt sie nur in <span id="weak"></span> der Fälle.</p>
-        <button type="button" data-hint="Nicht erkannt. Richtig wäre „Straßenmarkierung“." data-text="Der Zebrastreifen vor der Schule ist kaum noch zu sehen.">Zebrastreifen testen</button>
+        <h3>Ironie</h3>
+        <p>Ein Mensch versteht den Scherz sofort. Die KI nimmt jedes Wort ernst.</p>
+        <button type="button" data-hint="Nicht verstanden. Gemeint ist „Gully verstopft“." data-text="Super, jetzt haben wir einen Swimmingpool mitten auf der Kreuzung.">Swimmingpool testen</button>
       </li>
       <li>
-        <h3>Unbekannte Themen</h3>
-        <p>Falschparker kennt sie nicht. Dann soll ein Mensch entscheiden.</p>
-        <button type="button" data-hint="Für Falschparker gibt es kein passendes Thema." data-text="Vor der Schule parken jeden Morgen Autos auf dem Gehweg.">Falschparker testen</button>
+        <h3>Ursache und Folge</h3>
+        <p>Die KI erkennt Wörter, aber nicht, was zuerst zu tun ist.</p>
+        <button type="button" data-hint="Das Schild ist in Ordnung. Jemand muss die Hecke schneiden, also „Parks und Grünflächen“." data-text="Wegen der Hecke sieht man das Stoppschild nicht mehr.">Hecke testen</button>
       </li>
     </ul>
   </section>
@@ -121,7 +121,7 @@
       </li>
       <li>
         <h3>KI trainiert</h3>
-        <p>Sie erkennt das Thema. Ort und Gefahr finden auf dieser Seite einfache Regeln.</p>
+        <p>Sie erkennt Thema und Gefahr. Feste Regeln helfen dabei und finden den Ort.</p>
       </li>
       <li>
         <h3>Von Hand geprüft</h3>

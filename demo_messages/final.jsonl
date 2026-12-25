@@ -1,0 +1,260 @@
+{"text": "Schlagloch auf der Aachener Straße", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Aachener Straße", "danger": "not clear"}
+{"text": "Straßenlaterne vor unserem Büro ist aus", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Auf dem Gehweg liegt Sperrmüll.", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ampel ausgefallen, Kreuzung Innere Kanalstraße / Venloer Straße", "topic": "Ampel defekt", "also_ok": [], "place": "Kreuzung Innere Kanalstraße / Venloer Straße", "danger": "yes"}
+{"text": "Schaukel kaputt", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Parkscheinautomat in der Mittelstraße nimmt keine Karten mehr an", "topic": "Sonstiges", "also_ok": [], "place": "Mittelstraße", "danger": "no"}
+{"text": "Rolltreppe am Neumarkt steht wieder", "topic": null, "also_ok": [], "place": "Neumarkt", "danger": "no"}
+{"text": "In der Gereonstraße steht seit Ostern ein Kleinwagen ohne Nummernschilder, Scheibe eingeschlagen.", "topic": "Schrott-Kfz", "also_ok": [], "place": "Gereonstraße", "danger": "no"}
+{"text": "Bank im Stadtgarten durchgebrochen", "topic": "Kölner Grün", "also_ok": [], "place": "Stadtgarten", "danger": "no"}
+{"text": "Baustelle am Rudolfplatz: seit Monaten arbeitet dort niemand, trotzdem ist eine Spur gesperrt.", "topic": "Straßenbaustellen", "also_ok": [], "place": "Rudolfplatz", "danger": "no"}
+{"text": "Sehr geehrte Damen und Herren,\n\nseit dem Herbst beobachte ich, dass das Regenwasser in der Emmastraße nicht mehr abfließt. Die Ursache ist leicht zu finden: Der Gully an der Ecke ist bis oben mit Laub und Schlamm gefüllt. Ich habe selbst versucht, mit dem Besen etwas auszurichten, leider ohne Erfolg. Bei jedem kräftigen Regen spritzen die Autos die Passanten nass.\n\nFür eine Reinigung wäre ich Ihnen sehr dankbar.\n\nMit freundlichen Grüßen", "topic": "Gully verstopft", "also_ok": [], "place": "Emmastraße", "danger": "no"}
+{"text": "Im Blücherpark ist in der letzten Sturmnacht ein großer Ast angebrochen. Er hängt nun über dem Weg, den vormittags viele Familien benutzen, und kann jederzeit herunterkommen.", "topic": "Kölner Grün", "also_ok": [], "place": "Blücherpark", "danger": "yes"}
+{"text": "Das Straßenschild an der Ecke Siebengebirgsallee und Sülzburgstraße ist so verblasst, dass Ortsfremde es nicht mehr entziffern können.", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Ecke Siebengebirgsallee und Sülzburgstraße", "danger": "no"}
+{"text": "An die Mauer des Melatenfriedhofs hat jemand in großen schwarzen Buchstaben Parolen gesprüht. Ich finde das an diesem Ort besonders traurig.", "topic": "Graffiti", "also_ok": [], "place": "Mauer des Melatenfriedhofs", "danger": "no"}
+{"text": "Der Brunnen auf dem Ebertplatz ist seit dem Frühjahr trocken. Wird er in diesem Jahr noch einmal in Betrieb genommen?", "topic": "Sonstiges", "also_ok": [], "place": "Ebertplatz", "danger": "no"}
+{"text": "Die Grünphase für Fußgänger an der Luxemburger Straße, Höhe Arnulfstraße, reicht für ältere Menschen nicht aus. Auf halber Strecke wird es rot und die Autos fahren an.", "topic": "Ampelschaltung", "also_ok": [], "place": "Luxemburger Straße, Höhe Arnulfstraße", "danger": "yes"}
+{"text": "Könnten Sie bitte dafür sorgen, dass die Kirchenglocken nachts nicht mehr läuten?", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Auf dem Gehweg der Zülpicher Straße haben Baumwurzeln die Platten angehoben, die Kante ist gut fünf Zentimeter hoch.", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Gehweg der Zülpicher Straße", "danger": "yes"}
+{"text": "Die öffentliche Uhr am Barbarossaplatz geht seit der Zeitumstellung eine Stunde vor.", "topic": null, "also_ok": [], "place": "Barbarossaplatz", "danger": "no"}
+{"text": "Guten Tag,\n\nich wende mich heute mit einer Bitte an Sie. Der Altkleidercontainer am Hermeskeiler Platz wird offenbar nur noch sehr selten geleert. Inzwischen türmen sich die Säcke davor, einige sind aufgerissen, und Hosen und Schuhe liegen im Regen auf dem Pflaster. Das ist schade um die guten Sachen, die Menschen ja in bester Absicht gebracht haben. Vielleicht ließe sich der Rhythmus der Leerung ändern?\n\nHerzlichen Dank für Ihre Mühe", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": "Hermeskeiler Platz", "danger": "no"}
+{"text": "Mit dem Lastenrad komme ich durch die Drängelgitter am Bahnübergang nicht durch, muss jedes Mal die Kinder aussteigen lassen.", "topic": "Umlaufsperren", "also_ok": [], "place": null, "danger": "no"}
+{"text": "riesen loch im radweg am clevischen ring, bin mit den kindern fast umgekippt", "topic": "Defekte Oberfläche", "also_ok": [], "place": "radweg am clevischen ring", "danger": "yes"}
+{"text": "Auf dem Spielplatz im Klettenbergpark fehlt an der Leiter zur Rutsche eine Sprosse, mein Sohn (3) ist heute mit dem Bein durchgerutscht.", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": "Spielplatz im Klettenbergpark", "danger": "yes"}
+{"text": "Die Radspur auf der Bonner Straße ist kaum noch zu sehen, Autos fahren einfach drüber", "topic": "Straßenmarkierung", "also_ok": [], "place": "Bonner Straße", "danger": "not clear"}
+{"text": "Scherben von mehreren Bierflaschen auf dem Radweg unter der Mülheimer Brücke", "topic": "Wilder Müll", "also_ok": [], "place": "Radweg unter der Mülheimer Brücke", "danger": "not clear"}
+{"text": "Fahrradampel an der Deutz-Mülheimer Straße springt nicht mehr auf grün, die Autos daneben haben ganz normal grün. Irgendwann fährt man halt bei rot.", "topic": "Ampel defekt", "also_ok": ["Ampelschaltung"], "place": "Deutz-Mülheimer Straße", "danger": "yes"}
+{"text": "Baustelle auf dem Radweg am Auenweg ohne Umleitung. Man steht plötzlich vor einem Bauzaun und muss mitten in den Autoverkehr ausweichen.", "topic": "Straßenbaustellen", "also_ok": [], "place": "Radweg am Auenweg", "danger": "yes"}
+{"text": "Die Kita hat heute schon wieder zu wegen Personalmangel", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "An den Fahrradbügeln vor der Grundschule hängen sechs Leichen ohne Räder und Sattel, morgens findet man keinen Platz mehr", "topic": "Schrottfahrräder", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Im Park sind alle Lampen aus, wir fahren da morgens um 7 im Stockdunkeln durch", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Bordstein ist zwar abgesenkt, aber direkt davor ist ein Loch und da bleibe ich mit den Vorderrädern hängen. Neulich bin ich fast rausgefallen. Weidengasse Ecke Eigelstein", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Weidengasse Ecke Eigelstein", "danger": "yes"}
+{"text": "Aufzug am Hansaring außer Betrieb, ich komme nicht zur Bahn.", "topic": null, "also_ok": [], "place": "Hansaring", "danger": "no"}
+{"text": "Umlaufsperre am Leinpfad in Rodenkirchen zu eng für meinen Rollstuhl", "topic": "Umlaufsperren", "also_ok": [], "place": "Leinpfad in Rodenkirchen", "danger": "no"}
+{"text": "Matratzen auf dem Gehweg, ich komme nicht vorbei", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Guten Tag, in der Severinstraße wird gerade der Gehweg aufgerissen. Für Fußgänger gibt es ein schmales Brett, für mich im Rollstuhl gibt es nichts. Ich musste gestern auf die Fahrbahn und bin zwischen den fahrenden Autos bis zur nächsten Einfahrt gerollt. Bitte sagen Sie der Baufirma, dass sie eine Rampe und einen breiten Durchgang bauen muss. Eigentlich sollte das selbstverständlich sein.", "topic": "Straßenbaustellen", "also_ok": [], "place": "Severinstraße", "danger": "yes"}
+{"text": "Grün an der Cäcilienstraße ist viel zu kurz. Mit dem Rolli schaffe ich es immer nur bis zur Mittelinsel und warte dann nochmal.", "topic": "Ampelschaltung", "also_ok": [], "place": "Cäcilienstraße", "danger": "no"}
+{"text": "Der Taster an der Fußgängerampel ist abgebrochen, seitdem wird es für uns nie grün. Deutzer Freiheit", "topic": "Ampel defekt", "also_ok": [], "place": "Deutzer Freiheit", "danger": "yes"}
+{"text": "E-Scooter liegen quer auf dem Gehweg am Friesenplatz", "topic": null, "also_ok": [], "place": "Gehweg am Friesenplatz", "danger": "no"}
+{"text": "Die Wege im Volksgarten sind so aufgeweicht, dass ich mit dem Rollstuhl stecken bleibe.", "topic": "Kölner Grün", "also_ok": ["Defekte Oberfläche"], "place": "Volksgarten", "danger": "no"}
+{"text": "Behindertenparkplatz in der Keupstraße wird ständig von Falschparkern belegt", "topic": null, "also_ok": [], "place": "Keupstraße", "danger": "no"}
+{"text": "Straße gesperrt wegen Bauarbeit aber kein Schild wo Umleitung, Nußbaumerstraße", "topic": "Straßenbaustellen", "also_ok": [], "place": "Nußbaumerstraße", "danger": "no"}
+{"text": "Viele löcher in strasse, mein auto geht kaputt. Vogelsanger str", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Vogelsanger str", "danger": "not clear"}
+{"text": "kann hausnummer nicht sehen weil alle laternen aus, ganze strasse dunkel", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Alte Transporter steht 2 monate in Ladezone, reifen platt, kein kennzeichen", "topic": "Schrott-Kfz", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Kunde nicht da, Paket wohin", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Jemand hat 20 Reifen abgeladen Industriestraße hinter Lidl", "topic": "Wilder Müll", "also_ok": [], "place": "Industriestraße hinter Lidl", "danger": "no"}
+{"text": "Schild Einbahnstraße ist umgedreht, alle fahren falsch rein und kommen sich entgegen, Körnerstraße", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Körnerstraße", "danger": "yes"}
+{"text": "ampel blinkt nur gelb seit heute früh, Kreuzung Militärringstraße Dürener Straße", "topic": "Ampel defekt", "also_ok": [], "place": "Kreuzung Militärringstraße Dürener Straße", "danger": "yes"}
+{"text": "Wasser kommt hoch aus gulli, meine Schuhe ganz nass", "topic": "Gully verstopft", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ladezone Linien auf boden weg, alle parken da", "topic": "Straßenmarkierung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "laterne flackert die ganze nacht direkt vor meinem fenster, zülpicher wall", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "zülpicher wall", "danger": "no"}
+{"text": "jemand hat seine komplette wg-einrichtung auf die straße gestellt lol", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "hakenkreuz an der uni mensa, bitte schnell weg damit", "topic": "Graffiti", "also_ok": [], "place": "uni mensa", "danger": "no"}
+{"text": "schrotträder am bahnhof süd, ungefähr 30 stück", "topic": "Schrottfahrräder", "also_ok": [], "place": "bahnhof süd", "danger": "no"}
+{"text": "warum wartet man nachts um 3 an der universitätsstraße 4 minuten auf grün wenn kein einziges auto kommt", "topic": "Ampelschaltung", "also_ok": [], "place": "universitätsstraße", "danger": "no"}
+{"text": "döner war schlecht", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "wlan im wohnheim geht nicht", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "irgendwer hat spüli in den brunnen am brüsseler platz gekippt, alles voll schaum", "topic": "Sonstiges", "also_ok": [], "place": "brüsseler platz", "danger": "no"}
+{"text": "gully stinkt und läuft über", "topic": "Gully verstopft", "also_ok": [], "place": null, "danger": "no"}
+{"text": "bin grad übern gehweg geflogen weil da ne platte fehlt. kyffhäuserstr.", "topic": "Defekte Oberfläche", "also_ok": [], "place": "kyffhäuserstr.", "danger": "yes"}
+{"text": "Unser Schaufenster in der Königstraße wurde über Nacht mit Farbe besprüht. Können Sie das entfernen oder muss ich selbst eine Firma holen?", "topic": "Graffiti", "also_ok": [], "place": "Königstraße", "danger": "no"}
+{"text": "Glascontainer vor dem Laden quillt über, die Kunden müssen im Slalom um die Flaschen laufen.", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Jeden Montag stehen blaue Säcke vor meinem Geschäft, die nicht von uns sind.", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Wegen der Bauarbeiten in der Färberstraße findet keiner mehr meinen Laden, und gearbeitet wird höchstens zwei Stunden am Tag.", "topic": "Straßenbaustellen", "also_ok": [], "place": "Färberstraße", "danger": "no"}
+{"text": "Die Gewerbesteuer ist zu hoch", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Bei uns brennen die Straßenlaternen den ganzen Tag. Wer bezahlt das?", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Der Parkautomat druckt keine Scheine und meine Kundschaft bekommt dann Knöllchen", "topic": "Sonstiges", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ratten im Hinterhof", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Das Halteverbotsschild vor meinem Geschäft liegt auf dem Boden.", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Guten Tag, ich habe einen kleinen Blumenladen am Aufseßplatz. Direkt vor meiner Tür ist seit den Leitungsarbeiten im Sommer das Pflaster nur notdürftig geflickt. Der Teer bröckelt, es ist ein richtiges Loch entstanden und eine ältere Kundin ist letzte Woche hineingetreten und hingefallen. Zum Glück ist nichts Schlimmes passiert. Ich stelle jetzt immer einen Blumenkübel darauf, aber das kann ja keine Lösung sein. Wann kommt jemand?", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Aufseßplatz", "danger": "yes"}
+{"text": "Moin, am Rheinufer bei der Hohenzollernbrücke liegt überall Müll rum. Bei uns an der Alster gäbs das nicht.", "topic": "Wilder Müll", "also_ok": [], "place": "Rheinufer bei der Hohenzollernbrücke", "danger": "no"}
+{"text": "Moin! Der Heinzelmännchenbrunnen ist aus, wollte extra ein Foto machen.", "topic": "Sonstiges", "also_ok": [], "place": "Heinzelmännchenbrunnen", "danger": "no"}
+{"text": "Die öffentliche Toilette am Dom ist abgeschlossen", "topic": null, "also_ok": [], "place": "Dom", "danger": "no"}
+{"text": "Parkscheinautomat schluckt Münzen und gibt nix raus. Parkplatz Schokoladenmuseum", "topic": "Sonstiges", "also_ok": [], "place": "Parkplatz Schokoladenmuseum", "danger": "no"}
+{"text": "Geht das auch für Hamburg? Bei mir in Altona, Ecke Große Bergstraße, ist nämlich eine Laterne kaputt", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "Altona, Ecke Große Bergstraße", "danger": "no"}
+{"text": "Fußgängerampel am Heumarkt zeigt gar nichts mehr an, weder rot noch grün", "topic": "Ampel defekt", "also_ok": [], "place": "Heumarkt", "danger": "yes"}
+{"text": "Das Kopfsteinpflaster in der Altstadt hat richtig tiefe Löcher, meine Frau ist da umgeknickt", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Altstadt", "danger": "yes"}
+{"text": "Fahrkartenautomat kaputt", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Der Wegweiser zum Römisch-Germanischen Museum zeigt in die falsche Richtung, wir sind zweimal im Kreis gelaufen.", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Im Rheinpark sind die Bänke total verdreckt und zwei haben gar keine Latten mehr zum Sitzen", "topic": "Kölner Grün", "also_ok": [], "place": "Rheinpark", "danger": "no"}
+{"text": "Lichtmast angefahren, steht schief, Klappe offen, Kabel liegen frei. Robert-Perthel-Straße", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "Robert-Perthel-Straße", "danger": "yes"}
+{"text": "Frostaufbruch Fahrbahn ca. 40x60, 8 cm tief, Höhe Butzweilerhof", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Höhe Butzweilerhof", "danger": "yes"}
+{"text": "Einlauf dicht. Bei Regen steht die halbe Straße unter Wasser. Longericher Hauptstraße", "topic": "Gully verstopft", "also_ok": [], "place": "Longericher Hauptstraße", "danger": "no"}
+{"text": "Baugrube offen, Absperrung umgefallen, gut 1,5 m tief. Merheimer Straße", "topic": "Straßenbaustellen", "also_ok": [], "place": "Merheimer Straße", "danger": "yes"}
+{"text": "Bauschutt im Wald am Decksteiner Weiher, bestimmt zwei Hänger voll, alte Wellplatten auch dabei", "topic": "Wilder Müll", "also_ok": [], "place": "Wald am Decksteiner Weiher", "danger": "no"}
+{"text": "Vorfahrtsschild liegt im Graben, Mast abgebrochen, die Leute rauschen da jetzt einfach durch", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "VW Bus ohne Räder, auf Steinen aufgebockt, Parkplatz Herkulesstraße", "topic": "Schrott-Kfz", "also_ok": [], "place": "Parkplatz Herkulesstraße", "danger": "no"}
+{"text": "Strom weg im ganzen Block", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Wasserrohrbruch, drückt schon durch den Asphalt, Neusser Str. / Wilhelmstr.", "topic": null, "also_ok": ["Defekte Oberfläche"], "place": "Neusser Str. / Wilhelmstr.", "danger": "not clear"}
+{"text": "Drängelgitter lose im Fundament, wackelt", "topic": "Umlaufsperren", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "ampel kaputt", "topic": "Ampel defekt", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "müll", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "schlaglcoh subbelrather", "topic": "Defekte Oberfläche", "also_ok": [], "place": "subbelrather", "danger": "not clear"}
+{"text": "bahn kommt nich", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "glas kontainer voll nippes", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": "nippes", "danger": "no"}
+{"text": "fahrad ohne reifen hängt seit ewig am geländer", "topic": "Schrottfahrräder", "also_ok": [], "place": null, "danger": "no"}
+{"text": "laterne aus ecke gutenbergstr", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "ecke gutenbergstr", "danger": "no"}
+{"text": "graffitti", "topic": "Graffiti", "also_ok": [], "place": null, "danger": "no"}
+{"text": "dixi klo umgekippt hst piusstr", "topic": null, "also_ok": ["Straßenbaustellen", "Wilder Müll"], "place": "hst piusstr", "danger": "no"}
+{"text": "klettergerüst wakelt voll", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Test", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Hallo, funktioniert das hier wirklich?", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Mein Drucker druckt nicht mehr", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "An der Ecke ist irgendwas mit der Ampel, keine Ahnung was genau", "topic": "Ampel defekt", "also_ok": ["Ampelschaltung"], "place": null, "danger": "not clear"}
+{"text": "Zwei Dinge: Die Laterne ist aus und daneben liegt ein Haufen Müll.", "topic": "Straßenbeleuchtung", "also_ok": ["Wilder Müll"], "place": null, "danger": "no"}
+{"text": "Kaputt ist hier eigentlich alles.", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Spielplatz", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Ein Auto brennt auf der Zoobrücke!", "topic": null, "also_ok": [], "place": "Zoobrücke", "danger": "yes"}
+{"text": "Am Krefelder Wall ist das Stoppschild verschwunden, gestern war es noch da und heute hätte es fast gekracht.", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Krefelder Wall", "danger": "yes"}
+{"text": "Riesiges Pothole auf der Neusser Landstraße, mein Vorderrad war komplett drin", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Neusser Landstraße", "danger": "yes"}
+{"text": "Guten Tag, ich bin 84 und gehe mit dem Rollator. Auf dem Weg zum Friedhof sind die Platten so uneben dass ich letzte Woche gestolpert bin. Können Sie da bitte mal schauen. Danke schön", "topic": "Defekte Oberfläche", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Die Fußgänger Ampel ist so schnell wieder rot da komme ich nicht rüber", "topic": "Ampelschaltung", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Auf der Bank im Lindenthaler Tierpark fehlt ein Brett", "topic": "Kölner Grün", "also_ok": [], "place": "Lindenthaler Tierpark", "danger": "no"}
+{"text": "Bei mir im Treppenhaus brennt kein Licht, ich sehe die Stufen nicht", "topic": null, "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Der Bus 142 hält nicht mehr bei uns", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Die Altkleider liegen alle draußen im Nassen, der Container ist wohl aufgebrochen worden. Am Gottesweg", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": "Gottesweg", "danger": "no"}
+{"text": "Vor der Haustüre steht nach jedem Regen das Wasser weil der Gulli voller Blätter ist. Ich bekomme immer nasse Füße", "topic": "Gully verstopft", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Die Lampe an der Treppe runter zum Park ist aus, abends sieht man die Stufen nicht mehr.", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Es ist spiegelglatt und keiner hat gestreut, Hermeskeiler Straße. Meine Nachbarin ist schon hingefallen", "topic": null, "also_ok": [], "place": "Hermeskeiler Straße", "danger": "yes"}
+{"text": "Auf dem Spielplatz Manderscheider Platz steht beim Karussell eine lange Schraube heraus, meine Enkelin hat sich das Knie aufgerissen", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": "Spielplatz Manderscheider Platz", "danger": "yes"}
+{"text": "Tornetz vom Bolzplatz is komplett zerfetzt", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": null, "danger": "no"}
+{"text": "korb fehlt am basketballplatz südstadtpark", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": "basketballplatz südstadtpark", "danger": "no"}
+{"text": "da liegt so ein altes mofa ohne alles im gebüsch", "topic": "Schrott-Kfz", "also_ok": ["Schrottfahrräder", "Wilder Müll"], "place": null, "danger": "no"}
+{"text": "schulklo ist eklig und 2 türen fehlen", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "jemand hat beleidigungen an unsere turnhalle gesprüht", "topic": "Graffiti", "also_ok": [], "place": null, "danger": "no"}
+{"text": "handy display kaputt 😭", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "auf dem bolzplatz in burgfarrnbach liegen mega viele scherben, kann man nich drauf spielen, einer hat sich schon geschnitten", "topic": "Spiel- und Bolzplätze", "also_ok": ["Wilder Müll"], "place": "bolzplatz in burgfarrnbach", "danger": "yes"}
+{"text": "die halfpipe im skatepark north brigade hat ein loch", "topic": "Spiel- und Bolzplätze", "also_ok": ["Defekte Oberfläche"], "place": "skatepark north brigade", "danger": "not clear"}
+{"text": "ampel vor der schule dauert 100 jahre", "topic": "Ampelschaltung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "der weg zum sportplatz hat gar kein licht mehr seit den ferien, man sieht nix", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Im Beethovenpark hängen die Äste so tief über dem Weg, dass man sich bücken muss.", "topic": "Kölner Grün", "also_ok": [], "place": "Beethovenpark", "danger": "no"}
+{"text": "Auf der Hundewiese am Fühlinger See wurde eine ganze Küche abgeladen, samt Kühlschrank. Wer macht denn so was?", "topic": "Wilder Müll", "also_ok": [], "place": "Hundewiese am Fühlinger See", "danger": "no"}
+{"text": "Hundekotbeutelspender ist leer", "topic": null, "also_ok": ["Kölner Grün"], "place": null, "danger": "no"}
+{"text": "Achtung, jemand hat Wurststücke mit Nägeln für die Hunde ausgelegt! Poller Wiesen, direkt am Weg", "topic": null, "also_ok": ["Kölner Grün"], "place": "Poller Wiesen, direkt am Weg", "danger": "not clear"}
+{"text": "Toter Baum droht auf den Weg zu kippen, Stadtwald Nähe Kitschburger Straße", "topic": "Kölner Grün", "also_ok": [], "place": "Stadtwald Nähe Kitschburger Straße", "danger": "yes"}
+{"text": "Durch die zwei versetzten Gitter am Ende vom Weg komme ich mit Hund und Kinderwagen nicht durch", "topic": "Umlaufsperren", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Überall Hundehaufen in der Rolandstraße und nein, die sind nicht von meinem", "topic": null, "also_ok": ["Wilder Müll"], "place": "Rolandstraße", "danger": "no"}
+{"text": "Im Grüngürtel hinter der Uniklinik geht nur noch jede dritte Lampe.", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "Grüngürtel hinter der Uniklinik", "danger": "no"}
+{"text": "Rund um die Glascontainer liegt alles voller Scherben, mein Hund hat sich die Pfote aufgeschnitten. Nibelungenstraße", "topic": "Altkleider- und Glascontainer", "also_ok": ["Wilder Müll"], "place": "Nibelungenstraße", "danger": "not clear"}
+{"text": "Zaun an der Freilauffläche Takustraße hat ein Loch, da hauen die Hunde durch ab", "topic": "Kölner Grün", "also_ok": [], "place": "Freilauffläche Takustraße", "danger": "no"}
+{"text": "Das Tonsignal der Ampel am Hohenstaufenring Ecke Lindenstraße ist seit Montag stumm. Ich bin blind und höre nicht mehr, wann ich gehen kann.", "topic": "Ampel defekt", "also_ok": [], "place": "Hohenstaufenring Ecke Lindenstraße", "danger": "yes"}
+{"text": "Der Bauzaun in der Breite Straße ragt in den Leitstreifen, ich bin mit dem Gesicht gegen das Gitter gelaufen.", "topic": "Straßenbaustellen", "also_ok": [], "place": "Breite Straße", "danger": "yes"}
+{"text": "Rillenplatten an der Haltestelle Dom/Hbf sind herausgebrochen", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Haltestelle Dom/Hbf", "danger": "not clear"}
+{"text": "Die Ansage im Bus funktioniert nicht, ich weiß nie wo ich aussteigen muss", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Das Eingabefeld hier hat keine Beschriftung für meinen Screenreader", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Zwei verrostete Fahrräder sind umgekippt und ragen quer in den Gehweg, das Schloss ist auch schon ganz alt. Moltkestraße", "topic": "Schrottfahrräder", "also_ok": [], "place": "Moltkestraße", "danger": "not clear"}
+{"text": "Der Zebrastreifen in der Lotharstraße hat kaum noch Kontrast, mit meinem Sehrest finde ich ihn nicht mehr.", "topic": "Straßenmarkierung", "also_ok": [], "place": "Lotharstraße", "danger": "not clear"}
+{"text": "Die Grünphase endet, bevor ich die zweite Fahrbahn der Riehler Straße erreicht habe. Zweimal musste schon jemand knapp vor mir bremsen.", "topic": "Ampelschaltung", "also_ok": [], "place": "Riehler Straße", "danger": "yes"}
+{"text": "Ein Verkehrsschild hängt so schief in den Gehweg, dass ich mir daran den Kopf gestoßen habe.", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Hecke wächst weit in den Gehweg, Zweige auf Augenhöhe. Stammheimer Straße", "topic": "Kölner Grün", "also_ok": [], "place": "Stammheimer Straße", "danger": "not clear"}
+{"text": "Am Adenauerweiher ist es ab 17 Uhr zappenduster, weil die Lampen auf der ganzen Runde seit Tagen nicht angehen", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "Adenauerweiher", "danger": "yes"}
+{"text": "Umgestürzter Baum blockiert den Weg im Clara-Zetkin-Park", "topic": "Kölner Grün", "also_ok": [], "place": "Weg im Clara-Zetkin-Park", "danger": "no"}
+{"text": "Auf dem Uferweg hinter der Südbrücke ist ein Loch, so groß wie ein Suppenteller. Wenn Laub drauf liegt sieht man es gar nicht. Heute bin ich voll reingetreten.", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Uferweg hinter der Südbrücke", "danger": "yes"}
+{"text": "Nach dem Wochenende sieht der Aachener Weiher aus wie eine Müllkippe. Grillkohle, Pizzakartons, Flaschen.", "topic": "Wilder Müll", "also_ok": ["Kölner Grün"], "place": "Aachener Weiher", "danger": "no"}
+{"text": "Trinkbrunnen läuft nicht", "topic": "Sonstiges", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Bin beim Laufen im Dunkeln voll in die Sperrgitter am Bahndamm gerannt, da ist null Reflektor dran", "topic": "Umlaufsperren", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Klimmzugstange auf dem Fitnessplatz im Lohsepark ist aus der Halterung gebrochen", "topic": "Spiel- und Bolzplätze", "also_ok": ["Kölner Grün"], "place": "Fitnessplatz im Lohsepark", "danger": "not clear"}
+{"text": "An der Ampel Innere Kanalstraße steht man als Fußgänger ewig, hab gestoppt: 2:40 min", "topic": "Ampelschaltung", "also_ok": [], "place": "Innere Kanalstraße", "danger": "no"}
+{"text": "Toter Schwan am Kalscheurer Weiher", "topic": null, "also_ok": ["Kölner Grün"], "place": "Kalscheurer Weiher", "danger": "no"}
+{"text": "Gehwegplatten locker, kippeln beim Drauftreten", "topic": "Defekte Oberfläche", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Altkleidercontainer Ecke Mauritiuswall seit 2 Wochen nicht geleert, Säcke stapeln sich davor", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": "Ecke Mauritiuswall", "danger": "no"}
+{"text": "Straßeneinlauf verstopft, Wasser läuft uns in die Tiefgarage. Bitte dringend.", "topic": "Gully verstopft", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Wieder Kühlschrank und zwei Autobatterien am Straßenrand abgestellt. Bernkasteler Straße", "topic": "Wilder Müll", "also_ok": [], "place": "Bernkasteler Straße", "danger": "no"}
+{"text": "Restmülltonne wurde diese Woche nicht geleert", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Opel Corsa, TÜV seit 2023 abgelaufen, Moos auf den Scheiben, steht auf dem Seitenstreifen Oskar-Jäger-Straße", "topic": "Schrott-Kfz", "also_ok": [], "place": "Seitenstreifen Oskar-Jäger-Straße", "danger": "no"}
+{"text": "5 Fahrräder ohne Sattel und Räder am Geländer, alle verrostet. Haltestelle Leyendeckerstraße", "topic": "Schrottfahrräder", "also_ok": [], "place": "Haltestelle Leyendeckerstraße", "danger": "no"}
+{"text": "Tags an der Garagenwand", "topic": "Graffiti", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Leuchte Nr. 14 brennt auch mittags", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Heizung ausgefallen in Haus 3", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Einwurfklappe am Glascontainer klemmt", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": null, "danger": "no"}
+{"text": "JEDE WOCHE DERSELBE DRECK!!! Sperrmüll am Wiener Platz und NIEMAND räumt das weg!!!", "topic": "Wilder Müll", "also_ok": [], "place": "Wiener Platz", "danger": "no"}
+{"text": "Seit ZWEI JAHREN Baustelle am Frankenschnellweg. Zwei Jahre! In China bauen die in der Zeit einen Flughafen.", "topic": "Straßenbaustellen", "also_ok": [], "place": "Frankenschnellweg", "danger": "no"}
+{"text": "Rote Welle auf der Fürther Straße, an jeder einzelnen Ampel steht man. Wer plant sowas???", "topic": "Ampelschaltung", "also_ok": [], "place": "Fürther Straße", "danger": "no"}
+{"text": "Unsere Straße ist ein Schweizer Käse. Wofür zahle ich eigentlich Steuern?", "topic": "Defekte Oberfläche", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Die Radfahrer fahren hier alle wie die Irren!!!", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Zum dritten Mal melde ich den ausgeschlachteten BMW am Buchheimer Ring. Passiert ist NICHTS.", "topic": "Schrott-Kfz", "also_ok": [], "place": "Buchheimer Ring", "danger": "no"}
+{"text": "Der Stadtrat kann doch nur noch Geld verbrennen", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Tempo 30 Schild ist komplett mit Aufklebern zugeklebt, kein Wunder dass alle rasen. Rösrather Straße", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Rösrather Straße", "danger": "no"}
+{"text": "Mein Nachbar bohrt jeden Sonntag, unternehmen Sie endlich etwas!", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ich schreibe Ihnen jetzt zum letzten Mal, danach gehe ich zur Zeitung! Die Unterführung am Bahnhof Dutzendteich ist von oben bis unten vollgesprüht. Erst waren es nur ein paar Kritzeleien, jetzt ist kein Quadratmeter mehr frei, sogar der Fahrplan ist übermalt. Letztes Jahr wurde das für viel Geld gestrichen und nach drei Tagen sah es wieder genauso aus. Kameras hin, Täter zahlen lassen, fertig! Aber dazu ist hier ja keiner in der Lage.", "topic": "Graffiti", "also_ok": [], "place": "Unterführung am Bahnhof Dutzendteich", "danger": "no"}
+{"text": "Im Sandkasten auf dem Spielplatz Leipziger Platz haben wir heute eine Spritze gefunden, bitte den ganzen Sand kontrollieren", "topic": "Spiel- und Bolzplätze", "also_ok": ["Wilder Müll"], "place": "Spielplatz Leipziger Platz", "danger": "yes"}
+{"text": "Rutsche hat unten eine scharfe Kante, ein Kind hat geblutet", "topic": "Spiel- und Bolzplätze", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Die Ampel vor der Kita ist aus, wir gehen da täglich mit 20 Kindern rüber.", "topic": "Ampel defekt", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Zebrastreifen vor unserer Einrichtung ist fast weg und die Autos halten nicht mehr an, heute mussten wir ein Kind zurückreißen. Siegburger Straße", "topic": "Straßenmarkierung", "also_ok": [], "place": "Siegburger Straße", "danger": "yes"}
+{"text": "Bei uns in der Kita ist die Spülmaschine kaputt", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Vor dem Kindergarten hat jemand Farbeimer und offene Lackdosen hingestellt", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Der Kleidercontainer neben dem Spielplatz steht offen, die Klappe ist abgerissen", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": null, "danger": "not clear"}
+{"text": "Baustelle direkt vorm Eingang, das Loch ist über einen Meter tief und nur mit Flatterband abgesperrt", "topic": "Straßenbaustellen", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "Gullydeckel weg!!! Hier laufen ständig Kinder lang!", "topic": "Defekte Oberfläche", "also_ok": ["Gully verstopft"], "place": null, "danger": "yes"}
+{"text": "Ein Kinderfahrrad ohne Räder liegt seit Wochen am Zaun, das will wohl keiner mehr haben", "topic": "Schrottfahrräder", "also_ok": ["Wilder Müll"], "place": null, "danger": "no"}
+{"text": "Auf dem Weg zum Frühdienst ist die ganze Kerpener Straße dunkel, keine einzige Lampe an", "topic": "Straßenbeleuchtung", "also_ok": [], "place": "Kerpener Straße", "danger": "yes"}
+{"text": "Radweg Josef-Stelzmann-Straße: Wurzelaufbrüche ohne Ende. Eine Kollegin ist nach der Nachtschicht gestürzt und war selber Patientin.", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Radweg Josef-Stelzmann-Straße", "danger": "yes"}
+{"text": "an der fahrradampel gleueler straße geht das rote licht nicht mehr, grün schon", "topic": "Ampel defekt", "also_ok": [], "place": "gleueler straße", "danger": "not clear"}
+{"text": "Linksabbieger Dürener Straße Richtung Gürtel: grün für genau zwei Autos, dann wieder Schluss", "topic": "Ampelschaltung", "also_ok": [], "place": "Dürener Straße Richtung Gürtel", "danger": "no"}
+{"text": "Fahrradständer an der Uniklinik voll mit platten, verrosteten Rädern. Wir finden morgens nichts mehr.", "topic": "Schrottfahrräder", "also_ok": [], "place": "Uniklinik", "danger": "no"}
+{"text": "Zu wenig Parkplätze für das Personal", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Die Schikane an den Gleisen ist mit Fahrradanhänger nicht zu schaffen. Sülzgürtel", "topic": "Umlaufsperren", "also_ok": [], "place": "Sülzgürtel", "danger": "no"}
+{"text": "Einkaufswagen und ein kaputter Koffer im Gebüsch neben der Haltestelle", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Die weißen Fahrradsymbole und Pfeile auf der Lindenburger Allee sind komplett abgefahren", "topic": "Straßenmarkierung", "also_ok": [], "place": "Lindenburger Allee", "danger": "no"}
+{"text": "Busfahrer ist mir vor der Nase weggefahren", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Fahrbahnmarkierung (Haltelinie) in der Drausnickstraße, Erlangen, nicht mehr erkennbar.", "topic": "Straßenmarkierung", "also_ok": [], "place": "Drausnickstraße, Erlangen", "danger": "no"}
+{"text": "Verkehrszeichen 205 an der Einmündung Hofmannstraße verdreht, für den Querverkehr nicht sichtbar. Bereits ein Beinaheunfall.", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Einmündung Hofmannstraße", "danger": "yes"}
+{"text": "Straßenablauf durch Laub zugesetzt, Rückstau bis auf den Gehweg.", "topic": "Gully verstopft", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Depotcontainer für Weißglas überfüllt, Standort Rathausplatz", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": "Rathausplatz", "danger": "no"}
+{"text": "Antrag auf Bewohnerparkausweis", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "LSA ohne Funktion, Nürnberger Straße / Werner-von-Siemens-Straße", "topic": "Ampel defekt", "also_ok": [], "place": "Nürnberger Straße / Werner-von-Siemens-Straße", "danger": "yes"}
+{"text": "Fahrbahnsetzung im Bereich der Kanalbaustelle Paul-Gossen-Straße, ca. 10 cm, für Zweiräder kritisch.", "topic": "Defekte Oberfläche", "also_ok": ["Straßenbaustellen"], "place": "Kanalbaustelle Paul-Gossen-Straße", "danger": "yes"}
+{"text": "Farbschmierereien am Stromkasten Nägelsbachstraße", "topic": "Graffiti", "also_ok": [], "place": "Nägelsbachstraße", "danger": "no"}
+{"text": "Zierbrunnen am Schlossplatz verunreinigt, Pumpe ohne Funktion.", "topic": "Sonstiges", "also_ok": [], "place": "Schlossplatz", "danger": "no"}
+{"text": "Nicht zugelassener Pkw-Anhänger mit Plattfuß, dauerhaft abgestellt neben dem Klärwerk.", "topic": "Schrott-Kfz", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ampel Clevischer Ring Ecke Bergisch Gladbacher tot. Polizei ist noch nicht da", "topic": "Ampel defekt", "also_ok": [], "place": "Clevischer Ring Ecke Bergisch Gladbacher", "danger": "yes"}
+{"text": "Von der Deutzer Brücke bis zum Neumarkt stehst du fünfmal bei rot, das ist doch Absicht", "topic": "Ampelschaltung", "also_ok": [], "place": "Von der Deutzer Brücke bis zum Neumarkt", "danger": "no"}
+{"text": "Fahrbahnstreifen auf der Severinsbruecke kaum zu erkennen bei Regen, man weiss nicht welche Spur", "topic": "Straßenmarkierung", "also_ok": [], "place": "Severinsbruecke", "danger": "not clear"}
+{"text": "Spurrillen und Loecher auf der Oestlichen Zubringerstrasse, Fahrgaeste beschweren sich schon", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Oestlichen Zubringerstrasse", "danger": "not clear"}
+{"text": "Stau", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Am Taxistand Breslauer Platz steht seit Tagen ein Unfallwagen, vorne alles weg, und keiner holt den ab", "topic": "Schrott-Kfz", "also_ok": [], "place": "Taxistand Breslauer Platz", "danger": "no"}
+{"text": "Baustellenabsperrung nachts ohne Licht, hab die erst im letzten Moment gesehen und voll gebremst. Kalk-Mülheimer", "topic": "Straßenbaustellen", "also_ok": [], "place": "Kalk-Mülheimer", "danger": "yes"}
+{"text": "Parkuhr defekt", "topic": "Sonstiges", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Einfahrt verboten Schild fehlt, jeden Tag kommt mir auf der Spichernstraße einer entgegen", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Spichernstraße", "danger": "yes"}
+{"text": "Nach Regen Aquaplaning weil die Abläufe dicht sind, gestern ist einer in die Leitplanke gerutscht. Bergischer Ring", "topic": "Gully verstopft", "also_ok": [], "place": "Bergischer Ring", "danger": "yes"}
+{"text": "Em Veedel süht et us wie Sau, üvverall Dreck un ahl Matratze.", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Dat Trottoir op d'r Bonner Stroß is janz kapott, do brichs do dir de Fööß", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Trottoir op d'r Bonner Stroß", "danger": "yes"}
+{"text": "Nä, die Ampel am Chlodwigplatz jeht ald widder nit", "topic": "Ampel defekt", "also_ok": [], "place": "Chlodwigplatz", "danger": "not clear"}
+{"text": "Der Jlascontainer is rappelvoll un de Lück stelle de Fläsche einfach donevve", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Do steht e ahl Rad ohne Kett un Sattel am Pfosten in der Merowingerstroß", "topic": "Schrottfahrräder", "also_ok": [], "place": "Merowingerstroß", "danger": "no"}
+{"text": "Et Kölsch es ze düür", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Im Volksjarten sin de Rusebeete zertrampelt, en Schand is dat", "topic": "Kölner Grün", "also_ok": [], "place": "Volksjarten", "danger": "no"}
+{"text": "Ming Hauswand is vollgeschmiert, schon widder", "topic": "Graffiti", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Parkplatzlinien nit mih zo sinn, jeder steht wie er will", "topic": "Straßenmarkierung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ne ahle Wohnwage verrottet am Rhing en Poll", "topic": "Schrott-Kfz", "also_ok": [], "place": "Rhing en Poll", "danger": "no"}
+{"text": "Soldiner Straße, Sofa und Röhrenfernseher uffm Bürgersteig, seit Tagen", "topic": "Wilder Müll", "also_ok": [], "place": "Soldiner Straße", "danger": "no"}
+{"text": "Das Denkmal am Hansaplatz ist mit roter Farbe beschmiert", "topic": "Graffiti", "also_ok": [], "place": "Denkmal am Hansaplatz", "danger": "no"}
+{"text": "ampelmännchen in grün ist ausgebrannt, nur rot leuchtet noch, schönhauser allee ecke bornholmer", "topic": "Ampel defekt", "also_ok": [], "place": "schönhauser allee ecke bornholmer", "danger": "not clear"}
+{"text": "Platten auf der Domplatte brechen weg, darunter ist es hohl, einer ist schon mit dem Fuß eingesackt", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Domplatte", "danger": "yes"}
+{"text": "Straße aufgebuddelt, Bagger weg, seit einem Jahr passiert nichts", "topic": "Straßenbaustellen", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Fenster in der S-Bahn alle zerkratzt", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Geklautes Rad? Nur noch der Rahmen hängt am Laternenmast, Görlitzer Ufer", "topic": "Schrottfahrräder", "also_ok": [], "place": "Görlitzer Ufer", "danger": "no"}
+{"text": "Diese Metallbügel, durch die man mit dem Rad Slalom fahren muss, sind total verbogen. Radweg am Teltowkanal", "topic": "Umlaufsperren", "also_ok": [], "place": "Radweg am Teltowkanal", "danger": "no"}
+{"text": "Blindensignal an der Ampel tickt Tag und Nacht extrem laut, das war früher nicht so", "topic": "Ampel defekt", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Der Gulli riecht nach faulen Eiern und das Wasser läuft nicht ab", "topic": "Gully verstopft", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Guten Tag, neben mein Haus ist viele Müll. Bitte kommen abholen. Danke", "topic": "Wilder Müll", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Die Ampel ist immer rot. Ich warte 15 Minuten und nicht grün. Haltestelle Geldernstraße/Parkgürtel", "topic": "Ampel defekt", "also_ok": ["Ampelschaltung"], "place": "Haltestelle Geldernstraße/Parkgürtel", "danger": "yes"}
+{"text": "Container für Kleidung ist voll, ich kann nicht meine Jacke geben", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Auf Fußweg ist großes Loch. Meine Mutter ist gefallen und Arm gebrochen. Adresse ist Ostmerheimer Straße", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Ostmerheimer Straße", "danger": "yes"}
+{"text": "Meine Wohnung hat Schimmel, Vermieter macht nichts", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ein Auto steht immer hier, keine Reifen, Gras wächst schon", "topic": "Schrott-Kfz", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Ich brauche Termin bei Ausländerbehörde", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "Auf Straße keine Linien mehr für Fahrrad", "topic": "Straßenmarkierung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Metall Sperre im Weg, mein Kinderwagen geht nicht durch, Park bei Bocklemünd", "topic": "Umlaufsperren", "also_ok": [], "place": "Park bei Bocklemünd", "danger": "no"}
+{"text": "Grün für Fußgänger nur 5 Sekunden, alte Leute stehen noch in Mitte und Autos fahren los", "topic": "Ampelschaltung", "also_ok": [], "place": null, "danger": "yes"}
+{"text": "ja hallo also hier an der Haltestelle Suevenstraße da liegt ein riesiger Haufen Müll so mit Säcken und einem Kinderwagen und das stinkt auch schon", "topic": "Wilder Müll", "also_ok": [], "place": "Haltestelle Suevenstraße", "danger": "no"}
+{"text": "auf der A57 äh quatsch auf der Inneren Kanalstraße ist ein Schlagloch da hat es mir fast das Lenkrad aus der Hand gerissen", "topic": "Defekte Oberfläche", "also_ok": [], "place": "Inneren Kanalstraße", "danger": "yes"}
+{"text": "also der Glascontainer hier bei uns an der Kirche der ist seit Weihnachten nicht geleert worden und überall stehen Flaschen rum", "topic": "Altkleider- und Glascontainer", "also_ok": [], "place": null, "danger": "no"}
+{"text": "Punkt eins die Straßenlampe blinkt wie in der Disco Punkt zwei ich kann nicht schlafen", "topic": "Straßenbeleuchtung", "also_ok": [], "place": null, "danger": "no"}
+{"text": "das Ortsschild von Widdersdorf ist weg wahrscheinlich geklaut", "topic": "Defekte Verkehrszeichen", "also_ok": [], "place": "Widdersdorf", "danger": "no"}
+{"text": "im Hof hinter dem Bürgeramt Ehrenfeld da gammeln so acht Fahrräder vor sich hin die gehören glaube ich keinem mehr", "topic": "Schrottfahrräder", "also_ok": [], "place": "Hof hinter dem Bürgeramt Ehrenfeld", "danger": "no"}
+{"text": "es regnet und der Abfluss an der Straße schluckt nichts mehr das steht jetzt schon bis zum Bordstein Escher Straße", "topic": "Gully verstopft", "also_ok": [], "place": "Escher Straße", "danger": "no"}
+{"text": "guten Morgen ich wollte mal was melden und zwar ich gehe ja jeden Tag mit meiner Schwester am Ginsterpfad spazieren und da hat jetzt jemand seinen ganzen Keller ausgeräumt so sieht das jedenfalls aus also Regale und Teppiche und ein alter Computer und Kisten mit Büchern und das liegt da jetzt schon die zweite Woche und es kommen immer mehr Sachen dazu weil die Leute denken aha hier darf man das vielen Dank Ausrufezeichen", "topic": "Wilder Müll", "also_ok": [], "place": "Ginsterpfad", "danger": "no"}
+{"text": "nein nicht senden ich will das löschen", "topic": null, "also_ok": [], "place": null, "danger": "no"}
+{"text": "die Packstation geht nicht auf und mein Paket ist da drin", "topic": null, "also_ok": [], "place": null, "danger": "no"}

@@ -2,7 +2,23 @@
 // It does the same steps as scikit-learn in city_reports/tfidf.py
 
 // Below this score the first category was right in only about half of the tuning reports
-export const SURE_FROM = 0.5;
+const SURE_FROM = 0.5;
+// The model also learned messages that belong to no topic, for example about noise or parked cars
+export const NO_TOPIC = "Kein passendes Thema";
+// "Loch" alone brings about 4 points for a topic, "Hallo" about 0
+const CLEAR_POINTS = 3;
+
+// The model counts parts of words, so it cannot understand "kein". Without waste or holes there is no such problem
+const NEGATED = /(?<!\p{L})(?:(?:hier|da|dort) )?(?:liegt |liegen )?kein(?:e|en|erlei)? (?:müll|abfall|dreck|unrat|sperrmüll|schlagl(?:och|öcher)|loch|löcher|graffiti|schmierereien|scherben)(?!\p{L})/giu;
+
+// These words are never marked on the page, because they say nothing about the topic
+const SMALL_WORDS = new Set((
+  "aber alle alles als auch auf aus bei beim bin bis bitte da damit dann das dass dem den der des die dies diese dieser doch dort durch ein eine einem " +
+  "einen einer es etwa für ganz gestern gibt haben hat heute hier ich ihr ihre immer ist jahr jahren jede jeden jemand jetzt kann kein keine lange liegen " +
+  "liegt mal man mehr mehrere mein meine mich mir mit monat monate monaten nach nicht noch nur ob oder ohne schon sehr seit sich sie sind stehen steht " +
+  "tag tage tagen um und uns unser unsere unter viel vom von vor war wegen weil wenn wer wieder wir wird wo woche wochen wurde zu zum zur zwei zwischen " +
+  "über"
+).split(" "));
 
 // Turn the downloaded file into quick lookups
 export function prepareModel(file) {
@@ -33,10 +49,19 @@ export function cutIntoPieces(word) {
   return pieces;
 }
 
+// Only a sure answer is filled in. If not, the page shows guesses
+export function isSure([best, second]) {
+  if (best.score < SURE_FROM) return false;
+  // The page never says "no fitting topic" if the words speak clearly for a topic
+  return best.category !== NO_TOPIC || second.points < CLEAR_POINTS;
+}
+
 // Return all categories, the best one first, and the words that spoke most for it
-export function classify(model, text) {
-  const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  const piecesOfWords = words.map((word) => cutIntoPieces(word).filter((piece) => model.position.has(piece)));
+export function classify(model, message) {
+  const text = message.replace(NEGATED, (words) => " ".repeat(words.length));
+  // Everything between two spaces is one word. Its position is needed to mark it on the page
+  const words = [...text.matchAll(/\S+/g)].map(({ 0: word, index }) => ({ word, index }));
+  const piecesOfWords = words.map(({ word }) => cutIntoPieces(word.toLowerCase()).filter((piece) => model.position.has(piece)));
 
   // 1. Count each known piece
   const counts = new Map();
@@ -64,24 +89,26 @@ export function classify(model, text) {
   const powers = sums.map((sum) => Math.exp(sum - highest));
   const total = powers.reduce((sum, power) => sum + power, 0);
   const results = model.categories
-    .map((category, index) => ({ category, index, score: powers[index] / total }))
+    .map((category, index) => ({ category, index, score: powers[index] / total, points: sums[index] - model.startValues[index] }))
     .sort((a, b) => b.score - a.score);
 
   // Which words spoke for the best category? Share the part of each piece between its words
   const best = results[0].index;
-  const parts = new Map();
-  words.forEach((word, index) => {
-    const part = piecesOfWords[index].reduce(
-      (sum, piece) => sum + (values.get(piece) / length / counts.get(piece)) * weight(piece, best), 0);
-    parts.set(word, (parts.get(word) ?? 0) + part);
-  });
-  const importantWords = [...parts]
-    .map(([word, part]) => [word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""), part])
-    .filter(([word, part]) => word.length > 2 && part > 0)
-    .sort((a, b) => b[1] - a[1])
+  const importantWords = words
+    .map(({ word, index }, position) => {
+      const part = piecesOfWords[position].reduce(
+        (sum, piece) => sum + (values.get(piece) / length / counts.get(piece)) * weight(piece, best), 0);
+      // Without the comma or the dot
+      const [inner] = word.match(/[\p{L}\p{N}].*[\p{L}\p{N}]/u) ?? [""];
+      const start = index + word.indexOf(inner);
+      return { text: inner, part, start, end: start + inner.length };
+    })
+    .filter(({ text: word, part }) => word.length > 2 && part > 0 && !SMALL_WORDS.has(word.toLowerCase()))
+    .sort((a, b) => b.part - a.part)
     // Only words that are nearly as important as the first one
-    .filter(([, part], index, all) => index < 3 && part > all[0][1] * 0.4)
-    .map(([word]) => word);
+    .filter(({ part }, position, all) => position < 3 && part > all[0].part * 0.4);
 
-  return { results: results.map(({ category, score }) => ({ category, score })), importantWords, knownPieces: counts.size };
+  // "Hier liegt" has no word that speaks for a topic
+  const sure = isSure(results) && (results[0].category === NO_TOPIC || importantWords.length > 0);
+  return { results: results.map(({ category, score, points }) => ({ category, score, points })), sure, importantWords, knownPieces: counts.size };
 }

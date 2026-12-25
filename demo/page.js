@@ -1,25 +1,33 @@
 // The page of the demo. The message is never sent anywhere
-import { SURE_FROM, classify, prepareModel } from "./classifier.js";
-import { findDangerWord, findPlace } from "./rules.js";
+import { NO_TOPIC, classify, prepareModel } from "./classifier.js";
+import { judgeDanger } from "./danger.js";
+import { findPlace, prepareNames, removePlaces } from "./places.js";
 
 const element = (id) => document.getElementById(id);
 const number = (value) => value.toLocaleString("de-DE", { useGrouping: "always" });
 // The space may not break the line, so "23" and "%" stay together
 const percent = (share) => Math.round(share * 100) + "\u00a0%";
 
-// The model learned from longer reports, but it also works with two words (results/demo_model.json)
-const MIN_WORDS = 2;
-// Four names of the city are hard to understand, so the page shows simpler ones
+// One word such as "Müll" is enough
+const MIN_LETTERS = 4;
+// Some names of the city are hard to understand, so the page shows simpler ones
 const SIMPLE_NAMES = {
   "Defekte Oberfläche": "Straßenschäden",
   "Kölner Grün": "Parks und Grünflächen",
   "Schrott-Kfz": "Schrottautos",
   "Umlaufsperren": "Schranken und Gitter",
+  "Sonstiges": "Brunnen, Automaten, Sonstiges",
 };
 const showName = (category) => SIMPLE_NAMES[category] ?? category;
+// Below this score even two guesses are often wrong
+const ASK_BELOW = 0.25;
+// A long message is not "ungenau", the model just does not know the problem
+const MANY_WORDS = 7;
 const message = element("message");
 const fields = { topic: element("topic"), place: element("place"), danger: element("danger") };
 let model;
+let dangerModel;
+let names;
 let facts;
 let typing;
 // Fields that the visitor changed. The program never overwrites them
@@ -36,16 +44,15 @@ async function load(file) {
 // Show the same text behind the text field, with a marker on the words that filled the form
 function markWords(parts) {
   const text = message.value;
-  const lower = text.toLowerCase();
-  const fieldNames = Array.from(text, () => "").concat("");
-  for (const [name, words] of Object.entries(parts)) {
-    for (const word of words.filter(Boolean)) {
-      let start = lower.indexOf(word.toLowerCase());
-      let end = start + word.length;
-      if (start < 0) continue;
+  const fieldNames = Array.from({ length: text.length + 1 }, () => "");
+  for (const [name, places] of Object.entries(parts)) {
+    for (let { start, end } of places.filter(Boolean)) {
       // Always mark the whole word, for example "gefährlich" and not only "gefähr"
       while (/[\p{L}\p{N}]/u.test(text[start - 1] ?? "")) start--;
       while (/[\p{L}\p{N}]/u.test(text[end] ?? "")) end++;
+      // A mark never starts or ends with a space
+      while (start < end && /\s/.test(text[start])) start++;
+      while (start < end && /\s/.test(text[end - 1])) end--;
       for (let index = start; index < end; index++) fieldNames[index] += name + " ";
     }
   }
@@ -69,25 +76,34 @@ function setField(name, value) {
 }
 
 // If the AI is unsure, the topic stays empty and the visitor can click one of two guesses
-function showGuesses(categories) {
+function showGuesses(results) {
+  if (results.length && results[0].score < ASK_BELOW) {
+    const isLong = message.value.trim().split(/\s+/).length >= MANY_WORDS;
+    element("guesses").replaceChildren(isLong ? "Dieses Thema erkennt die KI nicht. Bitte wählen Sie selbst." : "Das ist noch zu ungenau. Was genau ist kaputt?");
+    return;
+  }
+  const categories = results.slice(0, 2).map(({ category }) => category);
+  // "kein passendes Thema" sounds natural only as the last guess
+  categories.sort((a, b) => (a === NO_TOPIC) - (b === NO_TOPIC));
   const buttons = categories.map((category) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = showName(category);
+    button.textContent = category === NO_TOPIC ? "kein passendes Thema" : showName(category);
     button.onclick = () => { setField("topic", category); edited.add("topic"); fillForm(); };
     return button;
   });
-  element("guesses").replaceChildren(...(buttons.length ? ["Unsicher. Vielleicht ", buttons[0], " oder ", buttons[1]] : []));
+  const guesses = buttons.flatMap((button, index) => [index ? " oder " : "Unsicher. Vielleicht ", button]);
+  element("guesses").replaceChildren(...guesses);
 }
 
-const hasEnoughWords = () => message.value.split(/\s+/).filter(Boolean).length >= MIN_WORDS;
+const hasEnoughWords = () => (message.value.match(/\p{L}/gu) ?? []).length >= MIN_LETTERS;
 
 // A person can only confirm a form that has a topic
 function showButton() {
   element("confirm").disabled = !hasEnoughWords() || !fields.topic.value;
   element("confirm").textContent = "Stimmt so";
   element("status").classList.remove("done");
-  element("status").textContent = !hasEnoughWords() ? "Bitte schreiben Sie mindestens zwei Wörter."
+  element("status").textContent = !hasEnoughWords() ? "Schreiben Sie, was kaputt ist."
     : fields.topic.value ? "" : "Bitte wählen Sie ein Thema.";
 }
 
@@ -95,21 +111,24 @@ function fillForm(hint = "") {
   if (!model) return;
   const text = message.value;
   const ready = hasEnoughWords();
-  const place = findPlace(text);
-  const dangerWord = findDangerWord(text);
-  const { results, importantWords } = classify(model, text);
-  const sure = ready && results[0].score >= SURE_FROM;
+  const place = findPlace(text, names);
+  const textWithoutPlaces = removePlaces(text, names);
+  const danger = judgeDanger(dangerModel, text, textWithoutPlaces);
+  const { results, importantWords, ...answer } = classify(model, textWithoutPlaces);
+  const sure = ready && answer.sure;
 
   const found = {
-    topic: [sure ? results[0].category : "", sure ? importantWords : []],
-    place: [place ?? "", [place]],
-    danger: [ready ? (dangerWord ? "yes" : "no") : "", ready ? [dangerWord] : []],
+    topic: [sure ? results[0].category : "", sure && results[0].category !== NO_TOPIC ? importantWords : []],
+    place: [place?.text ?? "", [place]],
+    danger: [ready ? (danger ? "yes" : "no") : "", ready ? danger ?? [] : []],
   };
   for (const name of edited) delete found[name];
   for (const [name, [value]] of Object.entries(found)) setField(name, value);
   fields.topic.options[0].textContent = ready ? "Bitte wählen" : "Noch offen";
-  showGuesses(ready && !sure && found.topic ? results.slice(0, 2).map(({ category }) => category) : []);
-  element("hint").textContent = hint;
+  fields.place.placeholder = ready ? "Nicht erkannt" : "Noch offen";
+  showGuesses(ready && !sure && found.topic ? results : []);
+  const outside = found.topic?.[0] === NO_TOPIC;
+  element("hint").textContent = hint || (outside ? "Diese Meldung liest ein Mensch und leitet sie weiter." : "");
   markWords(Object.fromEntries(Object.entries(found).map(([name, [, words]]) => [name, words])));
   showButton();
 }
@@ -306,9 +325,12 @@ for (const button of document.querySelectorAll("button[data-text]")) {
 addEventListener("resize", () => { message.style.height = "auto"; message.style.height = message.scrollHeight + "px"; if (element("invitation").classList.contains("visible")) drawArrow(); });
 
 try {
-  const [modelFile, factsFile, city] = await Promise.all([load("model.json"), load("facts.json"), load("map.json")]);
+  const [modelFile, dangerFile, namesFile, factsFile, city] = await Promise.all(
+    [load("model.json"), load("danger_model.json"), load("names.json"), load("facts.json"), load("map.json")]);
   facts = factsFile;
+  dangerModel = prepareModel(dangerFile);
   model = prepareModel(modelFile);
+  names = prepareNames(namesFile);
   const values = { ...facts, ...facts.comparison };
   for (const node of document.querySelectorAll("[data-fact]")) node.textContent = number(values[node.dataset.fact]);
   for (const node of document.querySelectorAll("[data-bar]")) {
@@ -318,7 +340,9 @@ try {
   }
   for (const node of document.querySelectorAll("[data-percent]")) node.textContent = percent(values[node.dataset.percent]);
   element("weak").textContent = percent(facts.categories.find(({ name }) => name === "Straßenmarkierung").right);
-  fields.topic.append(new Option("Noch offen", ""), ...model.categories.map((name) => new Option(showName(name), name)));
+  // "Kein passendes Thema" comes last
+  const topics = [...model.categories].sort((a, b) => (a === NO_TOPIC) - (b === NO_TOPIC));
+  fields.topic.append(new Option("Noch offen", ""), ...topics.map((name) => new Option(showName(name), name)));
   drawMap(city);
   fillForm();
   typeExample(document.querySelector(".examples button").dataset.text);

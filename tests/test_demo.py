@@ -9,10 +9,9 @@ from pathlib import Path
 import pytest
 
 from city_reports.demo_map import SQUARE, blur, find_area, find_width, is_inside, join_pieces, to_metres
-from city_reports.demo_model import classify_in_node, make_small_model, save_small_model
+from city_reports.demo_model import NO_TOPIC, make_small_model, save_small_model, train_model
 from city_reports.fill_impressum import PLACEHOLDER, fill_impressum
-from city_reports.simple_rules import find_danger, find_place
-from city_reports.tfidf import build_model
+from city_reports.measure_demo import classify_in_node, score_messages
 
 DEMO = Path("demo")
 TEXTS = [
@@ -26,7 +25,7 @@ needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="Node.js is
 
 @pytest.fixture(scope="module")
 def model():
-    return build_model("letters", 0.1, "balanced").fit(TEXTS, CATEGORIES)
+    return train_model(TEXTS, CATEGORIES, [1.0] * len(TEXTS), min_texts=2)
 
 
 @needs_node
@@ -47,24 +46,111 @@ def test_important_words_explain_the_answer(model, tmp_path):
     save_small_model(model, tmp_path / "model.json")
     [answer] = classify_in_node(tmp_path / "model.json", ["Hier liegt Müll."])
     assert answer["results"][0]["category"] == "Müll"
-    assert "müll" in answer["importantWords"]
+    assert "Müll" in [word["text"] for word in answer["importantWords"]]
 
 
-# The place and danger rules exist in Python and in JavaScript, so both must give the same answer
+# The place is always copied from the text. None means that the text names no place
+PLACES = {
+    "In der Musterstraße 7 ist ein tiefes Loch.": "Musterstraße 7",
+    "laterne kaputt in der musterstr. 12": "musterstr. 12",
+    "Schlagloch in der Musterstrasse5": "Musterstrasse5",
+    "Müll vor der Anna-Muster-Str. 5-7": "Anna-Muster-Str. 5-7",
+    "Schild fehlt, Beispieler Straße Ecke Musterweg": "Beispieler Straße Ecke Musterweg",
+    "Der Radweg am Rheinufer ist kaputt": "Radweg am Rheinufer",
+    "Müll am Dom": "Dom",
+    "muell am rudolfplatz": "rudolfplatz",
+    "Laterne aus in der Venloer": "Venloer",
+    "Am alten Markt liegt Müll": "alten Markt",
+    "Scherben an der Haltestelle Neumarkt": "Haltestelle Neumarkt",
+    "Wilder Müll in Köln-Ehrenfeld": "Köln-Ehrenfeld",
+    "Loch auf der A57": "A57",
+    "Müll hinter dem Aldi": "hinter dem Aldi",
+    "Die Schulstraße 7 ist dunkel": "Schulstraße 7",
+    # Other word endings, lower case and other cities
+    "Baum umgestürzt im Englischen Garten in München": "Englischen Garten in München",
+    "Schild fehlt in der Äußeren Bayreuther Straße": "Äußeren Bayreuther Straße",
+    "müll am aachener weiher": "aachener weiher",
+    "Altes Fahrrad seit Monaten am Plärrer angekettet": "Plärrer",
+    "Müll auf dem Marktplatz in Bonn": "Marktplatz in Bonn",
+    "schmiererei an der hauswand ubierring 12": "ubierring 12", "schranke kaputt dellbrück": "dellbrück",
+    "einkaufswagen liegt im rhein": "rhein", "Müll in St. Johannis": "St. Johannis", "Der Dichtungsring ist kaputt": None,
+    "Wurzeln auf dem Radweg nach Heinersreuth": "Radweg nach Heinersreuth",
+    "Hier steht ein großer Baum neben dem neuen Haus": None, "Die Laterne nervt, weil er so flackert": None,
+    "Müll weg": None, "Kein Platz für Kinderwagen": None, "Dunkler Weg ohne Licht": None, "Mein Heimweg ist dunkel": None,
+    "Der Gehweg vor dem Supermarkt ist kaputt": None, "Loch in der Einbahnstraße": None, "Die Straße ist kaputt": None,
+    "Der Hering stinkt": None, "Das Loch ist 5 cm tief": None, "": None,
+}
+DANGERS = {
+    "Gestern ist fast jemand gestürzt": True, "Die Ampel ist komplett ausgefallen": True, "Gullideckel fehlt": True,
+    "Auf dem Spielplatz liegen Glasscherben": True, "Ein Ast droht abzubrechen": True, "Kabel hängen aus der Laterne": True,
+    "Auf der Treppe ist kein Licht mehr": True, "Die Platten auf dem Gehweg stehen hoch": True, "ampel bleibt immer rot": True,
+    "Das Schild liegt auf dem Radweg": True, "Es riecht nach Gas": True, "Schlagloch": True,
+    "Hier fehlt ein Gullydeckel": True, "Die Ampel an der Kreuzung funktioniert nicht": True, "Es brennt!": True,
+    "Gestern ist eine Frau ausgerutscht": True, "Man muss auf die Straße ausweichen": True,
+    "Die Ampel an der Venloer Str. / Ecke Innere Kanalstraße geht nicht": True, "Ein Stoppschild fehlt": True,
+    "Die Baustelle ist nicht richtig abgesperrt": True, "Die Ampel ist zu kurz grün. So geht es nicht!": False,
+    "Der Zaun am Teich ist kaputt, da kann ein Kind reinfallen": True, "Vom Haus fallen Steine auf den Gehweg": True,
+    "Mehrere Bauzäune sind umgekippt und liegen auf dem Gehweg": True, "Das Loch in der Stadtkasse wird größer": False,
+    "Mit dem Kinderwagen kommt man nicht durch": False, "Das Geländer an der Treppe ist lose": True,
+    "Die Laterne brennt nicht": False, "Im Tornetz ist ein großes Loch": False, "Das Loch wurde repariert, danke!": False,
+    "Die Ampel ist nicht defekt, aber die Grünphase ist zu kurz": False,
+    "Es besteht keine Gefahr": False, "Es ist nicht gefährlich, nur dreckig": False, "Zum Glück wurde niemand verletzt": False,
+    "Der Bus ist ohne mich gefahren": False, "Seit ungefähr drei Wochen": False, "Am Straßenrand steht ein altes Sofa": False,
+    "Die Laterne flackert": False, "Hier steht ein Unfallwagen": False, "Die Hecke muss geschnitten werden": False, "": False,
+}
+
+
 @needs_node
-def test_browser_rules_work_like_python(model, tmp_path):
+def test_rules_find_place_and_danger(model, tmp_path):
     save_small_model(model, tmp_path / "model.json")
-    texts = [
-        "In der Musterstraße 7 ist ein tiefes Loch.", "Beispieler Straße 12a, es besteht Gefahr", "Anna-Muster-Str. 5",
-        "Am Übungsplatz liegt Müll", "Die Straße ist kaputt", "Im Park auf dem Gehweg", "MUSTERSTRASSE 3 und Beispielweg",
-        "Die Löcher sind GEFÄHRLICH", "Schlagloch", "Am Straßenrand", "Musterstraßenbahn", "Das Moderloch stinkt", "",
-        "Seit ungefähr drei Wochen", "Das ist ungefährlich", "Vom Musterufer bis zum Musterring 24",
-        "Hauptstraße 5", "Hauptstraße", "Kalker Hauptstraße 55", "Bergisch Gladbacher Straße 102", "Hier Musterweg 5",
-        "Keine Gefahr", "Ein Stromkabel hängt herunter", "Ein Baum ist umgefallen",
-        "Ein Baum ist auf den Weg gefallen", "Das Bäumchen hat mir gefallen",
+    texts = [*PLACES, *DANGERS]
+    forms = dict(zip(texts, classify_in_node(tmp_path / "model.json", texts), strict=True))
+    assert {text: forms[text]["place"] for text in PLACES} == PLACES
+    assert {text: forms[text]["danger"] == "yes" for text in DANGERS} == DANGERS
+
+
+@needs_node
+def test_topic_does_not_depend_on_the_place():
+    texts = ["Müll", "Müll am Hauptbahnhof", "Müll in der Laternengasse 5", "müll am rudolfplatz"]
+    answers = classify_in_node(DEMO / "model.json", texts)
+    assert {(answer["results"][0]["category"], answer["sure"]) for answer in answers} == {("Wilder Müll", True)}
+
+
+@needs_node
+def test_negated_and_repaired_problems_are_no_problem():
+    texts = ["Hier liegt kein Müll, alles sauber", "Das Schlagloch wurde repariert, danke"]
+    for answer in classify_in_node(DEMO / "model.json", texts):
+        assert answer["results"][0]["category"] == NO_TOPIC
+
+
+# With only two answers, scikit-learn saves one row of weights. The public file needs two
+@needs_node
+def test_browser_calculates_two_answers_like_python(tmp_path):
+    texts = ["da tritt ein kind rein", "ein kind blutet", "da steht ein altes rad", "der bus ist weg"] * 3
+    model = train_model(texts, ["yes", "yes", "no", "no"] * 3, [1.0] * 12, min_texts=2)
+    save_small_model(model, tmp_path / "model.json")
+    new_texts = ["ein kind steht da", "der alte bus", ""]
+    for scores, answer in zip(model.predict_proba(new_texts), classify_in_node(tmp_path / "model.json", new_texts), strict=True):
+        for item in answer["results"]:
+            assert item["score"] == pytest.approx(scores[["no", "yes"].index(item["category"])], abs=0.01)
+
+
+# No rule knows these words, but the danger model does
+@needs_node
+def test_model_finds_danger_in_other_words():
+    texts = ["Da tritt noch ein Kind rein", "Heizung ausgefallen", "Mein Hund ist weggelaufen", "Hallo, tolle Seite!"]
+    assert [answer["danger"] for answer in classify_in_node(DEMO / "model.json", texts)] == ["yes", "no", "no", "no"]
+
+
+def test_messages_can_have_two_right_topics_or_none():
+    messages = [
+        {"text": "a", "topic": "Müll", "also_ok": ["Weg"]}, {"text": "b", "topic": "Müll", "also_ok": []},
+        {"text": "c", "topic": None, "also_ok": []}, {"text": "d", "topic": None, "also_ok": []},
     ]
-    for text, form in zip(texts, classify_in_node(tmp_path / "model.json", texts), strict=True):
-        assert (form["place"], form["danger"]) == (find_place(text), find_danger(text)), text
+    best = [{"category": name, "sure": sure} for name, sure in [("Weg", True), ("Licht", True), (NO_TOPIC, True), ("Müll", False)]]
+    scores = score_messages(messages, best)
+    assert (scores["right"], scores["sure_but_wrong"]) == (0.5, 0.5)
+    assert (scores["no_topic_recognised"], scores["sure_of_a_wrong_topic"]) == (0.5, 0.0)
 
 
 def test_public_model_has_no_digits(model):
@@ -75,7 +161,8 @@ def test_public_model_has_no_digits(model):
 def test_published_model_has_only_short_parts_of_words():
     published = json.loads((DEMO / "model.json").read_text(encoding="utf-8"))
     assert set(published) == {"categories", "start_values", "weight_step", "pieces", "importance", "weights"}
-    assert len(published["categories"]) == 17
+    # The 17 topics and one answer for everything else
+    assert len(published["categories"]) == 18 and NO_TOPIC in published["categories"]
     assert all(len(piece) <= 5 and not re.search(r"\d", piece) for piece in published["pieces"])
 
 
@@ -91,9 +178,9 @@ def test_page_blocks_other_servers(name):
 
 def test_code_never_sends_or_saves():
     code = "".join(file.read_text(encoding="utf-8") for file in DEMO.glob("*.js"))
-    # The only requests load the three files of the demo
+    # The only requests load the five files of the demo
     assert re.findall(r"fetch\([^)]*\)", code) == ["fetch(file)"]
-    assert re.findall(r"\bload\(([^)]*)\)", code) == ["file", '"model.json"', '"facts.json"', '"map.json"']
+    assert re.findall(r"\bload\(([^)]*)\)", code) == ["file", '"model.json"', '"danger_model.json"', '"names.json"', '"facts.json"', '"map.json"']
     for word in ["XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "localStorage", "sessionStorage",
                  "indexedDB", "cookie", "innerHTML", "location", "history", "console."]:
         assert word not in code
@@ -145,13 +232,29 @@ def test_published_map_has_only_numbers():
     assert 0.25 < len(waste) / sum(map(len, city["dots"])) < 0.33
 
 
+# The page explains these answers, so they must stay the same after each training
+@needs_node
+def test_examples_on_the_page_give_the_described_answers():
+    texts = re.findall(r'data-text="([^"]+)"', (DEMO / "index.html").read_text(encoding="utf-8"))
+    forms = classify_in_node(DEMO / "model.json", texts)
+    assert [(form["results"][0]["category"], form["sure"], form["place"], form["danger"]) for form in forms] == [
+        ("Defekte Oberfläche", True, "Radweg in der Musterstraße 7", "yes"),
+        ("Straßenbeleuchtung", True, "Beispielplatz", "no"),
+        ("Wilder Müll", True, "Parkallee", "no"),
+        # The three mistakes: the waste is lost, the irony is not understood, and the hedge is the real problem
+        ("Kölner Grün", True, None, "no"),
+        (NO_TOPIC, True, None, "no"),
+        ("Defekte Verkehrszeichen", True, None, "yes"),
+    ]
+
+
 # The page must show the same numbers as the result files
 def test_published_facts_fit_the_results():
     facts = json.loads((DEMO / "facts.json").read_text(encoding="utf-8"))
-    simple = json.loads(Path("results/simple_methods.json").read_text(encoding="utf-8"))
+    demo = json.loads(Path("results/demo_final.json").read_text(encoding="utf-8"))
     llm = json.loads(Path("results/llm_test_examples.json").read_text(encoding="utf-8"))
-    assert facts["right"] == simple["all"]["tfidf"]["accuracy"]
-    assert facts["comparison"]["tfidf"] == simple["sample"]["tfidf"]["accuracy"]
+    assert (facts["right"], facts["tested"]) == (demo["all"]["demo"]["accuracy"], demo["all"]["demo"]["reports"])
+    assert facts["comparison"]["demo"] == demo["sample"]["demo"]["accuracy"]
     assert facts["comparison"]["language_model"] == llm["category"]["accuracy"]
     for category in facts["categories"]:
-        assert category["right"] == simple["all"]["tfidf"]["categories"][category["name"]]["recall"]
+        assert category["right"] == demo["all"]["demo"]["categories"][category["name"]]["recall"]
