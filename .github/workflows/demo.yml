@@ -21,8 +21,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Stops if the secret is missing, so the demo never goes online without an Impressum
-      - name: Fill in the Impressum
+      # Stops if the secret is missing, so the demo never goes online without a name and email
+      - name: Fill in the name and email
         env:
           IMPRESSUM: ${{ secrets.IMPRESSUM }}
         run: python3 -m city_reports.fill_impressum

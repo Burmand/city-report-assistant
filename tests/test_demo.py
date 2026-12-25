@@ -186,14 +186,16 @@ def test_code_never_sends_or_saves():
         assert word not in code
 
 
-def test_demo_is_not_published_without_an_address():
+def test_demo_is_not_published_without_a_contact():
     page = (DEMO / "legal.html").read_text(encoding="utf-8")
-    # The repository only has the placeholder, never a real address
+    # The repository only has the placeholder, never the real contact
     assert PLACEHOLDER in page
     with pytest.raises(SystemExit):
         fill_impressum(page, "")
-    filled = fill_impressum(page, "Erika Muster\nMusterweg 1\n12345 Musterstadt\nerika@example.com\n")
-    assert "Erika Muster<br>Musterweg 1<br>12345 Musterstadt<br>erika@example.com" in filled
+    with pytest.raises(SystemExit):
+        fill_impressum(page, "Erika Muster\nMusterweg 1")
+    filled = fill_impressum(page, "Erika Muster\nerika@example.com\n")
+    assert "Erika Muster<br>erika@example.com" in filled
     assert PLACEHOLDER not in filled
 
 
