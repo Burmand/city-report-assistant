@@ -2,9 +2,11 @@
 
 Someone writes to the city: "Auf dem Radweg ist ein tiefes Loch." This project reads the message and fills in a form with topic, place and danger.
 
-<img src="docs/demo.jpg" width="640" alt="A German message on the left and the filled form on the right">
+**[Try the demo online](https://burmand.github.io/city-report-assistant/)** (in German)
 
-*The [browser demo](docs/demo.md). It uses rules and two small trained models, and it sends nothing to a server.*
+<a href="https://burmand.github.io/city-report-assistant/"><img src="docs/demo.jpg" width="640" alt="A German message on the left and the filled form on the right"></a>
+
+*The [browser demo](docs/demo.md) uses rules and two small trained models. Your text never leaves the browser.*
 
 ## How it works
 
@@ -26,9 +28,9 @@ The app takes the topic from the classifier and the danger from the language mod
 
 More numbers, including the place, are in [How I measured it](docs/evaluation.md).
 
-## Try it
+## Run it yourself
 
-This starts the demo on http://127.0.0.1:8020:
+This starts the demo on your computer at http://127.0.0.1:8020:
 
 ```powershell
 python -m http.server 8020 --bind 127.0.0.1 --directory demo

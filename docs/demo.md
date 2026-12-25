@@ -1,5 +1,7 @@
 # The browser demo
 
+The demo is online at https://burmand.github.io/city-report-assistant/
+
 The folder [`demo`](../demo) contains a German web page for people without a technical background. Someone writes a message, and a form with topic, place and danger fills itself in while they type. The words behind the answers are marked, and every field can be changed. A map shows where the reports come from. There is no language model, no n8n and no database.
 
 - **Nothing is sent or saved.** Everything runs in the browser of the visitor, so there is no server that could store a message. A browser rule (Content Security Policy) also blocks requests to other servers.
