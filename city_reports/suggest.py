@@ -1,44 +1,47 @@
 # Fill in the form for one new report. A person checks and confirms it afterwards
-import httpx
+# The app uses the code and the models of the online demo. They choose the category better than the language model,
+# and they find almost as many dangers with far fewer false alarms
 from pydantic import BaseModel
 
+from city_reports.browser_code import NO_TOPIC, classify_in_node
 from city_reports.clean_text import clean_text
-from city_reports.llm import Form, fill_form
+
+# From this score on, the category was right in 96 % of the tuning reports
+SURE_FROM = 0.8
+# In a test with training reports, the demo missed 58 of 383 dangers. 40 of them had at least this score,
+# so the app calls them "not clear" and a person looks at them. That happens for one in eight reports
+NOT_CLEAR_FROM = 0.2
 
 
 class Suggestion(BaseModel):
     category: str
     place: str | None
-    danger: str | None
+    danger: str
     # Reasons why a person must look at this form more carefully. Empty means a clear report
     check: list[str]
 
 
-def reasons_to_check(category: str, form: Form) -> list[str]:
-    check = list(form.problems)
-    # On the tuning reports the category was right much more often when both methods agreed
-    if form.category is not None and form.category != category:
+def suggest(message: str) -> Suggestion:
+    # The models were measured on cleaned texts, so they get a cleaned text here too
+    [form] = classify_in_node([clean_text(message)])
+    return make_suggestion(form)
+
+
+def make_suggestion(form: dict) -> Suggestion:
+    best = form["results"][0]
+    check = []
+    if best["category"] == NO_TOPIC:
+        check.append("no fitting category found")
+    elif best["score"] < SURE_FROM:
         check.append("category not sure")
-    if form.danger == "yes":
+    if form["place"] is None:
+        check.append("no place found")
+    danger = form["danger"]
+    if danger == "yes":
         check.append("possible danger")
-    elif form.danger == "not clear":
+    elif form["dangerScore"] >= NOT_CLEAR_FROM:
+        danger = "not clear"
         check.append("danger not clear")
-    return check
-
-
-# The simple method suggests the category, because it was better on the tuning reports
-# The language model fills in the place and the danger
-def suggest(message: str, category_model, client: httpx.Client, instructions: str) -> Suggestion:
-    # Both methods were measured on cleaned texts, so they get a cleaned text here too
-    text = clean_text(message)
-    category = str(category_model.predict([text])[0])
-
-    try:
-        form = fill_form(client, instructions, text)
-    except httpx.HTTPError:
-        # The page still works without the language model. The person fills in the empty fields
-        form = Form(place=None, danger=None, category=None, problems=["language model not available"])
-
-    return Suggestion(
-        category=category, place=form.place, danger=form.danger, check=reasons_to_check(category, form)
-    )
+    # The form needs one of the 17 categories
+    category = next(item["category"] for item in form["results"] if item["category"] != NO_TOPIC)
+    return Suggestion(category=category, place=form["place"], danger=danger, check=check)

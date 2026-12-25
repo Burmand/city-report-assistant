@@ -1,7 +1,7 @@
-# Train the category model for the app and save it
+# Train the first category model and save it. It is only needed to repeat the comparison
 # Start: python -m city_reports.train_category_model
 # The file stays outside the repository, because the model learned from real reports
-# demo_model.py makes a smaller public file without digits for the online demo
+# The app and the online demo use the better model of demo_model.py
 from pathlib import Path
 
 import joblib

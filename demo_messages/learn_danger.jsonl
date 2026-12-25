@@ -1982,3 +1982,11 @@
 {"text": "Der Verkehrsspiegel ist verdreht, man sieht nicht, ob ein Auto kommt", "danger": "yes"}
 {"text": "Glatter Gehweg, alle rutschen", "danger": "yes"}
 {"text": "Auf dem Schulweg gibt es kein Licht", "danger": "yes"}
+{"text": "Die Bahn ist mir vor der Nase weggefahren", "danger": "no"}
+{"text": "Ich bin gestern mit dem Bus nach Hause gefahren", "danger": "no"}
+{"text": "Der Bus ist einfach an uns vorbeigefahren, ohne anzuhalten", "danger": "no"}
+{"text": "Mit dem Zug gefahren und das Handy liegen gelassen", "danger": "no"}
+{"text": "Wir sind drei Runden gefahren und haben keinen Parkplatz gefunden", "danger": "no"}
+{"text": "Die Müllabfuhr ist heute an unserem Haus vorbeigefahren", "danger": "no"}
+{"text": "Der Zug ist zehn Minuten zu früh abgefahren", "danger": "no"}
+{"text": "Bin extra zum Amt gefahren, aber es war zu", "danger": "no"}

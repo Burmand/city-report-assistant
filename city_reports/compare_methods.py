@@ -13,7 +13,6 @@ from city_reports.run_llm import load_finished, result_file
 from city_reports.scoring import compare_places, score_categories
 from city_reports.settings import CATEGORY_MODEL_FILE, DATASET_DIR, FINAL_PROMPT, LABEL_DIR
 from city_reports.similar_reports import SimilarReports
-from city_reports.suggest import reasons_to_check
 
 
 # Is the category of TF-IDF right more often when the language model says the same?
@@ -27,7 +26,20 @@ def check_agreement(correct: list[str], tfidf: list[str], llm: list[str | None])
     }
 
 
-# How good are the reports where the app finds nothing to check?
+# The first app took the category from TF-IDF, and place and danger from the language model
+def reasons_to_check(category: str, form: Form) -> list[str]:
+    check = list(form.problems)
+    # On the tuning reports the category was right much more often when both methods agreed
+    if form.category is not None and form.category != category:
+        check.append("category not sure")
+    if form.danger == "yes":
+        check.append("possible danger")
+    elif form.danger == "not clear":
+        check.append("danger not clear")
+    return check
+
+
+# How good are the reports where the first app found nothing to check?
 def check_clear_reports(correct: list[str], labels: list[dict], tfidf: list[str], forms: list[Form]) -> dict:
     clear = [
         (first == right, label["danger"], compare_places(label["place"], form.place))

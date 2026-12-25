@@ -2,7 +2,7 @@
 // Start: node classify_in_node.mjs model.json danger_model.json, with a JSON list of texts as input
 import { readFileSync } from "node:fs";
 import { classify, prepareModel } from "../demo/classifier.js";
-import { judgeDanger } from "../demo/danger.js";
+import { askDangerModel, judgeDanger } from "../demo/danger.js";
 import { findPlace, prepareNames, removePlaces } from "../demo/places.js";
 
 const read = (file) => JSON.parse(readFileSync(file, "utf-8"));
@@ -16,5 +16,6 @@ console.log(JSON.stringify(texts.map((text) => {
     ...classify(model, textWithoutPlaces),
     place: findPlace(text, names)?.text ?? null,
     danger: judgeDanger(dangerModel, text, textWithoutPlaces) ? "yes" : "no",
+    dangerScore: askDangerModel(dangerModel, textWithoutPlaces).score,
   };
 })));

@@ -2,8 +2,8 @@
 import { classify } from "./classifier.js";
 
 // The rules know typical words. A small model also finds dangers that are described in other words
-// It alone decides only from this score. With a lower limit it found more, but raised too many false alarms
-const DANGER_FROM = 0.6;
+// It decides from this score on. A missed danger is worse than a false alarm, so the limit is not higher
+const DANGER_FROM = 0.5;
 
 // Each rule describes one kind of dangerous situation. The word that was found is marked on the page
 const rule = (pattern) => new RegExp(pattern
@@ -48,17 +48,25 @@ const RULES = [
   "pothole|(?:get|gets|got|been) (?:hurt|injured)|‹injured|dangerous(?!ly good)|broken glass|(?:almost|nearly) (?:fell|crashed|hit)|‹fell (?:down|over|off)|traffic lights?…(?:not working|broken|out›|‹off›)",
 ].map(rule);
 
+const withoutDenied = (text) => text.replace(new RegExp(DENIED.source, "giu"), (denied) => " ".repeat(denied.length));
+
+// How sure is the model? 1 means danger, 0 means no danger
+export function askDangerModel(model, textWithoutPlaces) {
+  const { results, importantWords } = classify(model, withoutDenied(textWithoutPlaces));
+  return { score: results.find(({ category }) => category === "yes").score, importantWords };
+}
+
 // The words that speak for danger, or null if nobody is likely to get hurt
 export function judgeDanger(model, text, textWithoutPlaces) {
   const word = findDanger(text);
   if (word) return [word];
-  const { results: [best], importantWords } = classify(model, textWithoutPlaces);
-  return best.category === "yes" && best.score >= DANGER_FROM ? importantWords : null;
+  const { score, importantWords } = askDangerModel(model, textWithoutPlaces);
+  return score >= DANGER_FROM ? importantWords : null;
 }
 
 // Rules: the first words that speak for danger with their position in the text, or null
 export function findDanger(text) {
-  const rest = text.replace(new RegExp(DENIED.source, "giu"), (denied) => " ".repeat(denied.length));
+  const rest = withoutDenied(text);
   let first = null;
   for (const pattern of RULES) {
     const found = rest.match(pattern);

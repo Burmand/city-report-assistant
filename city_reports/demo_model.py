@@ -1,9 +1,11 @@
-# Train the category model for the online demo and make the small public file
-# Start: python -m city_reports.demo_model
-# It learns from all days of 2024 and 2025 and from invented short messages in demo_messages
-# The settings were chosen with the tuning reports and with demo_messages/tune.jsonl
+# Train the category model for the app and the online demo and make the small public file
+# Start: python -m city_reports.demo_model, or with --for-tuning
+# It learns from all days of January 2024 to March 2026 and from invented short messages in demo_messages
+# The settings were chosen with the tuning reports and with demo_messages/tune.jsonl. For that, the model must not
+# know the tuning reports (--for-tuning). The finished model learns from them too, because more reports help
 # The demo calculates in the browser of the visitor, so the file is public
 # It contains only parts of words with up to 5 letters. Each part comes from at least eight texts
+import argparse
 import base64
 import json
 import random
@@ -18,13 +20,14 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
+from city_reports.browser_code import MODEL_FILE, NO_TOPIC
 from city_reports.files import read_lines
 from city_reports.settings import DATASET_DIR, DEMO_MODEL_FILE
 
-MODEL_FILE = Path("demo/model.json")
 MESSAGE_DIR = Path("demo_messages")
-# The 18th answer, for messages about noise, parked cars, lost cats and so on
-NO_TOPIC = "Kein passendes Thema"
+
+# The finished model also learns from the tuning reports
+LEARNING_SETS = ["train", "train_more", "tune", "tune_more"]
 
 MIN_TEXTS = 8
 ALPHA = 0.3
@@ -34,8 +37,6 @@ TOPIC_WEIGHT = 3
 NO_TOPIC_WEIGHT = 2.5
 # 0 would treat all reports the same, 1 would give each category the same total weight. 0.5 is the square root
 BALANCE = 0.5
-# With 40,000 of about 60,000 pieces the scores on the tuning texts stayed the same. With 20,000 they fell
-MAX_PIECES = 40_000
 
 
 # Words such as "bei uns" or "vor unserem Haus" are typical for messages without a topic, but they say nothing
@@ -56,8 +57,8 @@ def add_frames(messages: list[dict]) -> list[dict]:
     return messages + [{**message, "text": choose.choice(FRAMES).format(message["text"])} for message in messages]
 
 
-def load_learning_texts() -> tuple[list[str], list[str], list[float]]:
-    reports = read_lines(DATASET_DIR / "train.jsonl") + read_lines(DATASET_DIR / "train_more.jsonl")
+def load_learning_texts(names: list[str]) -> tuple[list[str], list[str], list[float]]:
+    reports = [report for name in names for report in read_lines(DATASET_DIR / f"{name}.jsonl")]
     with_topic = add_frames(read_lines(MESSAGE_DIR / "learn_topics.jsonl"))
     without_topic = add_frames(read_lines(MESSAGE_DIR / "learn_no_topic.jsonl"))
     texts = [item["text"] for item in reports + with_topic + without_topic]
@@ -106,11 +107,7 @@ def make_small_model(model: Pipeline) -> dict:
         # With two answers, scikit-learn saves only the weights of the second one. The first one has the opposite weights
         weights, start_values = np.vstack([-weights, weights]) / 2, np.append(-start_values, start_values) / 2
     # Only the difference between the categories matters, so the average weight of each piece can go
-    weights = weights - weights.mean(axis=0)
-    # A piece with small weights changes almost nothing. Without these pieces the file is smaller and equally good
-    influence = np.abs(weights).max(axis=0) * vectorizer.idf_ * keep
-    keep &= influence >= np.sort(influence)[-min(MAX_PIECES, len(influence))]
-    weights = weights[:, keep]
+    weights = (weights - weights.mean(axis=0))[:, keep]
     # Round each weight to a whole number from -127 to 127. Then it needs one byte and not four
     step = float(np.abs(weights).max()) / 127
     small_weights = np.round(weights / step).astype(np.int8)
@@ -131,7 +128,10 @@ def save_small_model(model: Pipeline, path: Path) -> None:
 
 
 def main() -> None:
-    model = train_model(*load_learning_texts())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--for-tuning", action="store_true", help="leave out the tuning reports, to measure with them")
+    names = LEARNING_SETS[:2] if parser.parse_args().for_tuning else LEARNING_SETS
+    model = train_model(*load_learning_texts(names))
     DEMO_MODEL_FILE.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, DEMO_MODEL_FILE)
     save_small_model(model, MODEL_FILE)

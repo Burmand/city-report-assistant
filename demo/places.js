@@ -8,8 +8,8 @@ export const plain = (word) => word.toLowerCase().replaceAll("ß", "ss")
 const STREET_ENDING = /(strasse|weg|platz|allee|gasse|ufer|damm|markt|gurtel|wall|brucke|pfad|ring|park)$/;
 // "Gehweg" or "Parkplatz" say what it is, not where it is
 const NO_NAME = new RegExp("^(" + [
-  "(ab|arbeits|aus|bau|baustellen|burger|damm|deich|erlebnis|ersatz|fahr|fahrad|fahrrad|fahrt|feld|flucht|flur|friedhofs|fuss|fussganger|garagen|garten|geh|graben|haupt|haus|heim|hin|hof|holz|jakobs|kies|kinder|kinderwagen|kreuz|kurz|neben|not|panorama|park|parkplatz|pilger|privat|promenaden|rad|reit|rettungs|rhein|rollstuhl|ruck|rund|schleich|schotter|schul|seiten|spazier|stich|stufen|trampel|transport|treppen|uber|ufer|uferrad|um|umleitungs|und|verbindungs|wald|wander|wasser|weg|wiesen|wirtschaft|wirtschafts|zebrastreifen|zu|zubringer)*weg|geheweg|asphaltweg",
-  "(ablade|abstell|ankunfts|arbeits|aussichts|auto|bahnhofs|basketball|bau|beach|behinderten|behindertenpark|behindertenstell|besucher|bolz|bus|camping|container|dreh|e|ersatz|fahrrad|fahrradabstell|fahrradstell|fest|flug|frauen|frei|fussball|golf|grill|haupt|holz|hunde|innen|kfz|kinder|kinderspiel|kirch|kunden|lade|lager|liege|lkw|markt|motorrad|mull|neben|park|parkplatz|pkw|quartiers|rad|rast|roller|sammel|schau|schlaf|schul|sitz|skate|spiel|sport|stand|stell|streetball|studien|tanz|taxi|tennis|tischtennis|tummel|umschlag|unfall|volleyball|vor|wasser|wende)*platz",
+  "(ab|arbeits|aus|bau|baustellen|burger|damm|deich|erlebnis|ersatz|fahr|fahrad|fahrrad|fahrt|feld|flucht|flur|friedhofs|fuss|fussganger|garagen|garten|geh|graben|haupt|haus|heim|hin|hof|holz|jakobs|kies|kinder|kinderwagen|kreuz|kurz|neben|not|panorama|park|parkplatz|pilger|privat|promenaden|rad|reit|rettungs|rhein|rollstuhl|ruck|rund|schleich|schotter|schul|seiten|spazier|stich|stufen|trampel|transport|treppen|uber|ufer|uferrad|um|umleitungs|und|verbindungs|wald|wander|wasser|weg|wiesen|wirtschaft|wirtschafts|wohn|zebrastreifen|zu|zubringer)*weg|geheweg|asphaltweg",
+  "(ablade|mullablage|abstell|ankunfts|arbeits|aussichts|auto|bahnhofs|basketball|bau|beach|behinderten|behindertenpark|behindertenstell|besucher|bolz|bus|camping|container|dreh|e|ersatz|fahrrad|fahrradabstell|fahrradstell|fest|flug|frauen|frei|friedhof|friedhofs|fussball|golf|grill|haupt|holz|hunde|innen|kfz|kinder|kinderspiel|kirch|kunden|lade|lager|liege|lkw|markt|motorrad|mull|neben|park|parkplatz|pkw|quartiers|rad|rast|roller|sammel|schau|schlaf|schrott|schul|sitz|skate|spiel|sport|stand|stell|streetball|studien|tanz|taxi|tennis|tischtennis|tummel|umschlag|unfall|volleyball|vor|wald|wander|wasser|wende)*platz",
   "(anlieger|auto|bundes|durchgangs|einbahn|einkaufs|fahrrad|fern|gemeinde|geschafts|hauptverkehrs|kreis|land|neben|orts|parallel|quer|sack|schnell|schul|seiten|spiel|stadt|stich|umgehungs|umleitungs|verkehrs|vorfahrt|vorfahrts|wohn|zubringer|zufahrts)*strasse",
   "(durchgangs|gosse|sack)*gasse", "(auto|autobahn|bahn|eisenbahn|fahrrad|fluss|fuss|fussganger|holz|kanal|rad|rhein|strassen|zug)*brucke",
   "(arbeits|bau|bio|discount|drogerie|einkaufs|elektro|end|fach|floh|frisch|garten|getranke|gross|lebensmittel|media|mobel|stadt|super|trodel|troedel|verbraucher|weihnachts|wochen)*markt",
@@ -17,7 +17,7 @@ const NO_NAME = new RegExp("^(" + [
   "(bahn|deich|erd|haupt|schutz|stadt|staub|strassen)*damm", "(erd|kra|larmschutz|schutz|stadt|uber|ur)*wall", "(autobahn|grun|sicherheits)*gurtel", "(allee)",
   "(barfuss|fuss|garten|lehr|natur|trampel|wald|waldlehr)*pfad",
   ".*(her|sper|ger|dichtungs|gummi|metall|schlussel|baumschutz|spur|er|kleber|ohr|finger|reifen|stahl|beton|baum)ring|ring|gering|e?hering|sparring|(b|sp)ring|boxring|dichtring|absperring",
-  "durchweg|unterweg|weg|platz",
+  "durchweg|unterweg|weg|platz", "traurhalle",
 ].join("|") + ")$");
 // Before "Straße" or "Platz" these words are no name: "diese Straße", "kein Platz"
 const SMALL = new Set((
@@ -86,7 +86,7 @@ export function prepareNames(file) {
   }
   // "in der Venloer" means the "Venloer Straße"
   const short = new Set((file.street ?? []).map((name) => name.match(/^(\p{L}+er) Straße$/u)?.[1]).filter(Boolean).map(plain));
-  ["kolner", "oberer", "unterer", "neuer", "alter"].forEach((word) => short.delete(word));
+  ["kolner", "oberer", "unterer", "neuer", "alter", "oder"].forEach((word) => short.delete(word));
   return { names, koeln, short };
 }
 
@@ -119,8 +119,12 @@ function findAll(text, { names, koeln, short }) {
       // Without a capital letter, a single word such as "flora" needs the right word before it: "in nippes", "am eigelstein"
       const wordsBefore = ["district", "town"].includes(kind) ? BEFORE_DISTRICT : kind === "other" ? [] : BEFORE_STOP;
       // On a phone, many people write everything in small letters. Then small letters say nothing
-      const smallOk = allSmall && keys[0] !== "weiss" && (kind === "district" || ["am", "im", "in", "beim"].includes(before));
+      const smallOk = allSmall && (kind === "district" || ["am", "im", "in", "beim"].includes(before));
       if (!isStreet && !part.some(capital) && size === 1 && !wordsBefore.includes(before) && !smallOk) continue;
+      // "in weiß markieren" is a colour, "in Weiß" is a district
+      if (keys[0] === "weiss" && size === 1 && !capital(part[0])) continue;
+      // "ein Loch im Feld" does not mean the street "Im Feld"
+      if (/^(?:im feld|am damm)$/.test(keys.join(" ")) && !capital(part[0]) && !/^ \d/.test(text.slice(part[1].end))) continue;
       const isShort = words.length <= 6;
       if (kind === "town" && !BEFORE_TOWN.includes(before) && !(size === 1 && isShort)) continue;
       if (kind === "other" && size === 1 && !BEFORE_PLACE.includes(before) && !isShort && last < words.length - 1) continue;
@@ -179,8 +183,8 @@ function findAll(text, { names, koeln, short }) {
   return places.sort((a, b) => a.start - b.start);
 }
 
-const LINK = /^\s*(?:,?\s*(?:an der\s+)?(?:ecke|kreuzung|\/|\/\s?ecke|-|–|und|bis(?: zur| zum)?|richtung|fahrtrichtung|in richtung|(?:auf |in )?höhe(?: der| des| von)?|nähe|in|gegenüber)|,)\s*(?:der\s+|dem\s+|zur\s+|zum\s+)?$/iu;
-const FRONT = /(?:(?:^|(?<=[\s(]))(?:(?:ecke|kreuzung|zwischen|hinter|hinterm|unter|unterm|neben|gegenüber|haltestelle|bushaltestelle|hst|spielplatz|bolzplatz|parkplatz|behindertenparkplatz|parkhaus|park|friedhof|(?:s-)?bahnhof|(?:bahn|fußgänger)?unterführung|brücke|tunnel|kita|schule|grundschule|ggs|kirche|treppe|eingang|einfahrt|ausfahrt|zugang|denkmal|wiese|grünstreifen|grünanlage|bahndamm|wartehäuschen|kreisverkehr|zebrastreifen|radweg|gehweg|fußweg|fahrradweg|bürgersteig|parkplatz|weg|ortsausgang|ortseingang)(?:\s+(?:nach|richtung|an der|am|an den|der|dem|den|in der|von der|vom|von|auf der|auf dem|zur|zum|im|vor der|vor dem|hinter der|hinter dem|neben der|neben dem|zwischen))?|in der nähe(?: der| des| vom| von)?)\s+)$/iu;
+const LINK = /^\s*(?:,?\s*(?:an der\s+)?(?:ecke|kreuzung|zwischen|\/|\/\s?(?:ecke|höhe)|-|–|und|bis(?: zur| zum)?|richtung|fahrtrichtung|in richtung|(?:auf |in )?höhe(?: der| des| von)?|nähe|in|gegenüber)|,)\s*(?:der\s+|dem\s+|zur\s+|zum\s+)?$/iu;
+const FRONT = /(?:(?:^|(?<=[\s(]))(?:(?:ecke|kreuzung|zwischen|hinter|hinterm|unter|unterm|neben|gegenüber|haltestelle|bushaltestelle|hst|\p{L}*(?:spiel|bolz|ball|park|skate)platz|parkhaus|park|friedhof|(?:s-)?bahnhof|(?:bahn|fußgänger)?unterführung|brücke|tunnel|kita|schule|grundschule|ggs|kirche|treppe|eingang|einfahrt|ausfahrt|zugang|denkmal|wiese|grünstreifen|grünanlage|bahndamm|wartehäuschen|kreisverkehr|zebrastreifen|radweg|gehweg|fußweg|fahrradweg|bürgersteig|parkplatz|weg|ortsausgang|ortseingang)(?:\s+(?:nach|richtung|an der|am|an den|der|dem|den|in der|von der|vom|von|auf der|auf dem|zur|zum|im|vor der|vor dem|hinter der|hinter dem|neben der|neben dem|zwischen))?|in der nähe(?: der| des| vom| von)?)\s+)$/iu;
 
 export function findPlace(text, known) {
   const places = findAll(text, known);
@@ -198,7 +202,7 @@ export function findPlace(text, known) {
   for (const place of places) {
     const before = joined.at(-1);
     const between = before && text.slice(before.end, place.start);
-    if (before && place.start >= before.end && LINK.test(between) && !(/und|,|-/.test(between) && before.number && place.number) && !(/^\s*,?\s*$|^[\s,]*in\s/i.test(between) && !["district", "town"].includes(place.kind) && !(["district", "town"].includes(before.kind) && place.street))) {
+    if (before && place.start >= before.end && LINK.test(between) && !(/und|,|-/.test(between) && !/ecke/i.test(between) && before.number && place.number) && !(/^\s*,?\s*$|^[\s,]*in\s/i.test(between) && !["district", "town"].includes(place.kind) && !(["district", "town"].includes(before.kind) && place.street))) {
       before.end = place.end; before.street ||= place.street; before.number ||= place.number; before.parts += 1;
       before.strength = Math.max(before.strength, STRENGTH[place.kind]);
     } else joined.push({ ...place, parts: 1, strength: STRENGTH[place.kind] });

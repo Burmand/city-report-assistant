@@ -8,10 +8,11 @@ from pathlib import Path
 
 import pytest
 
+from city_reports.browser_code import NO_TOPIC, classify_in_node
 from city_reports.demo_map import SQUARE, blur, find_area, find_width, is_inside, join_pieces, to_metres
-from city_reports.demo_model import NO_TOPIC, make_small_model, save_small_model, train_model
+from city_reports.demo_model import make_small_model, save_small_model, train_model
 from city_reports.fill_impressum import PLACEHOLDER, fill_impressum
-from city_reports.measure_demo import classify_in_node, score_messages
+from city_reports.measure_demo import score_messages
 
 DEMO = Path("demo")
 TEXTS = [
@@ -33,7 +34,7 @@ def test_browser_code_calculates_like_python(model, tmp_path):
     save_small_model(model, tmp_path / "model.json")
     # Without digits, because the public model does not know them
     texts = ["Die LATERNE ist dunkel!", "Müll, Müll und\nnoch mehr Müll", "ein Loch", "öäü ß 😀", "a", ""]
-    answers = classify_in_node(tmp_path / "model.json", texts)
+    answers = classify_in_node(texts, tmp_path / "model.json")
     for scores, answer in zip(model.predict_proba(texts), answers, strict=True):
         expected = dict(zip(model.classes_, scores, strict=True))
         assert {item["category"] for item in answer["results"]} == set(expected)
@@ -44,7 +45,7 @@ def test_browser_code_calculates_like_python(model, tmp_path):
 @needs_node
 def test_important_words_explain_the_answer(model, tmp_path):
     save_small_model(model, tmp_path / "model.json")
-    [answer] = classify_in_node(tmp_path / "model.json", ["Hier liegt Müll."])
+    [answer] = classify_in_node(["Hier liegt Müll."], tmp_path / "model.json")
     assert answer["results"][0]["category"] == "Müll"
     assert "Müll" in [word["text"] for word in answer["importantWords"]]
 
@@ -75,6 +76,10 @@ PLACES = {
     "schmiererei an der hauswand ubierring 12": "ubierring 12", "schranke kaputt dellbrück": "dellbrück",
     "einkaufswagen liegt im rhein": "rhein", "Müll in St. Johannis": "St. Johannis", "Der Dichtungsring ist kaputt": None,
     "Wurzeln auf dem Radweg nach Heinersreuth": "Radweg nach Heinersreuth",
+    # A street between two others, and words that only look like a name
+    "Loch in der Musterstraße zwischen Beispielweg und Testallee": "Musterstraße zwischen Beispielweg und Testallee",
+    "Scherben, Musterstr. 5, Ecke Beispielweg 7": "Musterstr. 5, Ecke Beispielweg 7",
+    "Bitte die Linie in weiß markieren": None, "Müll liegt im Feld": None, "Oder ist das normal?": None,
     "Hier steht ein großer Baum neben dem neuen Haus": None, "Die Laterne nervt, weil er so flackert": None,
     "Müll weg": None, "Kein Platz für Kinderwagen": None, "Dunkler Weg ohne Licht": None, "Mein Heimweg ist dunkel": None,
     "Der Gehweg vor dem Supermarkt ist kaputt": None, "Loch in der Einbahnstraße": None, "Die Straße ist kaputt": None,
@@ -104,7 +109,7 @@ DANGERS = {
 def test_rules_find_place_and_danger(model, tmp_path):
     save_small_model(model, tmp_path / "model.json")
     texts = [*PLACES, *DANGERS]
-    forms = dict(zip(texts, classify_in_node(tmp_path / "model.json", texts), strict=True))
+    forms = dict(zip(texts, classify_in_node(texts, tmp_path / "model.json"), strict=True))
     assert {text: forms[text]["place"] for text in PLACES} == PLACES
     assert {text: forms[text]["danger"] == "yes" for text in DANGERS} == DANGERS
 
@@ -112,14 +117,14 @@ def test_rules_find_place_and_danger(model, tmp_path):
 @needs_node
 def test_topic_does_not_depend_on_the_place():
     texts = ["Müll", "Müll am Hauptbahnhof", "Müll in der Laternengasse 5", "müll am rudolfplatz"]
-    answers = classify_in_node(DEMO / "model.json", texts)
+    answers = classify_in_node(texts)
     assert {(answer["results"][0]["category"], answer["sure"]) for answer in answers} == {("Wilder Müll", True)}
 
 
 @needs_node
 def test_negated_and_repaired_problems_are_no_problem():
     texts = ["Hier liegt kein Müll, alles sauber", "Das Schlagloch wurde repariert, danke"]
-    for answer in classify_in_node(DEMO / "model.json", texts):
+    for answer in classify_in_node(texts):
         assert answer["results"][0]["category"] == NO_TOPIC
 
 
@@ -130,7 +135,7 @@ def test_browser_calculates_two_answers_like_python(tmp_path):
     model = train_model(texts, ["yes", "yes", "no", "no"] * 3, [1.0] * 12, min_texts=2)
     save_small_model(model, tmp_path / "model.json")
     new_texts = ["ein kind steht da", "der alte bus", ""]
-    for scores, answer in zip(model.predict_proba(new_texts), classify_in_node(tmp_path / "model.json", new_texts), strict=True):
+    for scores, answer in zip(model.predict_proba(new_texts), classify_in_node(new_texts, tmp_path / "model.json"), strict=True):
         for item in answer["results"]:
             assert item["score"] == pytest.approx(scores[["no", "yes"].index(item["category"])], abs=0.01)
 
@@ -139,7 +144,7 @@ def test_browser_calculates_two_answers_like_python(tmp_path):
 @needs_node
 def test_model_finds_danger_in_other_words():
     texts = ["Da tritt noch ein Kind rein", "Heizung ausgefallen", "Mein Hund ist weggelaufen", "Hallo, tolle Seite!"]
-    assert [answer["danger"] for answer in classify_in_node(DEMO / "model.json", texts)] == ["yes", "no", "no", "no"]
+    assert [answer["danger"] for answer in classify_in_node(texts)] == ["yes", "no", "no", "no"]
 
 
 def test_messages_can_have_two_right_topics_or_none():
@@ -238,14 +243,14 @@ def test_published_map_has_only_numbers():
 @needs_node
 def test_examples_on_the_page_give_the_described_answers():
     texts = re.findall(r'data-text="([^"]+)"', (DEMO / "index.html").read_text(encoding="utf-8"))
-    forms = classify_in_node(DEMO / "model.json", texts)
+    forms = classify_in_node(texts)
     assert [(form["results"][0]["category"], form["sure"], form["place"], form["danger"]) for form in forms] == [
         ("Defekte Oberfläche", True, "Radweg in der Musterstraße 7", "yes"),
         ("Straßenbeleuchtung", True, "Beispielplatz", "no"),
         ("Wilder Müll", True, "Parkallee", "no"),
         # The three mistakes: the waste is lost, the irony is not understood, and the hedge is the real problem
         ("Kölner Grün", True, None, "no"),
-        (NO_TOPIC, True, None, "no"),
+        (NO_TOPIC, False, None, "no"),
         ("Defekte Verkehrszeichen", True, None, "yes"),
     ]
 

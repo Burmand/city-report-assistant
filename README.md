@@ -10,21 +10,21 @@ Someone writes to the city: "Auf dem Radweg ist ein tiefes Loch." This project r
 
 ## How it works
 
-The full app is a web page with a FastAPI service behind it. A classifier picks the topic, and a small language model in Ollama fills in place and danger. A person corrects the form on the page before it is saved in PostgreSQL. There is also an [n8n workflow](docs/setup.md#n8n-workflow-optional) with its own form that uses the same service.
+The full app is a web page with a FastAPI service behind it. It uses the same models and rules as the demo. A person corrects the form on the page before it is saved in PostgreSQL. There is also an [n8n workflow](docs/setup.md#n8n-workflow-optional) with its own form that uses the same service.
 
-## A simple classifier beat the language model on topics
+## Simple models replaced the language model
 
-I compared a small language model with simpler methods on 204 real reports from the city of Köln. The city had already sorted them into 17 topics, and I marked the 46 dangerous ones myself.
+I started with a small language model and compared it with simpler methods on 204 real reports from the city of Köln. The city had already sorted them into 17 topics, and I marked the 46 dangerous ones myself.
 
 | | Topic: accuracy | Topic: macro F1 | Dangers found | False alarms |
 |---|---|---|---|---|
 | Language model (qwen2.5:3b) | 0.58 | 0.57 | **35 of 46** | 48 |
-| Classifier and danger rules | 0.73 | 0.72 | 20 of 46 | **9** |
-| Browser demo | **0.77** | **0.77** | 32 of 46 | 13 |
+| First classifier and danger rules | 0.73 | 0.72 | 20 of 46 | **9** |
+| Current version | **0.75** | **0.75** | 32 of 46 | 15 |
 
-The classifier is TF-IDF with logistic regression. It needs less than a millisecond, and the language model takes 5.6 seconds for a whole form on my laptop. But the classifier learned from 5,052 older reports (58,389 in the demo), and the language model only got instructions and six examples.
+The current version uses TF-IDF with logistic regression for the topic, rules for the place, and rules plus a second small model for the danger. The topic model learned from 64,550 older reports, and the language model only got instructions and six examples. On 17,260 newer reports, it reaches an accuracy of 0.84 and a macro F1 of 0.78.
 
-The app takes the topic from the classifier and the danger from the language model, because a missed danger is worse than a false alarm. The demo is newer. It finds almost as many dangers with far fewer false alarms, but its models are not in the app yet.
+The language model found three more dangers, but with three times as many false alarms. So the app no longer uses it. If the danger model is unsure, the app answers "not clear" and a person has to look. This happened for 30 of the 204 reports, and 11 of the 14 missed dangers were among them. (The language model did the same for 9 of its 11.) An answer now takes about half a second, not 5.6 seconds.
 
 More numbers, including the place, are in [How I measured it](docs/evaluation.md).
 
@@ -36,13 +36,13 @@ This starts the demo on your computer at http://127.0.0.1:8020:
 python -m http.server 8020 --bind 127.0.0.1 --directory demo
 ```
 
-The full app needs Python 3.14, Docker and about 3 GB of free memory. See the [setup guide](docs/setup.md).
+The full app needs Python 3.14, Node.js and Docker. See the [setup guide](docs/setup.md).
 
 ## Limits
 
 - No version finds every danger, so do not rely on it for safety.
 - Nobody else checked my danger labels.
 - I [added a small model](docs/demo.md#is-it-better-than-the-first-version) after the demo found only 27 of the 46 dangers, so 32 may be too optimistic.
-- A language model wrote some of the training data for the demo (example messages and danger labels). The 204 test reports are real.
+- A language model wrote some of the training data (example messages and danger labels). The 204 test reports are real.
 
 The reports are open data from the city of Köln ("Sag's uns"). They are not in this repository, because some contain personal data.

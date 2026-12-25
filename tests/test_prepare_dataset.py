@@ -5,6 +5,7 @@ import pytest
 
 from city_reports.categories import MERGED_CATEGORIES, merge_category
 from city_reports.prepare_dataset import find_period, prepare_more_reports, prepare_reports
+from city_reports.settings import LAST_PERIODS
 
 
 def make_report(number: int, day: str, text: str, code: str = "1.1") -> dict:
@@ -103,3 +104,8 @@ def test_more_reports_never_repeat_a_test_text():
     # Short reports are only for learning, and a repeated text stays in the test
     assert [report["id"] for report in more["train_more"]] == ["3"]
     assert [report["id"] for report in more["new_test"]] == ["5"]
+
+    # The last test never repeats a text that the demo has learned or that was tested before
+    new_reports = [make_report(7, "2026-08-01", text), make_report(8, "2026-08-02", "Sofa auf dem Weg"), make_report(9, "2026-08-03", "Neues Loch im Gehweg gefunden")]
+    last = prepare_more_reports(new_reports, periods | more, LAST_PERIODS)
+    assert [report["id"] for report in last["last_test"]] == ["9"]

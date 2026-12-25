@@ -80,7 +80,7 @@ async function work(button, text, step) {
   button.disabled = false;
 }
 
-element("fill").onclick = () => work(element("fill"), "Reading the message. This can take some seconds.", async () => {
+element("fill").onclick = () => work(element("fill"), "Reading the message.", async () => {
   const text = element("message").value.trim();
   if (text.length < 10) throw new Error("the message is too short.");
   element("form").hidden = true;

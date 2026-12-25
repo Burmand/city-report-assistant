@@ -7,7 +7,7 @@ from pathlib import Path
 
 from city_reports.categories import MERGED_CATEGORIES, merge_category
 from city_reports.clean_text import clean_text
-from city_reports.settings import DATASET_DIR, MORE_PERIODS, MORE_RAW_DIR, PERIODS, RAW_DIR
+from city_reports.settings import DATASET_DIR, LAST_PERIODS, LAST_RAW_DIR, MORE_PERIODS, MORE_RAW_DIR, PERIODS, RAW_DIR
 
 MIN_WORDS = 5
 # Visitors of the demo write short messages, so its model also learns from short reports
@@ -69,14 +69,16 @@ def make_key(text: str) -> str:
     return " ".join(text.lower().split())
 
 
-# The additional reports for the demo. A text that is already in one of the three periods is left out
-def prepare_more_reports(raw_reports: list[dict], periods: dict[str, list[dict]]) -> dict[str, list[dict]]:
-    more = {name: [] for name, *_ in MORE_PERIODS}
-    seen_texts = {make_key(report["text"]) for reports in periods.values() for report in reports}
+# The additional reports for the demo. A text that is already in "known" is left out
+def prepare_more_reports(
+    raw_reports: list[dict], known: dict[str, list[dict]], more_periods: list[tuple] = MORE_PERIODS
+) -> dict[str, list[dict]]:
+    more = {name: [] for name, *_ in more_periods}
+    seen_texts = {make_key(report["text"]) for reports in known.values() for report in reports}
     # The newest report comes first, so a repeated text stays in the test and never in the training
     for report in sorted(raw_reports, key=lambda item: datetime.fromisoformat(item["requested_datetime"]), reverse=True):
         text = clean_text(report["description"])
-        name = find_period(datetime.fromisoformat(report["requested_datetime"]).date(), MORE_PERIODS)
+        name = find_period(datetime.fromisoformat(report["requested_datetime"]).date(), more_periods)
         if len(text.split()) < (MIN_WORDS_DEMO if name == "train_more" else MIN_WORDS) or make_key(text) in seen_texts:
             continue
         seen_texts.add(make_key(text))
@@ -103,6 +105,13 @@ def main() -> None:
         for name, reports in more.items():
             save_reports(name, reports)
             print(f"{name}: {len(reports)} reports")
+        if LAST_RAW_DIR.exists():
+            # The API uses another time zone, so the last day ends at 1 a.m. of the next day in Köln
+            last_day = str(LAST_PERIODS[-1][2])
+            raw_last = [report for report in load_raw_reports(LAST_RAW_DIR) if report["requested_datetime"][:10] <= last_day]
+            last = prepare_more_reports(raw_last, periods | more, LAST_PERIODS)["last_test"]
+            save_reports("last_test", last)
+            print(f"last_test: {len(last)} reports")
 
     # Print only numbers, never texts
     print(f"Downloaded: {len(raw_reports)}")

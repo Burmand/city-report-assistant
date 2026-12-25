@@ -2,7 +2,7 @@
 
 The app has no login. It is made for one computer, not for the internet.
 
-You need Docker, Python 3.14 or newer and about 3 GB of free memory for the language model.
+You need Docker, Python 3.14 or newer and Node.js 22.7 or newer. The app uses the JavaScript code and the small models of the [browser demo](demo.md), so there is nothing to train.
 
 ```powershell
 git clone https://github.com/Burmand/city-report-assistant.git
@@ -10,23 +10,14 @@ cd city-report-assistant
 Copy-Item .env.example .env
 ```
 
-Open `.env` and set your own local password in **both** lines, with letters and digits only. Also choose a data folder outside the repository. Then:
+Open `.env` and set your own local password in **both** lines, with letters and digits only. The data folder is only needed to repeat the measurements. Then:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-docker compose up -d db ollama
-docker compose exec ollama ollama pull qwen2.5:3b
+docker compose up -d db
 python -m alembic upgrade head
-```
-
-Prepare the category model. The download is slow on purpose, so that it does not load the city's server. If some days fail, start it again and it loads only these. If they fail again, continue without them.
-
-```powershell
-python -m city_reports.download_reports
-python -m city_reports.prepare_dataset
-python -m city_reports.train_category_model
 python -m uvicorn main:app
 ```
 
@@ -42,7 +33,7 @@ The workflow in [`n8n/city_report_workflow.json`](../n8n/city_report_workflow.js
 
 ![The checking step in n8n](n8n_check.jpg)
 
-**Saving directly is not reliable enough for real use yet.** On the test reports, 46 of 204 had nothing to check. The category was right for 35 of these 46, the place was wrong or missing for 10, and one report was dangerous. So the database marks every report that no person has checked. For real use, a person should see every report.
+**Saving directly is not reliable enough for real use yet.** On the test reports, 31 of 204 had nothing to check. The category was right for 27 of these 31, the place was wrong or invented for 7, and two reports were dangerous. So the database marks every report that no person has checked. For real use, a person should see every report.
 
 Import the workflow while n8n is stopped, and keep the app running on port 8000 in another terminal. It was tested with Docker Desktop:
 

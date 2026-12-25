@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from city_reports.settings import MORE_PERIODS, MORE_RAW_DIR, PERIODS, POSITION_DIR, RAW_DIR
+from city_reports.settings import LAST_PERIODS, LAST_RAW_DIR, MORE_PERIODS, MORE_RAW_DIR, PERIODS, POSITION_DIR, RAW_DIR
 
 API_URL = "https://sags-uns.stadt-koeln.de/georeport/v2/requests.json"
 PARALLEL_REQUESTS = 2
@@ -102,6 +102,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--positions", action="store_true", help="load only the coordinates, for the map")
     parser.add_argument("--more", action="store_true", help="load the other days too, for the demo (about 20 minutes)")
+    parser.add_argument("--last", action="store_true", help="load the days since April 2026 that are left, for the last test")
     arguments = parser.parse_args()
     fields, target_dir = (POSITION_FIELDS, POSITION_DIR) if arguments.positions else (KEPT_FIELDS, RAW_DIR)
     days = sample_days()
@@ -109,6 +110,10 @@ def main() -> None:
         target_dir = MORE_RAW_DIR
         # The days of the first download are already there
         days = [day for day in sample_days(MORE_PERIODS) if day not in days]
+    if arguments.last:
+        target_dir = LAST_RAW_DIR
+        used = {*days, *sample_days(MORE_PERIODS)}
+        days = [day for day in sample_days(LAST_PERIODS) if day not in used]
 
     target_dir.mkdir(parents=True, exist_ok=True)
     total = 0

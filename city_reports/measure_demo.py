@@ -1,32 +1,22 @@
 # Measure the online demo: the real JavaScript code of the page answers all texts
 # Start: python -m city_reports.measure_demo tune, or final
-# "final" uses texts that had no influence on the demo. It is only for the finished version
+# "final" uses texts that the demo did not learn from. It is only for the finished version
 import argparse
 import json
-import subprocess
 from pathlib import Path
 
 import joblib
 
-from city_reports.danger_model import MODEL_FILE as DANGER_FILE
-from city_reports.demo_model import MESSAGE_DIR, MODEL_FILE, NO_TOPIC
+from city_reports.browser_code import NO_TOPIC, classify_in_node
+from city_reports.demo_model import MESSAGE_DIR
 from city_reports.files import read_json, read_lines, write_json
 from city_reports.scoring import score_categories, score_danger, score_places
 from city_reports.settings import CATEGORY_MODEL_FILE, DATASET_DIR, LABEL_DIR
 from city_reports.simple_rules import find_danger, find_place
+from city_reports.suggest import make_suggestion
 
-NODE_SCRIPT = Path(__file__).with_name("classify_in_node.mjs")
-REPORT_SETS = {"tune": ["tune", "tune_more"], "final": ["test", "new_test"]}
+REPORT_SETS = {"tune": ["tune", "tune_more"], "final": ["test", "new_test", "last_test"]}
 MESSAGE_SETS = {"tune": "tune.jsonl", "final": "final.jsonl"}
-
-
-# Ask the real JavaScript code of the demo
-def classify_in_node(model_file: Path, texts: list[str]) -> list[dict]:
-    answer = subprocess.run(
-        ["node", str(NODE_SCRIPT), str(model_file), str(DANGER_FILE)],
-        input=json.dumps(texts), capture_output=True, encoding="utf-8", check=True, timeout=100,
-    )
-    return json.loads(answer.stdout)
 
 
 # A short message such as "Ampel kaputt" can also be a learning text. Then a right answer proves nothing
@@ -91,6 +81,21 @@ def score_rules(texts: list[str], labels: list[dict], forms: list[dict]) -> dict
     }
 
 
+# The app has a third answer for the danger, "not clear". What would it save without a check by a person?
+def score_app(correct: list[str], labels: list[dict], forms: list[dict]) -> dict:
+    suggestions = [make_suggestion(form) for form in forms]
+    clear = [item for item in zip(suggestions, correct, labels, strict=True) if not item[0].check]
+    return {
+        "danger": score_danger([label["danger"] for label in labels], [suggestion.danger for suggestion in suggestions]),
+        "nothing_to_check": {
+            "reports": len(clear),
+            "category_right": sum(suggestion.category == category for suggestion, category, _ in clear),
+            "place": score_places([label["place"] for *_, label in clear], [suggestion.place for suggestion, *_ in clear]),
+            "dangerous": sum(label["danger"] == "yes" for *_, label in clear),
+        },
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("set_name", choices=["tune", "final"])
@@ -104,9 +109,11 @@ def main() -> None:
     if set_name == "final":
         # The 204 reports with the same number from each category, that the language model got too
         sets["sample"] = read_lines(LABEL_DIR / "test_reports.jsonl")
+        # 400 random reports from the last test, for place and danger
+        sets["last_sample"] = read_lines(LABEL_DIR / "last_reports.jsonl")
     for name, reports in sets.items():
         texts, correct = [report["text"] for report in reports], [report["category"] for report in reports]
-        forms = classify_in_node(MODEL_FILE, texts)
+        forms = classify_in_node(texts)
         best = best_answers(forms)
         first_two = [[answer["category"] for answer in form["results"][:2]] for form in forms]
         result[name] = {
@@ -116,12 +123,12 @@ def main() -> None:
             "right_in_first_two": share([category in two for category, two in zip(correct, first_two, strict=True)]),
         }
         for method in ("first_model", "demo"):
-            print(f"{name:10}{method:13}accuracy {result[name][method]['accuracy']:.3f}  macro F1 {result[name][method]['macro_f1']:.3f}")
+            print(f"{name:13}{method:13}accuracy {result[name][method]['accuracy']:.3f}  macro F1 {result[name][method]['macro_f1']:.3f}")
 
     all_messages = read_lines(MESSAGE_DIR / MESSAGE_SETS[set_name])
     messages = leave_out_learned(all_messages)
     texts = [message["text"] for message in messages]
-    forms = classify_in_node(MODEL_FILE, texts)
+    forms = classify_in_node(texts)
     first = [{"category": first_model.classes_[row.argmax()], "sure": row.max() >= 0.5} for row in first_model.predict_proba(texts)]
     result["messages"] = {
         "left_out": len(all_messages) - len(messages),
@@ -130,10 +137,12 @@ def main() -> None:
         **score_rules(texts, messages, forms),
     }
     if set_name == "final":
-        # Place and danger were labelled by hand in these 204 reports
-        labels = read_json(LABEL_DIR / "test_labels.json")
-        texts = [report["text"] for report in sets["sample"]]
-        result["sample"] |= score_rules(texts, [labels[report["id"]] for report in sets["sample"]], classify_in_node(MODEL_FILE, texts))
+        # Place and danger: the 204 reports were labelled by hand, the 400 by a language model with the same rules
+        for name, file in (("sample", "test_labels.json"), ("last_sample", "last_labels.json")):
+            all_labels, texts = read_json(LABEL_DIR / file), [report["text"] for report in sets[name]]
+            labels, forms = [all_labels[report["id"]] for report in sets[name]], classify_in_node(texts)
+            result[name] |= score_rules(texts, labels, forms)
+            result[name]["app"] = score_app([report["category"] for report in sets[name]], labels, forms)
     print(json.dumps({key: result[key] for key in ("messages",)}, ensure_ascii=False, indent=1))
     write_json(Path(f"results/demo_{set_name}.json"), result)
 
