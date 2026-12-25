@@ -40,6 +40,8 @@ MORE_PERIODS = [
 ]
 # The last test for the second version of the demo: all days since April 2026 that nothing has used before
 LAST_PERIODS = [("last_test", date(2026, 4, 1), date(2026, 12, 20), 1)]
+# The finished topic model also learns from the tuning reports
+LEARNING_SETS = ["train", "train_more", "tune", "tune_more"]
 
 # The prompt for the test set. It had the best macro F1 on the tuning reports (0.539)
 FINAL_PROMPT = "examples"

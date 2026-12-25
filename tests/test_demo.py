@@ -184,7 +184,7 @@ def test_page_blocks_other_servers(name):
 def test_code_never_sends_or_saves():
     code = "".join(file.read_text(encoding="utf-8") for file in DEMO.glob("*.js"))
     # The only requests load the five files of the demo
-    assert re.findall(r"fetch\([^)]*\)", code) == ["fetch(file)"]
+    assert re.findall(r"fetch\([^)]*\)", code) == ['fetch(file, { cache: "no-cache" })']
     assert re.findall(r"\bload\(([^)]*)\)", code) == ["file", '"model.json"', '"danger_model.json"', '"names.json"', '"facts.json"', '"map.json"']
     for word in ["XMLHttpRequest", "sendBeacon", "WebSocket", "EventSource", "localStorage", "sessionStorage",
                  "indexedDB", "cookie", "innerHTML", "location", "history", "console."]:
@@ -263,5 +263,10 @@ def test_published_facts_fit_the_results():
     assert (facts["right"], facts["tested"]) == (demo["all"]["demo"]["accuracy"], demo["all"]["demo"]["reports"])
     assert facts["comparison"]["demo"] == demo["sample"]["demo"]["accuracy"]
     assert facts["comparison"]["language_model"] == llm["category"]["accuracy"]
+    demo_answers, app_answers = demo["sample"]["danger"]["demo"], demo["sample"]["app"]["danger"]
+    assert facts["dangers"] == {
+        "tested": sum(app_answers["table"]["yes"].values()),
+        "missed": {"demo": demo_answers["table"]["yes"]["no"], "app": app_answers["table"]["yes"]["no"]},
+    }
     for category in facts["categories"]:
         assert category["right"] == demo["all"]["demo"]["categories"][category["name"]]["recall"]

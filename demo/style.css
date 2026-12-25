@@ -84,7 +84,7 @@ h3 { font-size: 18px; font-weight: 600; line-height: 1.35; }
 .bars dd { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .bars span { height: 14px; background: var(--blue); border-radius: 0 4px 4px 0; }
 .bars div + div span { background: #a9b8c2; }
-.intro + h3 { margin-top: 36px; } h3 + .intro { margin-top: 4px; }
+.intro + h3 { margin-top: 32px; } h3 + .intro { margin-top: 4px; }
 .bars + .source { margin-top: 16px; }
 h2 + p { margin-top: 14px; }
 /* The city: quiet land, the river and one dot for each report */

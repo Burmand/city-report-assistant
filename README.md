@@ -6,6 +6,8 @@ Someone writes to the city: "Auf dem Radweg ist ein tiefes Loch." This project r
 
 <a href="https://burmand.github.io/city-report-assistant/"><img src="docs/demo.jpg" width="640" alt="A German message on the left and the filled form on the right"></a>
 
+**The demo is the simple version.** For topic and place it is as good as the full app, but it missed 14 of 46 dangers in my test. The full app missed 3, because it says when it is unsure and a person has to look.
+
 *The [browser demo](docs/demo.md) uses rules and two small trained models. Your text never leaves the browser.*
 
 ## How it works
@@ -24,7 +26,7 @@ I started with a small language model and compared it with simpler methods on 20
 
 The current version uses TF-IDF with logistic regression for the topic, rules for the place, and rules plus a second small model for the danger. The topic model learned from 64,550 older reports, and the language model only got instructions and six examples. On 17,260 newer reports, it reaches an accuracy of 0.84 and a macro F1 of 0.78.
 
-The language model found three more dangers, but with three times as many false alarms. So the app no longer uses it. If the danger model is unsure, the app answers "not clear" and a person has to look. This happened for 30 of the 204 reports, and 11 of the 14 missed dangers were among them. (The language model did the same for 9 of its 11.) An answer now takes about half a second, not 5.6 seconds.
+The language model found three more dangers, but with three times as many false alarms. So the app no longer uses it. If the danger model is unsure, the app answers "not clear". This happened for 30 of the 204 reports, and 11 of them were dangerous. (The language model did the same for 9 dangers.) An answer now takes about half a second, not 5.6 seconds.
 
 More numbers, including the place, are in [How I measured it](docs/evaluation.md).
 

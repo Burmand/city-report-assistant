@@ -34,7 +34,8 @@ let typing;
 const edited = new Set();
 
 async function load(file) {
-  const response = await fetch(file);
+  // The browser asks if its saved copy is still current. An old copy would not fit a new version of this page
+  const response = await fetch(file, { cache: "no-cache" });
   if (!response.ok) throw new Error(response.status);
   return response.json();
 }
@@ -337,6 +338,12 @@ try {
     const bar = document.createElement("span");
     bar.style.width = `${values[node.dataset.bar] * 100}%`;
     node.append(bar, percent(values[node.dataset.bar]));
+  }
+  for (const node of document.querySelectorAll("[data-missed]")) {
+    const bar = document.createElement("span");
+    const missed = facts.dangers.missed[node.dataset.missed];
+    bar.style.width = `${missed / facts.dangers.tested * 100}%`;
+    node.append(bar, `${missed} von ${facts.dangers.tested}`);
   }
   for (const node of document.querySelectorAll("[data-percent]")) node.textContent = percent(values[node.dataset.percent]);
   element("weak").textContent = percent(facts.categories.find(({ name }) => name === "Straßenmarkierung").right);

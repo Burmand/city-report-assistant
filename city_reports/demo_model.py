@@ -22,12 +22,9 @@ from sklearn.pipeline import Pipeline
 
 from city_reports.browser_code import MODEL_FILE, NO_TOPIC
 from city_reports.files import read_lines
-from city_reports.settings import DATASET_DIR, DEMO_MODEL_FILE
+from city_reports.settings import DATASET_DIR, DEMO_MODEL_FILE, LEARNING_SETS
 
 MESSAGE_DIR = Path("demo_messages")
-
-# The finished model also learns from the tuning reports
-LEARNING_SETS = ["train", "train_more", "tune", "tune_more"]
 
 MIN_TEXTS = 8
 ALPHA = 0.3

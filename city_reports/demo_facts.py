@@ -4,9 +4,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from city_reports.demo_model import LEARNING_SETS
 from city_reports.files import read_json, read_lines
-from city_reports.settings import DATASET_DIR, LAST_RAW_DIR, MORE_RAW_DIR, RAW_DIR
+from city_reports.settings import DATASET_DIR, LAST_RAW_DIR, LEARNING_SETS, MORE_RAW_DIR, RAW_DIR
 
 FACTS_FILE = Path("demo/facts.json")
 
@@ -31,6 +30,14 @@ def main() -> None:
         "comparison": {
             "demo": demo["sample"]["demo"]["accuracy"],
             "language_model": llm["category"]["accuracy"],
+        },
+        # Missed means that the answer was "no". The full app can also answer "not clear", then a person looks at it
+        "dangers": {
+            "tested": sum(demo["sample"]["danger"]["demo"]["table"]["yes"].values()),
+            "missed": {
+                "demo": demo["sample"]["danger"]["demo"]["table"]["yes"]["no"],
+                "app": demo["sample"]["app"]["danger"]["table"]["yes"]["no"],
+            },
         },
         "categories": [
             {

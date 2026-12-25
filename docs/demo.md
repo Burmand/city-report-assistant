@@ -2,7 +2,9 @@
 
 The demo is online at https://burmand.github.io/city-report-assistant/
 
-The folder [`demo`](../demo) contains a German web page for people without a technical background. Someone writes a message, and a form with topic, place and danger fills itself in while they type. The words behind the answers are marked, and every field can be changed. A map shows where the reports come from. There is no language model, no n8n and no database. The full app uses the same code and models.
+The folder [`demo`](../demo) contains a German web page for people without a technical background. Someone writes a message, and a form with topic, place and danger fills itself in while they type. The words behind the answers are marked, and every field can be changed. A map shows where the reports come from. There is no language model, no n8n and no database.
+
+**The demo is the simple version.** The full app uses the same code and models, so topic and place are equally good. But the app has a third answer for the danger, "not clear", and then a person has to look. On my 204 test reports, the demo missed 14 of 46 dangers and the app 3. For that, a person has to look at 30 of the 204 reports because of an unclear danger.
 
 - **Nothing is sent or saved.** Everything runs in the browser of the visitor, so there is no server that could store a message. A browser rule (Content Security Policy) also blocks requests to other servers.
 - **The topic** comes from a second TF-IDF model. It learned from 64,550 reports instead of 5,052, because more reports helped most in the tests on the tuning months. Names of places are removed first, so a street such as "Schlossallee" cannot change the topic.
