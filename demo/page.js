@@ -30,6 +30,9 @@ let dangerModel;
 let names;
 let facts;
 let typing;
+// Notes below the topic wait until nobody has typed for this time (milliseconds)
+const PAUSE = 600;
+let pause = null;
 // Fields that the visitor changed. The program never overwrites them
 const edited = new Set();
 
@@ -97,26 +100,32 @@ function showGuesses(results) {
   element("guesses").replaceChildren(...guesses);
 }
 
-const hasEnoughWords = () => (message.value.match(/\p{L}/gu) ?? []).length >= MIN_LETTERS;
+const hasEnoughWords = (text = message.value) => (text.match(/\p{L}/gu) ?? []).length >= MIN_LETTERS;
 
 // A person can only confirm a form that has a topic
-function showButton() {
+function showButton(stillTyping) {
   element("confirm").disabled = !hasEnoughWords() || !fields.topic.value;
   element("confirm").textContent = "Stimmt so";
   element("status").classList.remove("done");
   element("status").textContent = !hasEnoughWords() ? "Schreiben Sie, was kaputt ist."
-    : fields.topic.value ? "" : "Bitte wählen Sie ein Thema.";
+    : fields.topic.value || stillTyping ? "" : "Bitte wählen Sie ein Thema.";
 }
 
-function fillForm(hint = "") {
+function fillForm(hint = "", stillTyping = false) {
+  clearTimeout(pause);
+  pause = null;
   if (!model) return;
   const text = message.value;
-  const ready = hasEnoughWords();
+  // Half words such as "Radw" give wrong answers, so the last word waits until it is finished
+  const finished = stillTyping ? text.replace(/[\p{L}\p{N}]+$/u, "") : text;
+  const ready = hasEnoughWords(finished);
   const place = findPlace(text, names);
-  const textWithoutPlaces = removePlaces(text, names);
-  const danger = judgeDanger(dangerModel, text, textWithoutPlaces);
+  const textWithoutPlaces = removePlaces(finished, names);
+  const danger = judgeDanger(dangerModel, finished, textWithoutPlaces);
   const { results, importantWords, ...answer } = classify(model, textWithoutPlaces);
-  const sure = ready && answer.sure;
+  // "Kein passendes Thema" also waits for the end, because the problem often comes last
+  const tooEarly = stillTyping && results[0].category === NO_TOPIC && fields.topic.value !== NO_TOPIC;
+  const sure = ready && answer.sure && !tooEarly;
 
   const found = {
     topic: [sure ? results[0].category : "", sure && results[0].category !== NO_TOPIC ? importantWords : []],
@@ -125,13 +134,14 @@ function fillForm(hint = "") {
   };
   for (const name of edited) delete found[name];
   for (const [name, [value]] of Object.entries(found)) setField(name, value);
-  fields.topic.options[0].textContent = ready ? "Bitte wählen" : "Noch offen";
+  fields.topic.options[0].textContent = ready && !stillTyping ? "Bitte wählen" : "Noch offen";
   fields.place.placeholder = ready ? "Nicht erkannt" : "Noch offen";
-  showGuesses(ready && !sure && found.topic ? results : []);
+  // New guesses change the height of the form, so they never come between two letters
+  if (!stillTyping || !hasEnoughWords() || sure) showGuesses(ready && !sure && found.topic ? results : []);
   const outside = found.topic?.[0] === NO_TOPIC;
   element("hint").textContent = hint || (outside ? "Diese Meldung liest ein Mensch und leitet sie weiter." : "");
   markWords(Object.fromEntries(Object.entries(found).map(([name, [, words]]) => [name, words])));
-  showButton();
+  showButton(stillTyping);
 }
 
 // A note outside the form with an arrow to the text. It goes away when the visitor clicks into the text
@@ -169,6 +179,9 @@ function startOwnText() {
 }
 
 function confirmForm() {
+  // A quick visitor can click before the last word was read
+  if (pause !== null) fillForm();
+  if (element("confirm").disabled) return;
   if (element("confirm").textContent !== "Stimmt so") {
     startOwnText();
     return;
@@ -193,7 +206,7 @@ function typeExample(text) {
   typing = setInterval(() => {
     length++;
     message.value = text.slice(0, length);
-    fillForm();
+    fillForm("", length < text.length);
     if (length === text.length) {
       clearInterval(typing);
       showInvitation(true);
@@ -298,7 +311,12 @@ function drawMap(city) {
 
 // ---- Start ----
 
-message.oninput = () => { clearInterval(typing); showInvitation(false); fillForm(); };
+message.oninput = () => {
+  clearInterval(typing);
+  showInvitation(false);
+  fillForm("", true);
+  pause = setTimeout(fillForm, PAUSE);
+};
 // If the whole text is replaced, it is a new message with a new form
 message.onbeforeinput = () => {
   if (message.selectionStart === 0 && message.selectionEnd === message.value.length) edited.clear();
