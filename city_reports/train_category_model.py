@@ -1,6 +1,7 @@
 # Train the category model for the app and save it
 # Start: python -m city_reports.train_category_model
-# The file stays outside the repository, because the model learned words from real reports
+# The file stays outside the repository, because the model learned from real reports
+# demo_model.py makes a smaller public file without digits for the online demo
 from pathlib import Path
 
 import joblib

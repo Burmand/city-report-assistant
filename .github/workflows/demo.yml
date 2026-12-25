@@ -1,0 +1,36 @@
+name: Publish demo
+
+# Only starts when someone presses "Run workflow" on GitHub
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Stops if the secret is missing, so the demo never goes online without an Impressum
+      - name: Fill in the Impressum
+        env:
+          IMPRESSUM: ${{ secrets.IMPRESSUM }}
+        run: python3 -m city_reports.fill_impressum
+
+      # Only the demo folder goes online
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: demo
+
+      - uses: actions/deploy-pages@v5
+        id: publish

@@ -11,9 +11,9 @@
   },
   "danger": {
     "reports": 34,
-    "accuracy": 0.824,
+    "accuracy": 0.853,
     "yes_recall": 0.556,
-    "yes_precision": 0.714,
+    "yes_precision": 0.833,
     "table": {
       "yes": {
         "yes": 5,
@@ -22,8 +22,8 @@
         "no answer": 0
       },
       "no": {
-        "yes": 2,
-        "no": 23,
+        "yes": 1,
+        "no": 24,
         "not clear": 0,
         "no answer": 0
       },

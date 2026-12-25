@@ -12,28 +12,37 @@ from city_reports.settings import LABEL_DIR
 ENDING = r"(?i:straße|strasse|str\b\.?|weg|platz|allee|ring|gasse|ufer|damm|markt|gürtel|wall|brücke|park)"
 HOUSE_NUMBER = r"(?:\s?\d{1,3}(?:\s?[a-z]\b)?(?!\d))?"
 SMALL_WORD = r"(?:D(?:er|ie|as|en|em|iese[rsnm]?)|I[mn]|A[mn]|Auf|Vom|Zum|Zur|Eine?[rnm]?|Unsere?[rnm]?|Jede[rn]?|Ganze|Bitte)"
+# "Kalker" in "Kalker Hauptstraße" or "Bergisch" in "Bergisch Gladbacher Straße"
+CITY_WORD = (
+    rf"(?:(?!(?:{SMALL_WORD}|Hier|Leider|Hinter|Unter|Über|Aber|Immer|Wieder|Seiner|Ihrer)\b)"
+    r"[A-ZÄÖÜ][\w-]*(?:er|isch) )"
+)
 STREET = re.compile(
     # "Musterstraße 5" or "Anna-Muster-Str. 5"
-    rf"\b[A-ZÄÖÜ][\w-]*{ENDING}(?!\w){HOUSE_NUMBER}"
+    rf"\b{CITY_WORD}?[A-ZÄÖÜ][\w-]*{ENDING}(?!\w){HOUSE_NUMBER}"
     # "Beispieler Straße 5", but not "Die Straße" or "Im Park"
-    rf"|\b(?!{SMALL_WORD}\b)[A-ZÄÖÜ][\w-]+ {ENDING}(?!\w){HOUSE_NUMBER}"
+    rf"|\b{CITY_WORD}?(?!{SMALL_WORD}\b)[A-ZÄÖÜ][\w-]+ {ENDING}(?!\w){HOUSE_NUMBER}"
 )
 # These words look like street names, but they do not say where the place is
 NOT_A_NAME = re.compile(
-    r"^(?:(?:geh|rad|fu(?:ß|ss)|fahrrad|schul|bürger|fu(?:ß|ss)gänger|wald|feld)?(?:über)?weg"
+    # "Hauptstraße 5" is a real address, "Hauptstraße" alone can be any large street
+    r"^(?!hauptstra(?:ß|ss)e\s?\d)(?:(?:geh|rad|fu(?:ß|ss)|fahrrad|schul|bürger|fu(?:ß|ss)gänger|wald|feld)?(?:über)?weg"
     r"|(?:park|spiel|bolz|sport|stell|kinderspiel|markt)?platz|(?:einbahn|haupt|neben|spiel|fahrrad)?stra(?:ß|ss)e"
     r"|sackgasse|(?:fu(?:ß|ss)gänger|autobahn|eisenbahn)?brücke|(?:super)?markt|park|ufer)\b",
     re.IGNORECASE,
 )
-DANGER = re.compile(r"gefahr|gefähr|stolper|sturz|stürz|verletz|unfall|scherben|\bloch|löcher|schlagl", re.IGNORECASE)
+# "ungefähr" (about), "ungefährlich" (not dangerous) and "keine Gefahr" are no danger
+DANGER = re.compile(
+    r"(?<!keine )gefahr|(?<!un)gefähr|stolper|sturz|stürz|verletz|unfall|scherben|\bloch|löcher|schlagl"
+    r"|stromkabel|offene[nmrs]? kabel|kabel häng|\bbaum\b[^.!?]{0,40}gefallen",
+    re.IGNORECASE,
+)
 
 
-# Take the first street name in the text
+# Take the first street name with a house number, or else the first street name
 def find_place(text: str) -> str | None:
-    for match in STREET.finditer(text):
-        if not NOT_A_NAME.match(match.group()):
-            return match.group().strip()
-    return None
+    places = [match.group().strip() for match in STREET.finditer(text) if not NOT_A_NAME.match(match.group())]
+    return next((place for place in places if re.search(r"\d", place)), places[0] if places else None)
 
 
 # One danger word is enough for "yes". This method never says "not clear"

@@ -29,9 +29,9 @@ I labelled both fields by hand for the same 204 reports ([rules](docs/labelling_
 | Place | Language model | Simple rules |
 |---|---|---|
 | **The text names a place (111 reports)** | | |
-| exactly the same as my label | 34 | 19 |
-| partly the same, for example without the postcode | 41 | 42 |
-| wrong place | 8 | 12 |
+| exactly the same as my label | 34 | 21 |
+| partly the same, for example without the postcode | 41 | 41 |
+| wrong place | 8 | 11 |
 | no answer | 28 | 38 |
 | **The text names no place (93 reports)** | | |
 | correctly left empty | 63 | 86 |
@@ -40,7 +40,7 @@ I labelled both fields by hand for the same 204 reports ([rules](docs/labelling_
 | Danger | Language model | Simple rules |
 |---|---|---|
 | Dangerous reports that were found (recall) | **35 of 46 (76 %)** | 20 of 46 (43 %) |
-| "Yes" answers that were right (precision) | 35 of 83 (42 %) | **20 of 30 (67 %)** |
+| "Yes" answers that were right (precision) | 35 of 83 (42 %) | **20 of 29 (69 %)** |
 | Accuracy over yes, no and not clear | 0.61 | 0.77 |
 
 A method that always says "no" would reach an accuracy of 0.71 for danger and find nothing. So accuracy alone says little here.
@@ -104,11 +104,37 @@ The workflow in [`n8n/city_report_workflow.json`](n8n/city_report_workflow.json)
 
 **Saving directly is not reliable enough for real use yet.** On the test reports, 46 of 204 had nothing to check. The category was right for 35 of these 46, the place was wrong or missing for 10, and one report was dangerous. So the database marks every report that no person has checked. For real use, a person should see every report.
 
+## Demo in the browser
+
+The folder [`demo`](demo) contains a German web page for people without a technical background. Someone writes a message, and a form with topic, place and danger fills itself in while they type. The words behind the answers are marked, and every field can be changed. A map shows where the reports come from. The topic comes from TF-IDF. Place and danger come from the simple rules, not from the language model. On the 204 test reports these rules found fewer dangers (20 of 46, the language model 35 of 46), but raised fewer false alarms (7 instead of 43). There is no n8n and no database.
+
+- **Nothing is sent or saved.** The model runs in the browser of the visitor, so there is no server that could store a message. A browser rule (Content Security Policy) also blocks requests to other servers.
+- **The public model file contains no reports.** It has 47,110 parts of words with at most 5 characters, each from at least two reports, and one weight for each category. Parts with digits are left out, because they could belong to phone or house numbers.
+- **The map does not show exact places.** It has one dot for each of 7,823 reports. Each dot is moved to a random point in its square of 100 metres. Texts, addresses, dates and IDs are not in the public file. The district borders come from the city of Köln (licence Zero 2.0), the shape of the Rhine from OpenStreetMap (© OpenStreetMap contributors, ODbL).
+- **The numbers on the page come from the result files.** A test checks that they are the same.
+- **The smaller model is almost the same.** On the 1,188 tuning reports it gives the same answer as the full model in 99 % of the cases (macro F1 0.68 for both). The place and danger rules are written again in JavaScript and gave the same answer as Python in all 1,188 reports.
+- **It says when it is unsure.** If the best category has a score of at least 0.5, it was right in 93 % of the tuning reports. Below that, only in 47 %. Then the topic stays empty and a person must choose it. With only two to four words, it was right in 92 % of 135 sure answers.
+
+Try it on your own computer, then open http://127.0.0.1:8020:
+
+```powershell
+python -m http.server 8020 --bind 127.0.0.1 --directory demo
+```
+
+These commands make the public files again. The second one needs Node.js, because it runs the real JavaScript code of the page to compare both models:
+
+```powershell
+python -m city_reports.download_reports --positions
+python -m city_reports.demo_model
+python -m city_reports.demo_facts
+python -m city_reports.demo_map
+```
+
 ## How the comparison stays fair
 
 - **Split by time.** The methods learn from 2024 and 2025. Settings and prompts were chosen on January to March 2026. The test reports are from April to September 2026.
 - **The test reports were used once per method**, after the settings and the prompt were fixed. The script refuses to run other prompts on them.
-- **The simple rules for place and danger came last**, after I had seen the mistakes of the language model on the test reports. Their word lists come only from the training reports, and I tried them on the practice reports first.
+- **The simple rules for place and danger came last**, after I had seen the mistakes of the language model on the test reports. Their word lists come only from the training reports, and I tried them on the practice reports first. Later I fixed mistakes that I found with invented texts in the demo and measured again: "ungefähr" and "keine Gefahr" counted as danger, "Hauptstraße 5" and house numbers after another street name were missed, "Kalker Hauptstraße" was cut to "Hauptstraße", open cables and fallen trees did not count. The results changed only a little, for example 21 instead of 19 places were exactly right, and 20 of 29 instead of 20 of 30 "yes" answers.
 - **Copies do not explain the result.** Only 4 of the 1,589 test texts are nearly the same as a training text. Without them, the macro F1 of TF-IDF stays at 0.71.
 - **Five versions of the language model were compared** on 85 tuning reports, 5 from each category. Only the best one was measured on the test reports.
 
@@ -132,7 +158,7 @@ With 85 reports, small differences can be chance. TF-IDF has a small advantage i
 - The rules for personal data find common patterns, but not every name.
 - The app saves the original message, with names and phone numbers if someone writes them, because the city may need them. Only the two methods get the cleaned text.
 - Only one language model was tested, on a laptop without a graphics card.
-- The app has no login. It is made for one computer, not for the internet.
+- The full app has no login. It is made for one computer, not for the internet. Only the demo is made for the internet.
 
 ## Data
 
