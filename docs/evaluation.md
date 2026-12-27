@@ -40,15 +40,15 @@ I labelled both fields by hand for the same 204 reports ([rules](labelling_rules
 
 | Danger | Language model | First rules | Current version |
 |---|---|---|---|
-| Dangerous reports with the answer "yes" (of 46) | **35** | 20 | 32 |
-| Dangerous reports with the answer "not clear" | 9 | not possible | 11 |
-| Dangerous reports with the answer "no" | 2 | 26 | 3 |
-| "Yes" answers that were right | 35 of 83 (42 %) | 20 of 29 (69 %) | 32 of 47 (68 %) |
+| Dangerous reports with the answer "yes" (of 46) | **35** | 20 | 34 |
+| Dangerous reports with the answer "not clear" | 9 | not possible | 10 |
+| Dangerous reports with the answer "no" | 2 | 26 | 2 |
+| "Yes" answers that were right | 35 of 83 (42 %) | 20 of 29 (69 %) | 34 of 48 (71 %) |
 | Accuracy over yes, no and not clear | 0.61 | 0.77 | 0.73 |
 
 A method that always says "no" would reach an accuracy of 0.71 for danger and find nothing. So accuracy alone says little here.
 
-"Not clear" means that a person has to look. It counts as wrong in the accuracy if my label is "yes" or "no". The current version gives this answer for 30 of the 204 reports, and only in the app. The browser demo says just "yes" or "no".
+"Not clear" means that a person has to look. It counts as wrong in the accuracy if my label is "yes" or "no". The current version gives this answer for 36 of the 204 reports, and only in the app. The browser demo says just "yes" or "no".
 
 <details>
 <summary>F1 for each category</summary>
@@ -92,7 +92,7 @@ TF-IDF has a different weak point: rare categories. The first version reaches on
 
 - The first app took the category from TF-IDF, and place and danger from the language model. Now all three come from the [models and rules of the demo](demo.md). On the 85 tuning reports, they found 12 of 14 dangers with 6 false alarms, already before the last changes. The language model found 11 with 19 false alarms, and both together were not better. (A language model wrote the labels for this check.)
 - The form says "category not sure" if the score is below 0.8. From this score on, the category was right in 96 % of the tuning reports.
-- It says "danger not clear" if the danger model gives a score from 0.2 to 0.5. I chose 0.2 in a test with 2,016 training reports.
+- It says "danger not clear" if the danger model gives a score from 0.15 to 0.45. I chose both limits in a test with 2,730 training reports.
 - It also says when no place was found, or when no category seems to fit.
 - The app needs no language model any more. That saves about 3 GB of memory, and an answer takes about half a second instead of 5.6 seconds. It only needs Node.js, because the app runs the same JavaScript code as the web page.
 - On the page, nothing is saved before a person confirms it. The n8n workflow can save a report without this check ([why this is not ready for real use](setup.md#n8n-workflow-optional)).
@@ -102,7 +102,7 @@ TF-IDF has a different weak point: rare categories. The first version reaches on
 - **Split by time.** In the first comparison, the methods learned from 2024 and 2025. Settings and prompts were chosen on January to March 2026, and the test reports are from April to September 2026. The current version also learned from January to March 2026, and its test goes to 20 December 2026.
 - **The language model was measured once on the test reports**, after the prompt was fixed. The script refuses to run other prompts on them. The simple methods were measured more than once, as the next points explain.
 - **The first rules for place and danger came after that**, after I had seen the mistakes of the language model on the test reports. Their word lists come only from the training reports, and I tried them on the practice reports first. Later I fixed mistakes that I found with invented texts in the demo and measured again: "ungefähr" and "keine Gefahr" counted as danger, "Hauptstraße 5" and house numbers after another street name were missed, "Kalker Hauptstraße" was cut to "Hauptstraße", open cables and fallen trees did not count. The results changed only a little, for example 21 instead of 19 places were exactly right, and 20 of 29 instead of 20 of 30 "yes" answers.
-- **The current version was measured when it was finished.** Its models and rules were chosen with reports up to March 2026 and with invented messages. For the last measurement, I added 13,885 reports from April to December 2026 that nothing had used before. The 204 labelled reports were already known, so I trust the new ones more ([details](demo.md#is-it-better-than-the-first-version)).
+- **The current version was measured when it was finished.** Its models and rules were chosen with reports up to March 2026 and with invented messages. For the last measurement, I added 13,885 reports from April to December 2026 that nothing had used before. Later I improved only the danger part, again with training reports, and measured it once more on the same test reports. The 204 labelled reports were already known, so I trust the new ones more ([details](demo.md#is-it-better-than-the-first-version)).
 - **Copies do not explain the result.** Only 4 of the 1,589 test texts are nearly the same as a training text. Without them, the macro F1 of TF-IDF stays at 0.71. I checked this only for the first version.
 - **Five versions of the language model were compared** on 85 tuning reports, 5 from each category. Only the best one was measured on the test reports.
 
@@ -124,7 +124,7 @@ With 85 reports, small differences can be chance. TF-IDF has a small advantage i
 - 204 reports are a small test set, and they are balanced. In real life some categories are much more common.
 - The test reports have at least five words. Photos were not used.
 - The current version learned the topics only from reports of one city. In other cities it knows towns and well known places, and streets by their ending, such as "-straße" or "-weg".
-- The demo still misses about one in three dangers in my labelled reports, and the app 3 of 46. Neither may be used as a safety check.
+- The demo still misses about one in four dangers in my labelled reports, and the app 2 of 46. Neither may be used as a safety check.
 - The rules for personal data find common patterns, but not every name.
 - The app saves the original message, with names and phone numbers if someone writes them, because the city may need them. The models and rules only get the cleaned text.
 - Only one small language model was tested, on a laptop without a graphics card. A larger one could be better.

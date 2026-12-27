@@ -1194,13 +1194,13 @@
       },
       "demo": {
         "reports": 204,
-        "accuracy": 0.814,
-        "yes_recall": 0.696,
-        "yes_precision": 0.681,
+        "accuracy": 0.824,
+        "yes_recall": 0.739,
+        "yes_precision": 0.708,
         "table": {
           "yes": {
-            "yes": 32,
-            "no": 14,
+            "yes": 34,
+            "no": 12,
             "not clear": 0,
             "no answer": 0
           },
@@ -1211,8 +1211,8 @@
             "no answer": 0
           },
           "not clear": {
-            "yes": 4,
-            "no": 9,
+            "yes": 3,
+            "no": 10,
             "not clear": 0,
             "no answer": 0
           }
@@ -1222,44 +1222,44 @@
     "app": {
       "danger": {
         "reports": 204,
-        "accuracy": 0.73,
-        "yes_recall": 0.696,
-        "yes_precision": 0.681,
+        "accuracy": 0.725,
+        "yes_recall": 0.739,
+        "yes_precision": 0.708,
         "table": {
           "yes": {
-            "yes": 32,
-            "no": 3,
-            "not clear": 11,
+            "yes": 34,
+            "no": 2,
+            "not clear": 10,
             "no answer": 0
           },
           "no": {
             "yes": 11,
-            "no": 116,
-            "not clear": 18,
+            "no": 111,
+            "not clear": 23,
             "no answer": 0
           },
           "not clear": {
-            "yes": 4,
-            "no": 8,
-            "not clear": 1,
+            "yes": 3,
+            "no": 7,
+            "not clear": 3,
             "no answer": 0
           }
         }
       },
       "nothing_to_check": {
-        "reports": 31,
-        "category_right": 27,
+        "reports": 29,
+        "category_right": 25,
         "place": {
-          "reports": 31,
-          "with_place": 28,
-          "same": 11,
+          "reports": 29,
+          "with_place": 26,
+          "same": 10,
           "partly": 13,
-          "wrong": 4,
+          "wrong": 3,
           "missed": 0,
           "invented": 3,
           "correct empty": 0
         },
-        "dangerous": 2
+        "dangerous": 1
       }
     }
   },
@@ -1542,25 +1542,25 @@
       },
       "demo": {
         "reports": 400,
-        "accuracy": 0.853,
-        "yes_recall": 0.908,
-        "yes_precision": 0.683,
+        "accuracy": 0.858,
+        "yes_recall": 0.961,
+        "yes_precision": 0.67,
         "table": {
           "yes": {
-            "yes": 69,
-            "no": 7,
+            "yes": 73,
+            "no": 3,
             "not clear": 0,
             "no answer": 0
           },
           "no": {
-            "yes": 23,
-            "no": 272,
+            "yes": 25,
+            "no": 270,
             "not clear": 0,
             "no answer": 0
           },
           "not clear": {
-            "yes": 9,
-            "no": 20,
+            "yes": 11,
+            "no": 18,
             "not clear": 0,
             "no answer": 0
           }
@@ -1570,41 +1570,41 @@
     "app": {
       "danger": {
         "reports": 400,
-        "accuracy": 0.812,
-        "yes_recall": 0.908,
-        "yes_precision": 0.683,
+        "accuracy": 0.78,
+        "yes_recall": 0.961,
+        "yes_precision": 0.67,
         "table": {
           "yes": {
-            "yes": 69,
-            "no": 0,
-            "not clear": 7,
+            "yes": 73,
+            "no": 1,
+            "not clear": 2,
             "no answer": 0
           },
           "no": {
-            "yes": 23,
-            "no": 243,
-            "not clear": 29,
+            "yes": 25,
+            "no": 228,
+            "not clear": 42,
             "no answer": 0
           },
           "not clear": {
-            "yes": 9,
+            "yes": 11,
             "no": 7,
-            "not clear": 13,
+            "not clear": 11,
             "no answer": 0
           }
         }
       },
       "nothing_to_check": {
-        "reports": 68,
-        "category_right": 64,
+        "reports": 63,
+        "category_right": 60,
         "place": {
-          "reports": 68,
-          "with_place": 66,
-          "same": 25,
-          "partly": 37,
+          "reports": 63,
+          "with_place": 62,
+          "same": 22,
+          "partly": 36,
           "wrong": 4,
           "missed": 0,
-          "invented": 2,
+          "invented": 1,
           "correct empty": 0
         },
         "dangerous": 0
@@ -1680,25 +1680,25 @@
       },
       "demo": {
         "reports": 253,
-        "accuracy": 0.814,
-        "yes_recall": 0.871,
-        "yes_precision": 0.651,
+        "accuracy": 0.81,
+        "yes_recall": 0.903,
+        "yes_precision": 0.629,
         "table": {
           "yes": {
-            "yes": 54,
-            "no": 8,
+            "yes": 56,
+            "no": 6,
             "not clear": 0,
             "no answer": 0
           },
           "no": {
-            "yes": 10,
-            "no": 152,
+            "yes": 13,
+            "no": 149,
             "not clear": 0,
             "no answer": 0
           },
           "not clear": {
-            "yes": 19,
-            "no": 10,
+            "yes": 20,
+            "no": 9,
             "not clear": 0,
             "no answer": 0
           }

@@ -101,6 +101,10 @@ DANGERS = {
     "Die Ampel ist nicht defekt, aber die Grünphase ist zu kurz": False,
     "Es besteht keine Gefahr": False, "Es ist nicht gefährlich, nur dreckig": False, "Zum Glück wurde niemand verletzt": False,
     "Der Bus ist ohne mich gefahren": False, "Seit ungefähr drei Wochen": False, "Am Straßenrand steht ein altes Sofa": False,
+    # The city calls a traffic light "LZA". And some harmless words look like a danger
+    "Die LZA ist seit gestern ausgefallen": True, "Eichenprozessionsspinner im Baum am Spielplatz": True, "Auf dem Weg liegt eine zerschlagene Flasche": True,
+    "Die Glühbirne ist defekt": False, "Wir sind gestern mit der Bahn nach Bonn gefahren": False, "Der Gully droht zu verstopfen": False,
+    "In der Kanalstraße steht ein Schild zu weit weg": False,
     "Die Laterne flackert": False, "Hier steht ein Unfallwagen": False, "Die Hecke muss geschnitten werden": False, "": False,
 }
 

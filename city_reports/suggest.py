@@ -8,9 +8,9 @@ from city_reports.clean_text import clean_text
 
 # From this score on, the category was right in 96 % of the tuning reports
 SURE_FROM = 0.8
-# In a test with training reports, the demo missed 58 of 383 dangers. 40 of them had at least this score,
-# so the app calls them "not clear" and a person looks at them. That happens for one in eight reports
-NOT_CLEAR_FROM = 0.2
+# In a test with training reports, the demo missed 54 of 539 dangers. 41 of them had at least this score,
+# so the app calls them "not clear" and a person looks at them. That happens for one in seven reports
+NOT_CLEAR_FROM = 0.15
 
 
 class Suggestion(BaseModel):

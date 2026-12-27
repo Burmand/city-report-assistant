@@ -35,7 +35,7 @@ def test_unclear_report_gets_a_reason(message, reason):
 
 
 # The demo only says yes or no. The app has a third answer for the cases in between
-@pytest.mark.parametrize("score, danger", [(0.19, "no"), (0.2, "not clear")])
+@pytest.mark.parametrize("score, danger", [(0.14, "no"), (0.15, "not clear")])
 def test_danger_can_be_not_clear(monkeypatch, score, danger):
     answer = {"results": [{"category": "Wilder Müll", "score": 0.9}], "place": "Musterweg", "danger": "no", "dangerScore": score}
     monkeypatch.setattr(suggest_module, "classify_in_node", lambda texts: [answer])

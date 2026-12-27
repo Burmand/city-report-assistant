@@ -755,25 +755,25 @@
       },
       "demo": {
         "reports": 232,
-        "accuracy": 0.858,
-        "yes_recall": 0.978,
-        "yes_precision": 0.682,
+        "accuracy": 0.845,
+        "yes_recall": 1.0,
+        "yes_precision": 0.639,
         "table": {
           "yes": {
-            "yes": 45,
-            "no": 1,
+            "yes": 46,
+            "no": 0,
             "not clear": 0,
             "no answer": 0
           },
           "no": {
-            "yes": 9,
-            "no": 154,
+            "yes": 13,
+            "no": 150,
             "not clear": 0,
             "no answer": 0
           },
           "not clear": {
-            "yes": 12,
-            "no": 11,
+            "yes": 13,
+            "no": 10,
             "not clear": 0,
             "no answer": 0
           }

@@ -4,7 +4,7 @@ The demo is online at https://burmand.github.io/city-report-assistant/
 
 The folder [`demo`](../demo) contains a German web page for people without a technical background. Someone writes a message, and a form with topic, place and danger fills itself in while they type. The words behind the answers are marked, and every field can be changed. A map shows where the reports come from. There is no language model, no n8n and no database.
 
-**The demo is the simple version.** The full app uses the same code and models, so topic and place are equally good. But the app has a third answer for the danger, "not clear", and then a person has to look. On my 204 test reports, the demo missed 14 of 46 dangers and the app 3. For that, a person has to look at 30 of the 204 reports because of an unclear danger.
+**The demo is the simple version.** The full app uses the same code and models, so topic and place are equally good. But the app has a third answer for the danger, "not clear", and then a person has to look. On my 204 test reports, the demo missed 12 of 46 dangers and the app 2. For that, a person has to look at 36 of the 204 reports because of an unclear danger.
 
 - **Nothing is sent or saved.** Everything runs in the browser of the visitor, so there is no server that could store a message. A browser rule (Content Security Policy) also blocks requests to other servers.
 - **The topic** comes from a second TF-IDF model. It learned from 64,550 reports instead of 5,052, because more reports helped most in the tests on the tuning months. Names of places are removed first, so a street such as "Schlossallee" cannot change the topic.
@@ -31,8 +31,8 @@ The folder [`demo`](../demo) contains a German web page for people without a tec
 | Place: wrong | 11 | 11 |
 | Place: no answer | 38 | 25 |
 | Place: given, but the text names none (of 93) | 7 | 9 |
-| Danger: found (of 46) | 20 | 32 |
-| Danger: "yes" answers that were right | 20 of 29 | 32 of 47 |
+| Danger: found (of 46) | 20 | 34 |
+| Danger: "yes" answers that were right | 20 of 29 | 34 of 48 |
 
 For comparison, the language model found 35 of the 46 dangers, but only 42 % of its "yes" answers were right.
 
@@ -41,28 +41,30 @@ I also tested place and danger with 400 random reports from the last test. **A l
 | Place and danger in 400 newer reports | First version | Demo |
 |---|---|---|
 | Place: exactly or partly the same (of 169) | 129 | 151 |
-| Danger: found (of 76) | 51 | 69 |
-| Danger: "yes" answers that were right | 51 of 66 | 69 of 101 |
+| Danger: found (of 76) | 51 | 73 |
+| Danger: "yes" answers that were right | 51 of 66 | 73 of 109 |
 
-The rules were written with training and tuning reports. The danger model learned from 3,639 training reports and 1,992 invented messages. **A language model wrote these danger labels**, with my [labelling rules](labelling_rules.md). Another 2,062 invented messages from the topic model count as harmless, with half the weight. Nobody checked each one. My own 204 labels were only used for the test.
+The rules were written with training and tuning reports. The danger model learned from 5,316 training reports and 2,016 invented messages. **A language model wrote these danger labels**, with my [labelling rules](labelling_rules.md). Another 2,062 invented messages from the topic model count as harmless, with half the weight. Nobody checked each one. My own 204 labels were only used for the test.
 
-I measured the 204 reports three times. After the first time, the rules alone found 27 of the 46 dangers. They missed too many dangers in new words, so I added the danger model. I trained it without these texts, but I had already seen the first result. So 32 may be a little too optimistic.
+I measured the 204 reports four times. After the first time, the rules alone found 27 of the 46 dangers. They missed too many dangers in new words, so I added the danger model. I trained it without these texts, but I had already seen the first result. So 34 may be a little too optimistic.
 
 ## How much did the last changes bring?
 
-The demo that was online first had learned from 58,389 reports, and its danger model from 2,016. For the current one I added 6,161 reports to the topic model, 1,623 labels to the danger model and some rules for places. Then I compared both on the last test:
+The demo that was online first had learned from 58,389 reports, and its danger model from 2,016. For the current one I added 6,161 reports to the topic model, 3,300 labels to the danger model and some rules for places and dangers. Then I compared both on the last test:
 
 | | First online demo | Now |
 |---|---|---|
 | 13,885 new reports, accuracy | 0.835 | 0.840 |
 | 13,885 new reports, macro F1 | 0.778 | 0.784 |
-| 400 new reports, dangers found (of 76) | 68 | 69 |
-| 400 new reports, false alarms | 30 | 32 |
+| 400 new reports, dangers found (of 76) | 68 | 73 |
+| 400 new reports, false alarms | 30 | 36 |
 | My 204 reports, macro F1 for the topic | 0.77 | 0.75 |
 
-So the changes brought very little. The gain on the new reports is small but probably real: 199 answers became right and 131 became wrong. On my 204 reports, 2 became right and 6 became wrong, which can be chance.
+The topic became only a little better. The gain on the new reports is small but probably real: 199 answers became right and 131 became wrong. On my 204 reports, 2 became right and 6 became wrong, which can be chance.
 
-The reason seems to be the data. I used a language model to read 55 mistakes of the topic model from the tuning months. In 29 of them, the text fits two topics or the city's own choice is doubtful. In 8, the text does not say what is wrong, for example "Steht schon seit mehreren Tagen dort". Only about 18 were clear mistakes of the model.
+The danger model got better in two steps. The first step brought only one more danger here. For the second step I tested both versions on 2,730 training reports that each model had not seen. The new one found 485 instead of 465 of the 539 dangers, with 176 instead of 173 false alarms. That is a little too optimistic, because I wrote some rules after reading a part of these reports. On the 714 reports that I had not read, it found 140 instead of 137 of 156 dangers, with 28 instead of 30 false alarms. I had already seen the results of the 400 reports before this step, but I did not use them to choose anything.
+
+For the topic, the limit seems to be the data. I used a language model to read 55 mistakes of the topic model from the tuning months. In 29 of them, the text fits two topics or the city's own choice is doubtful. In 8, the text does not say what is wrong, for example "Steht schon seit mehreren Tagen dort". Only about 18 were clear mistakes of the model.
 
 The weakest categories of the demo are "Straßenmarkierung" (F1 0.46), "Umlaufsperren" (F1 0.52) and "Kölner Grün" (F1 0.71).
 
@@ -75,19 +77,21 @@ A visitor of a web page writes shorter than a citizen who reports a real problem
 | Topic right (205 messages with a topic) | 79 % | **92 %** |
 | Sure, but wrong | 3 % | 2 % |
 | Place exactly right (150 messages with a place) | 40 % | **75 %** |
-| Danger found (of 62) | 13 | **54** |
-| Danger: "yes" answers that were right | 13 of 24 | 54 of 83 |
+| Danger found (of 62) | 13 | **56** |
+| Danger: "yes" answers that were right | 13 of 24 | 56 of 89 |
 | "Kein passendes Thema" recognised (48 messages without a topic) | not possible | 85 % |
 
 ## What did not help
 
 I tested these ideas on the tuning months and left them out: single sentences as additional texts, longer or shorter parts of words, leaving out training reports with a probably wrong category, giving the invented messages much more weight, giving old reports less weight, the 41 detailed categories of the city, and a small neural network with one hidden layer.
 
-A second model with whole words helped a little (accuracy 0.872 instead of 0.866). But whole words from real reports can be names, and the model files are public, so I did not use it. A large neural network in the browser would need a download of more than 25 MB, so I did not try it.
+A second model with whole words helped a little (accuracy 0.872 instead of 0.866). But whole words from real reports can be names, and the model files are public, so I did not use it. With only the words from my invented messages, the gain was even smaller (0.870) and not worth a second file. A large neural network in the browser would need a download of more than 25 MB, so I did not try it.
+
+For the danger, these ideas did not help: the scores of the topic model as additional input, longer parts of words, and first learning from all reports which parts of words belong together.
 
 ## What is public
 
-- **The model files contain no reports.** The topic model has 59,130 parts of words with at most 5 characters, each from at least eight texts, and one weight for each category. The danger model has 34,054 parts, each from at least three texts. Parts with digits are left out, because they could belong to phone or house numbers.
+- **The model files contain no reports.** The topic model has 59,130 parts of words with at most 5 characters, each from at least eight texts, and one weight for each category. The danger model has 38,507 parts, each from at least three texts. Parts with digits are left out, because they could belong to phone or house numbers.
 - **The map does not show exact places.** It has one dot for each of 7,823 reports from the first download. Each dot is moved to a random point in its square of 100 metres. Texts, addresses, dates and IDs are not in the public file. The district borders come from the city of Köln (licence Zero 2.0). The shape of the Rhine and the names of streets, stops, parks and towns come from OpenStreetMap (© OpenStreetMap contributors, ODbL).
 - **The numbers on the page come from the result files.** A test checks that they are the same.
 

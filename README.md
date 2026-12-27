@@ -6,7 +6,7 @@ Someone writes to the city: "Auf dem Radweg ist ein tiefes Loch." This project r
 
 <a href="https://burmand.github.io/city-report-assistant/"><img src="docs/demo.jpg" width="640" alt="A German message on the left and the filled form on the right"></a>
 
-**The demo is the simple version.** For topic and place it is as good as the full app, but it missed 14 of 46 dangers in my test. The full app missed 3, because it says when it is unsure and a person has to look.
+**The demo is the simple version.** For topic and place it is as good as the full app, but it missed 12 of 46 dangers in my test. The full app missed 2, because it says when it is unsure and a person has to look.
 
 *The [browser demo](docs/demo.md) uses rules and two small trained models. Your text never leaves the browser.*
 
@@ -22,11 +22,11 @@ I started with a small language model and compared it with simpler methods on 20
 |---|---|---|---|---|
 | Language model (qwen2.5:3b) | 0.58 | 0.57 | **35 of 46** | 48 |
 | First classifier and danger rules | 0.73 | 0.72 | 20 of 46 | **9** |
-| Current version | **0.75** | **0.75** | 32 of 46 | 15 |
+| Current version | **0.75** | **0.75** | 34 of 46 | 14 |
 
 The current version uses TF-IDF with logistic regression for the topic, rules for the place, and rules plus a second small model for the danger. The topic model learned from 64,550 older reports, and the language model only got instructions and six examples. On 17,260 newer reports, it reaches an accuracy of 0.84 and a macro F1 of 0.78.
 
-The language model found three more dangers, but with three times as many false alarms. So the app no longer uses it. If the danger model is unsure, the app answers "not clear". This happened for 30 of the 204 reports, and 11 of them were dangerous. (The language model did the same for 9 dangers.) An answer now takes about half a second, not 5.6 seconds.
+The language model found one more danger, but with more than three times as many false alarms. So the app no longer uses it. If the danger model is unsure, the app answers "not clear". This happened for 36 of the 204 reports, and 10 of them were dangerous. (The language model did the same for 9 dangers.) An answer now takes about half a second, not 5.6 seconds.
 
 More numbers, including the place, are in [How I measured it](docs/evaluation.md).
 
@@ -44,7 +44,7 @@ The full app needs Python 3.14, Node.js and Docker. See the [setup guide](docs/s
 
 - No version finds every danger, so do not rely on it for safety.
 - Nobody else checked my danger labels.
-- I [added a small model](docs/demo.md#is-it-better-than-the-first-version) after the demo found only 27 of the 46 dangers, so 32 may be too optimistic.
+- I [added a small model](docs/demo.md#is-it-better-than-the-first-version) after the demo found only 27 of the 46 dangers, so 34 may be too optimistic.
 - A language model wrote some of the training data (example messages and danger labels). The 204 test reports are real.
 
 The reports are open data from the city of Köln ("Sag's uns"). They are not in this repository, because some contain personal data.
