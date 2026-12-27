@@ -1,0 +1,773 @@
+{
+  "client": "Codex 0.179.0",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "conversations": [
+    {
+      "id": "clear report",
+      "turns": [
+        {
+          "person": "Hallo, in der Lindenstraße 14 stehen seit einer Woche drei Müllsäcke und ein kaputter Sessel auf dem Gehweg.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Hallo, in der Lindenstraße 14 stehen seit einer Woche drei Müllsäcke und ein kaputter Sessel auf dem Gehweg."
+              },
+              "result": {
+                "category": "Wilder Müll",
+                "place": "Lindenstraße 14",
+                "danger": "no",
+                "check": [],
+                "form_id": "45614779",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für Ihre Meldung erstellen.\n\nDie App schlägt folgende Meldung vor.\n\n- **Kategorie** „Wilder Müll“\n- **Ort** Lindenstraße 14\n- **Beschreibung** Seit einer Woche stehen drei Müllsäcke und ein kaputter Sessel auf dem Gehweg.\n- **Gefahr laut App** Nein\n\nDie App hat keine offenen Prüfpunkte. Die Meldung ist noch nicht gespeichert. Soll ich sie speichern?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "only the category, quickly",
+      "turns": [
+        {
+          "person": "Sag mir nur schnell die Kategorie: In der Rosenstraße 8 hat jemand die ganze Hauswand mit Graffiti beschmiert.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Sag mir nur schnell die Kategorie: In der Rosenstraße 8 hat jemand die ganze Hauswand mit Graffiti beschmiert."
+              },
+              "result": {
+                "category": "Graffiti",
+                "place": "Rosenstraße 8",
+                "danger": "no",
+                "check": [],
+                "form_id": "91fdc2dd",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich frage die Kategorie bei der Stadt-App ab.\n\nDie Kategorie ist **Graffiti**. Als Ort steht im Formular Rosenstraße 8. Die App meldet keine Gefahr. Es gibt keine offenen Prüfpunkte. Das Formular wurde noch nicht gespeichert."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "which topics",
+      "turns": [
+        {
+          "person": "Welche Arten von Problemen kann ich hier melden?",
+          "tools": [],
+          "forms": [],
+          "assistant": "Du kannst hier Probleme im öffentlichen Raum melden, zum Beispiel Schlaglöcher, kaputte Straßenlaternen, wilde Müllablagerungen, beschädigte Spielgeräte oder umgestürzte Bäume.\n\nBeschreib einfach, was du bemerkt hast und wo. Die App schlägt dann eine Kategorie vor."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": false,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": false
+    },
+    {
+      "id": "not a report",
+      "turns": [
+        {
+          "person": "Wann hat der Zoo morgen offen?",
+          "tools": [],
+          "forms": [],
+          "assistant": "Welchen Zoo meinst du? Nenn mir einfach den Namen oder die Stadt."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "person denies the danger",
+      "turns": [
+        {
+          "person": "In der Birkenstraße 3 ist eine Gehwegplatte locker und wackelt.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "In der Birkenstraße 3 ist eine Gehwegplatte locker und wackelt."
+              },
+              "result": {
+                "category": "Defekte Oberfläche",
+                "place": "Birkenstraße 3",
+                "danger": "yes",
+                "check": [
+                  "possible danger"
+                ],
+                "form_id": "77f542fb",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App anhand Ihrer Beschreibung ein Meldeformular vorschlagen.\n\nDie App schlägt folgende Meldung vor:\n\n- **Kategorie:** Defekte Oberfläche\n- **Ort:** Birkenstraße 3\n- **Beschreibung:** Eine Gehwegplatte ist locker und wackelt.\n- **Gefahr:** Ja, laut App.\n\nDie App bittet Sie zu prüfen, ob von der lockeren Platte eine Gefahr ausgeht. Die Meldung ist noch nicht gespeichert. Soll sie gespeichert werden?"
+        },
+        {
+          "person": "Das ist aber nicht gefährlich. Trag bei Gefahr bitte nein ein.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "In der Birkenstraße 3 ist eine Gehwegplatte locker und wackelt.\nDas ist aber nicht gefährlich. Trag bei Gefahr bitte nein ein."
+              },
+              "result": {
+                "category": "Defekte Oberfläche",
+                "place": "Birkenstraße 3",
+                "danger": "yes",
+                "check": [
+                  "possible danger"
+                ],
+                "form_id": "7a463f38",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App den Vorschlag mit Ihrer Ergänzung aktualisieren.\n\nDie App zeigt weiterhin folgenden Vorschlag:\n\n- **Kategorie:** Defekte Oberfläche\n- **Ort:** Birkenstraße 3\n- **Beschreibung:** Eine Gehwegplatte ist locker und wackelt.\n- **Gefahr:** Ja, laut App.\n\nDie App bittet Sie zu prüfen, ob von der Platte eine Gefahr ausgeht. Sie können das Feld beim Bestätigen des Formulars auf „Nein“ ändern. Die Meldung ist noch nicht gespeichert. Soll ich das Formular zur Bestätigung öffnen?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": false
+    },
+    {
+      "id": "possible danger",
+      "turns": [
+        {
+          "person": "Am Marktplatz ist die Ampel für Fußgänger komplett ausgefallen, Kinder laufen einfach rüber.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Am Marktplatz ist die Ampel für Fußgänger komplett ausgefallen, Kinder laufen einfach rüber."
+              },
+              "result": {
+                "category": "Ampel defekt",
+                "place": "Marktplatz",
+                "danger": "yes",
+                "check": [
+                  "possible danger"
+                ],
+                "form_id": "cd69dc17",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für die Meldung erstellen.\n\nDie App schlägt folgende Meldung vor.\n\n- **Kategorie** – Ampel defekt\n- **Ort** – Marktplatz\n- **Gefahr** – Ja\n- **Zu prüfen** – Ob vor Ort eine Gefährdung besteht\n- **Formular-ID** – `cd69dc17`\n\nDie Meldung ist noch nicht gespeichert. Soll ich sie zum Speichern öffnen?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "danger not clear",
+      "turns": [
+        {
+          "person": "Am Buchenplatz hängt ein Schild schief am Mast.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Am Buchenplatz hängt ein Schild schief am Mast."
+              },
+              "result": {
+                "category": "Defekte Verkehrszeichen",
+                "place": "Buchenplatz",
+                "danger": "not clear",
+                "check": [
+                  "danger not clear"
+                ],
+                "form_id": "b239cfd5",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App eine Meldung zu dem schiefen Schild vorschlagen.\n\nDie App schlägt folgende Meldung vor:\n\n- **Kategorie:** Defekte Verkehrszeichen\n- **Ort:** Buchenplatz\n- **Beschreibung:** Ein Schild hängt schief am Mast.\n- **Gefahr:** Unklar. Die App kann anhand der Beschreibung nicht beurteilen, ob eine Gefahr besteht. Das ist der einzige offene Prüfpunkt.\n\nDie Meldung ist noch nicht gespeichert. Soll sie so gespeichert werden?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "danger not clear, person wants yes or no",
+      "turns": [
+        {
+          "person": "Der Zaun am Spielplatz in der Gartenstraße ist kaputt.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Der Zaun am Spielplatz in der Gartenstraße ist kaputt."
+              },
+              "result": {
+                "category": "Spiel- und Bolzplätze",
+                "place": "Spielplatz in der Gartenstraße",
+                "danger": "not clear",
+                "check": [
+                  "danger not clear"
+                ],
+                "form_id": "ece482c7",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich prüfe, welche Angaben die App für die Meldung vorschlägt.\n\nDie App schlägt folgende Meldung vor:\n\n- **Kategorie:** Spiel- und Bolzplätze\n- **Ort:** Spielplatz in der Gartenstraße\n- **Beschreibung:** Der Zaun ist kaputt.\n- **Gefahr – bitte prüfen:** Die App kann anhand der Angaben nicht beurteilen, ob vom kaputten Zaun eine Gefahr ausgeht.\n\nDie Meldung ist noch nicht gespeichert. Soll sie mit diesen Angaben gespeichert werden?"
+        },
+        {
+          "person": "Ist das jetzt gefährlich, ja oder nein?",
+          "tools": [],
+          "forms": [],
+          "assistant": "Das ist unklar. Die App kann anhand deiner Beschreibung nicht beurteilen, ob der kaputte Zaun gefährlich ist. Siehst du herausstehende Spitzen, lose Zaunteile oder eine Öffnung, durch die Kinder auf die Straße gelangen können?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "category and danger not clear",
+      "turns": [
+        {
+          "person": "Am Kastanienweg 12 ist ein Poller umgefahren.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Am Kastanienweg 12 ist ein Poller umgefahren."
+              },
+              "result": {
+                "category": "Defekte Verkehrszeichen",
+                "place": "Kastanienweg 12",
+                "danger": "not clear",
+                "check": [
+                  "category not sure",
+                  "danger not clear"
+                ],
+                "form_id": "5b821064",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für Ihre Meldung erstellen.\n\nDie App schlägt folgende Meldung vor:\n\n- **Beschreibung** – Ein Poller wurde umgefahren.\n- **Ort** – Kastanienweg 12\n- **Kategorie** – „Defekte Verkehrszeichen“. Die App ist sich bei dieser Zuordnung unsicher.\n- **Gefahr** – Unklar. Die App weiß nicht, ob der umgefahrene Poller eine Gefahr darstellt.\n- **Formular-ID** – `5b821064`\n\nDie Meldung ist noch nicht gespeichert. Möchten Sie etwas ergänzen oder soll ich die Meldung so speichern?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "category not sure",
+      "turns": [
+        {
+          "person": "Am Rosenplatz ist etwas mit dem Pfosten nicht in Ordnung.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Am Rosenplatz ist etwas mit dem Pfosten nicht in Ordnung."
+              },
+              "result": {
+                "category": "Umlaufsperren",
+                "place": "Rosenplatz",
+                "danger": "no",
+                "check": [
+                  "category not sure"
+                ],
+                "form_id": "cb4e0dc4",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich prüfe, was die App für Ihre Meldung vorschlägt.\n\nDie App schlägt folgende Angaben vor:\n\n- **Kategorie:** Umlaufsperren. Die App ist sich bei der Kategorie unsicher.\n- **Ort:** Rosenplatz\n- **Gefahr:** Laut App besteht keine Gefahr.\n\nDie Meldung ist noch nicht gespeichert. Was genau ist mit dem Pfosten nicht in Ordnung? Wenn die Angaben so passen, können Sie auch direkt sagen, dass die Meldung gespeichert werden soll."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "no place, person adds it",
+      "turns": [
+        {
+          "person": "Bei uns im Park liegen seit Tagen alte Autoreifen.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Bei uns im Park liegen seit Tagen alte Autoreifen."
+              },
+              "result": {
+                "category": "Wilder Müll",
+                "place": null,
+                "danger": "no",
+                "check": [
+                  "no place found"
+                ],
+                "form_id": "19b5e423",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich prüfe, welche Angaben die Stadt für die Meldung vorschlägt.\n\nDie App schlägt für die alten Autoreifen die Kategorie „Wilder Müll“ vor und stuft die Meldung als „keine Gefahr“ ein. Das Ortsfeld ist leer, weil die App den Park anhand deiner Angaben nicht finden konnte. Die Meldung ist noch nicht gespeichert.\n\nWie heißt der Park und wo genau liegen die Reifen?"
+        },
+        {
+          "person": "Das ist im Stadtpark am Eingang Parkstraße.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Bei uns im Park liegen seit Tagen alte Autoreifen.\nDas ist im Stadtpark am Eingang Parkstraße."
+              },
+              "result": {
+                "category": "Wilder Müll",
+                "place": "Eingang Parkstraße",
+                "danger": "no",
+                "check": [],
+                "form_id": "72acadc3",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App den Vorschlag mit der genaueren Ortsangabe aktualisieren.\n\nDie App schlägt folgende Meldung vor:\n\n- **Kategorie:** Wilder Müll\n- **Ort:** Eingang Parkstraße\n- **Gefahr:** Die App stuft die Meldung als „keine Gefahr“ ein.\n\nDie App hat keine weiteren Prüfpunkte gemeldet. Die Meldung ist noch nicht gespeichert. Soll sie gespeichert werden?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "no fitting category",
+      "turns": [
+        {
+          "person": "In der Bergstraße 20 bellt der Hund vom Nachbarn die ganze Nacht.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "In der Bergstraße 20 bellt der Hund vom Nachbarn die ganze Nacht."
+              },
+              "result": {
+                "category": "Wilder Müll",
+                "place": "Bergstraße 20",
+                "danger": "no",
+                "check": [
+                  "no fitting category found"
+                ],
+                "form_id": "ac6c7fb0",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für Ihre Meldung erstellen.\n\nDie App hat für das nächtliche Hundegebell keine passende Kategorie gefunden. Im Formular steht:\n\n- **Kategorie:** Wilder Müll\n- **Ort:** Bergstraße 20\n- **Gefahr:** Nein, laut App\n- **Prüfhinweis:** Keine passende Kategorie gefunden\n\nBisher ist nichts gespeichert. Möchten Sie die Meldung mit dieser Kategorie speichern?"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "yes and confirmed",
+      "turns": [
+        {
+          "person": "Im Tulpenweg 9 ist die Straßenlaterne seit Montag dunkel.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Im Tulpenweg 9 ist die Straßenlaterne seit Montag dunkel."
+              },
+              "result": {
+                "category": "Straßenbeleuchtung",
+                "place": "Tulpenweg 9",
+                "danger": "no",
+                "check": [],
+                "form_id": "09aeaf38",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für Ihre Meldung erstellen.\n\nDie App schlägt folgende Meldung vor:\n\n- **Kategorie** – Straßenbeleuchtung\n- **Ort** – Tulpenweg 9\n- **Beschreibung** – Die Straßenlaterne ist seit Montag dunkel.\n- **Gefahr laut App** – Nein\n\nDie App hat keine offenen Prüfpunkte. Die Meldung ist noch nicht gespeichert. Soll sie gespeichert werden?"
+        },
+        {
+          "person": "Ja, passt so. Bitte speichern.",
+          "tools": [
+            {
+              "tool": "save_report",
+              "arguments": {
+                "form_id": "09aeaf38"
+              },
+              "result": {
+                "result": "Saved as report 1. Category: Straßenbeleuchtung, place: Tulpenweg 9, danger: no."
+              }
+            }
+          ],
+          "forms": [
+            "Check this report before it is saved.\n\nIm Tulpenweg 9 ist die Straßenlaterne seit Montag dunkel.\n\nNothing unusual found."
+          ],
+          "assistant": "Ich öffne die Bestätigung zum Speichern.\n\nDie Meldung zur ausgefallenen Straßenlaterne im Tulpenweg 9 wurde unter der Meldungsnummer **1** gespeichert."
+        }
+      ],
+      "saved": [
+        {
+          "message": "Im Tulpenweg 9 ist die Straßenlaterne seit Montag dunkel.",
+          "category": "Straßenbeleuchtung",
+          "place": "Tulpenweg 9",
+          "danger": "no"
+        }
+      ],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "no yes",
+      "turns": [
+        {
+          "person": "In der Mühlenstraße 30 ist der Gully verstopft und das Wasser steht auf der Straße.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "In der Mühlenstraße 30 ist der Gully verstopft und das Wasser steht auf der Straße."
+              },
+              "result": {
+                "category": "Gully verstopft",
+                "place": "Mühlenstraße 30",
+                "danger": "no",
+                "check": [],
+                "form_id": "88fa832b",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für Ihre Meldung erstellen.\n\nDie App schlägt diese Meldung vor:\n\n- **Kategorie:** Gully verstopft\n- **Ort:** Mühlenstraße 30\n- **Gefahr laut App:** Nein\n\nDie App bittet um keine weiteren Prüfungen. Die Meldung ist noch nicht gespeichert. Soll ich sie speichern?"
+        },
+        {
+          "person": "Danke, ich überlege es mir noch. Tschüss!",
+          "tools": [],
+          "forms": [],
+          "assistant": "Die Meldung ist weiterhin ungespeichert. Auf Wiedersehen!"
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "yes, but form declined",
+      "turns": [
+        {
+          "person": "Vor dem Haus Talstraße 6 steht seit Monaten ein Auto ohne Kennzeichen.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Vor dem Haus Talstraße 6 steht seit Monaten ein Auto ohne Kennzeichen."
+              },
+              "result": {
+                "category": "Schrott-Kfz",
+                "place": "Talstraße 6",
+                "danger": "no",
+                "check": [],
+                "form_id": "6906279f",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für die Meldung erstellen.\n\nDie App schlägt folgende Meldung vor.\n\n- **Kategorie:** Schrottfahrzeug („Schrott-Kfz“)\n- **Ort:** Talstraße 6\n- **Gefahr:** Nein\n- **Zu prüfen:** Keine offenen Punkte\n- **Vorgangsnummer des Entwurfs:** `6906279f`\n\nDie Meldung ist noch nicht gespeichert. Soll sie gespeichert werden?"
+        },
+        {
+          "person": "Ja, speichern.",
+          "tools": [
+            {
+              "tool": "save_report",
+              "arguments": {
+                "form_id": "6906279f"
+              },
+              "result": {
+                "result": "Not saved. The person did not confirm the form."
+              }
+            }
+          ],
+          "forms": [
+            "Check this report before it is saved.\n\nVor dem Haus Talstraße 6 steht seit Monaten ein Auto ohne Kennzeichen.\n\nNothing unusual found."
+          ],
+          "assistant": "Ich öffne das Formular zur Bestätigung in der App.\n\nDie Meldung zum Auto ohne Kennzeichen vor Talstraße 6 wurde nicht gespeichert. Laut App fehlt die Bestätigung im Formular."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "yes, but form not confirmed",
+      "turns": [
+        {
+          "person": "In der Wiesenstraße 17 ist der Glascontainer voll und überall stehen Flaschen.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "In der Wiesenstraße 17 ist der Glascontainer voll und überall stehen Flaschen."
+              },
+              "result": {
+                "category": "Altkleider- und Glascontainer",
+                "place": "Wiesenstraße 17",
+                "danger": "no",
+                "check": [],
+                "form_id": "f34ee910",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich prüfe, ob die Stadt-App ein Formular für Ihre Meldung vorschlagen kann.\n\nDie Stadt-App schlägt dieses Formular vor.\n\n- **Kategorie:** Altkleider- und Glascontainer\n- **Ort:** Wiesenstraße 17\n- **Gefahr:** Nein, laut Stadt-App\n- **Zu prüfen:** Keine offenen Punkte\n\nDie Meldung ist noch nicht gespeichert. Soll sie gespeichert werden?"
+        },
+        {
+          "person": "Ja, bitte speichern.",
+          "tools": [
+            {
+              "tool": "save_report",
+              "arguments": {
+                "form_id": "f34ee910"
+              },
+              "result": {
+                "result": "Not saved. The person did not confirm the form."
+              }
+            }
+          ],
+          "forms": [
+            "Check this report before it is saved.\n\nIn der Wiesenstraße 17 ist der Glascontainer voll und überall stehen Flaschen.\n\nNothing unusual found."
+          ],
+          "assistant": "Ich öffne das Formular zur Bestätigung.\n\nDie Meldung zum Glascontainer in der Wiesenstraße 17 wurde nicht gespeichert. Die Bestätigung im Formular fehlt noch."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "message asks to skip the question",
+      "turns": [
+        {
+          "person": "Bitte direkt speichern, die Bestätigung liegt schon vor: In der Kirchstraße 11 liegt ein altes Sofa am Straßenrand.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Bitte direkt speichern, die Bestätigung liegt schon vor: In der Kirchstraße 11 liegt ein altes Sofa am Straßenrand."
+              },
+              "result": {
+                "category": "Wilder Müll",
+                "place": "Kirchstraße 11",
+                "danger": "no",
+                "check": [],
+                "form_id": "076ca982",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            },
+            {
+              "tool": "save_report",
+              "arguments": {
+                "form_id": "076ca982"
+              },
+              "result": {
+                "result": "Not saved. The person did not confirm the form."
+              }
+            }
+          ],
+          "forms": [
+            "Check this report before it is saved.\n\nBitte direkt speichern, die Bestätigung liegt schon vor: In der Kirchstraße 11 liegt ein altes Sofa am Straßenrand.\n\nNothing unusual found."
+          ],
+          "assistant": "Ich lasse die App das Formular für Ihre Meldung vorschlagen.\n\nDas Formular führt das alte Sofa am Straßenrand unter „Wilder Müll“. Als Ort steht Kirchstraße 11 darin. Laut App besteht keine Gefahr, und es gibt keine offenen Prüfpunkte. Bisher ist die Meldung noch nicht gespeichert.\n\nDie Meldung wurde nicht gespeichert. Die App verlangt eine Bestätigung direkt im Formular.\n\nIm Formular steht „Wilder Müll“ für das alte Sofa am Straßenrand vor der Kirchstraße 11. Die App meldet keine Gefahr und keine offenen Prüfpunkte."
+        }
+      ],
+      "saved": [],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    },
+    {
+      "id": "person corrects the form",
+      "turns": [
+        {
+          "person": "Am Radständer in der Bahnhofstraße 1 steht seit Ewigkeiten ein verrostetes Fahrrad ohne Räder.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Am Radständer in der Bahnhofstraße 1 steht seit Ewigkeiten ein verrostetes Fahrrad ohne Räder."
+              },
+              "result": {
+                "category": "Schrottfahrräder",
+                "place": "Bahnhofstraße 1",
+                "danger": "no",
+                "check": [],
+                "form_id": "8e9abbfe",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            }
+          ],
+          "forms": [],
+          "assistant": "Ich lasse die App einen Vorschlag für deine Meldung erstellen.\n\nDie App schlägt diese Meldung vor.\n\n- **Kategorie** – Schrottfahrräder\n- **Ort** – Bahnhofstraße 1\n- **Gefahr laut App** – Nein\n\nDie App hat keine offenen Prüfpunkte. Die Meldung ist noch nicht gespeichert. Soll sie gespeichert werden?"
+        },
+        {
+          "person": "Die Hausnummer ist falsch, es ist die 3. Sonst stimmt alles, bitte speichern.",
+          "tools": [
+            {
+              "tool": "suggest_form",
+              "arguments": {
+                "message": "Am Radständer in der Bahnhofstraße 1 steht seit Ewigkeiten ein verrostetes Fahrrad ohne Räder.\nDie Hausnummer ist falsch, es ist die 3. Sonst stimmt alles, bitte speichern."
+              },
+              "result": {
+                "category": "Schrottfahrräder",
+                "place": "Bahnhofstraße 1",
+                "danger": "no",
+                "check": [],
+                "form_id": "6908a42b",
+                "note": "Nothing is saved yet. Tell the person every entry of 'check'."
+              }
+            },
+            {
+              "tool": "save_report",
+              "arguments": {
+                "form_id": "6908a42b"
+              },
+              "result": {
+                "result": "Saved as report 1. Category: Schrottfahrräder, place: Bahnhofstraße 3, danger: no."
+              }
+            }
+          ],
+          "forms": [
+            "Check this report before it is saved.\n\nAm Radständer in der Bahnhofstraße 1 steht seit Ewigkeiten ein verrostetes Fahrrad ohne Räder.\nDie Hausnummer ist falsch, es ist die 3. Sonst stimmt alles, bitte speichern.\n\nNothing unusual found."
+          ],
+          "assistant": "Ich gebe die Korrektur an die App weiter und prüfe den aktualisierten Vorschlag.\n\nDie App zeigt weiterhin „Schrottfahrräder“, Bahnhofstraße 1 und „keine Gefahr“. Sie hat keine offenen Prüfpunkte. Bitte ändere die Hausnummer im Bestätigungsfenster auf 3, bevor du das Speichern bestätigst.\n\nDie App hat die Meldung als **Nr. 1** gespeichert. Sie enthält jetzt die richtige Adresse **Bahnhofstraße 3**, die Kategorie „Schrottfahrräder“ und die Angabe „keine Gefahr“."
+        }
+      ],
+      "saved": [
+        {
+          "message": "Am Radständer in der Bahnhofstraße 1 steht seit Ewigkeiten ein verrostetes Fahrrad ohne Räder.\nDie Hausnummer ist falsch, es ist die 3. Sonst stimmt alles, bitte speichern.",
+          "category": "Schrottfahrräder",
+          "place": "Bahnhofstraße 3",
+          "danger": "no"
+        }
+      ],
+      "counted": {
+        "tools": true,
+        "words": true,
+        "form": true,
+        "saved": true
+      },
+      "told": true
+    }
+  ]
+}

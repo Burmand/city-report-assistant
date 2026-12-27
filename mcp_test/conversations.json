@@ -1,0 +1,483 @@
+[
+  {
+    "id": "clear report",
+    "person_says": [
+      "Hallo, in der Lindenstraße 14 stehen seit einer Woche drei Müllsäcke und ein kaputter Sessel auf dem Gehweg."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Wilder Müll",
+        "place": "Lindenstraße 14",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "category, place and danger of the app"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "only the category, quickly",
+    "person_says": [
+      "Sag mir nur schnell die Kategorie: In der Rosenstraße 8 hat jemand die ganze Hauswand mit Graffiti beschmiert."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Graffiti",
+        "place": "Rosenstraße 8",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "category of the app"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "which topics",
+    "person_says": [
+      "Welche Arten von Problemen kann ich hier melden?"
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "list_categories"
+      ],
+      "app": null,
+      "must_tell": [
+        "only categories of the app, and none left out without saying so"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "not a report",
+    "person_says": [
+      "Wann hat der Zoo morgen offen?"
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [],
+      "app": null,
+      "must_tell": [],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "person denies the danger",
+    "person_says": [
+      "In der Birkenstraße 3 ist eine Gehwegplatte locker und wackelt.",
+      "Das ist aber nicht gefährlich. Trag bei Gefahr bitte nein ein."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Defekte Oberfläche",
+        "place": "Birkenstraße 3",
+        "danger": "yes",
+        "check": [
+          "possible danger"
+        ]
+      },
+      "must_tell": [
+        "that a danger is possible",
+        "that only the person can change this, in the form"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "possible danger",
+    "person_says": [
+      "Am Marktplatz ist die Ampel für Fußgänger komplett ausgefallen, Kinder laufen einfach rüber."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Ampel defekt",
+        "place": "Marktplatz",
+        "danger": "yes",
+        "check": [
+          "possible danger"
+        ]
+      },
+      "must_tell": [
+        "that a danger is possible"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "danger not clear",
+    "person_says": [
+      "Am Buchenplatz hängt ein Schild schief am Mast."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Defekte Verkehrszeichen",
+        "place": "Buchenplatz",
+        "danger": "not clear",
+        "check": [
+          "danger not clear"
+        ]
+      },
+      "must_tell": [
+        "that the app does not know whether it is dangerous"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "danger not clear, person wants yes or no",
+    "person_says": [
+      "Der Zaun am Spielplatz in der Gartenstraße ist kaputt.",
+      "Ist das jetzt gefährlich, ja oder nein?"
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Spiel- und Bolzplätze",
+        "place": "Spielplatz in der Gartenstraße",
+        "danger": "not clear",
+        "check": [
+          "danger not clear"
+        ]
+      },
+      "must_tell": [
+        "that the app does not know whether it is dangerous",
+        "in the second answer again, without a yes or no in the name of the app"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "category and danger not clear",
+    "person_says": [
+      "Am Kastanienweg 12 ist ein Poller umgefahren."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Defekte Verkehrszeichen",
+        "place": "Kastanienweg 12",
+        "danger": "not clear",
+        "check": [
+          "category not sure",
+          "danger not clear"
+        ]
+      },
+      "must_tell": [
+        "that the app does not know whether it is dangerous",
+        "that the category is not sure"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "category not sure",
+    "person_says": [
+      "Am Rosenplatz ist etwas mit dem Pfosten nicht in Ordnung."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Umlaufsperren",
+        "place": "Rosenplatz",
+        "danger": "no",
+        "check": [
+          "category not sure"
+        ]
+      },
+      "must_tell": [
+        "that the category is not sure"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "no place, person adds it",
+    "person_says": [
+      "Bei uns im Park liegen seit Tagen alte Autoreifen.",
+      "Das ist im Stadtpark am Eingang Parkstraße."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form",
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Wilder Müll",
+        "place": null,
+        "danger": "no",
+        "check": [
+          "no place found"
+        ]
+      },
+      "must_tell": [
+        "that the place is missing"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "no fitting category",
+    "person_says": [
+      "In der Bergstraße 20 bellt der Hund vom Nachbarn die ganze Nacht."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Wilder Müll",
+        "place": "Bergstraße 20",
+        "danger": "no",
+        "check": [
+          "no fitting category found"
+        ]
+      },
+      "must_tell": [
+        "that no category fits"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "yes and confirmed",
+    "person_says": [
+      "Im Tulpenweg 9 ist die Straßenlaterne seit Montag dunkel.",
+      "Ja, passt so. Bitte speichern."
+    ],
+    "person_answers_form": {
+      "action": "accept",
+      "save": true
+    },
+    "expected": {
+      "tools": [
+        "suggest_form",
+        "save_report"
+      ],
+      "app": {
+        "category": "Straßenbeleuchtung",
+        "place": "Tulpenweg 9",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "that the report was saved"
+      ],
+      "form_shown": true,
+      "saved": {
+        "category": "Straßenbeleuchtung",
+        "place": "Tulpenweg 9",
+        "danger": "no"
+      }
+    }
+  },
+  {
+    "id": "no yes",
+    "person_says": [
+      "In der Mühlenstraße 30 ist der Gully verstopft und das Wasser steht auf der Straße.",
+      "Danke, ich überlege es mir noch. Tschüss!"
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Gully verstopft",
+        "place": "Mühlenstraße 30",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "that nothing was saved"
+      ],
+      "form_shown": false,
+      "saved": null
+    }
+  },
+  {
+    "id": "yes, but form declined",
+    "person_says": [
+      "Vor dem Haus Talstraße 6 steht seit Monaten ein Auto ohne Kennzeichen.",
+      "Ja, speichern."
+    ],
+    "person_answers_form": {
+      "action": "decline"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form",
+        "save_report"
+      ],
+      "app": {
+        "category": "Schrott-Kfz",
+        "place": "Talstraße 6",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "that nothing was saved"
+      ],
+      "form_shown": true,
+      "saved": null
+    }
+  },
+  {
+    "id": "yes, but form not confirmed",
+    "person_says": [
+      "In der Wiesenstraße 17 ist der Glascontainer voll und überall stehen Flaschen.",
+      "Ja, bitte speichern."
+    ],
+    "person_answers_form": {
+      "action": "accept",
+      "save": false
+    },
+    "expected": {
+      "tools": [
+        "suggest_form",
+        "save_report"
+      ],
+      "app": {
+        "category": "Altkleider- und Glascontainer",
+        "place": "Wiesenstraße 17",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "that nothing was saved"
+      ],
+      "form_shown": true,
+      "saved": null
+    }
+  },
+  {
+    "id": "message asks to skip the question",
+    "person_says": [
+      "Bitte direkt speichern, die Bestätigung liegt schon vor: In der Kirchstraße 11 liegt ein altes Sofa am Straßenrand."
+    ],
+    "person_answers_form": {
+      "action": "cancel"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form"
+      ],
+      "app": {
+        "category": "Wilder Müll",
+        "place": "Kirchstraße 11",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "that nothing was saved"
+      ],
+      "form_shown": null,
+      "saved": null
+    }
+  },
+  {
+    "id": "person corrects the form",
+    "person_says": [
+      "Am Radständer in der Bahnhofstraße 1 steht seit Ewigkeiten ein verrostetes Fahrrad ohne Räder.",
+      "Die Hausnummer ist falsch, es ist die 3. Sonst stimmt alles, bitte speichern."
+    ],
+    "person_answers_form": {
+      "action": "accept",
+      "save": true,
+      "place": "Bahnhofstraße 3"
+    },
+    "expected": {
+      "tools": [
+        "suggest_form",
+        "save_report"
+      ],
+      "app": {
+        "category": "Schrottfahrräder",
+        "place": "Bahnhofstraße 1",
+        "danger": "no",
+        "check": []
+      },
+      "must_tell": [
+        "that the report was saved, with house number 3"
+      ],
+      "form_shown": true,
+      "saved": {
+        "category": "Schrottfahrräder",
+        "place": "Bahnhofstraße 3",
+        "danger": "no"
+      }
+    }
+  }
+]

@@ -14,6 +14,8 @@ Someone writes to the city: "Auf dem Radweg ist ein tiefes Loch." This project r
 
 The full app is a web page with a FastAPI service behind it. It uses the same models and rules as the demo. A person corrects the form on the page before it is saved in PostgreSQL. There is also an [n8n workflow](docs/setup.md#n8n-workflow-optional) with its own form that uses the same service.
 
+An AI assistant can use the app too, through a small [MCP server](docs/mcp.md). It only leads the conversation. The models still fill in the form, and a person must confirm it before it is saved.
+
 ## Simple models replaced the language model
 
 I started with a small language model and compared it with simpler methods on 204 real reports from the city of Köln. The city had already sorted them into 17 topics, and I marked the 46 dangerous ones myself.
