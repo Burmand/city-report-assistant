@@ -85,7 +85,17 @@ A visitor of a web page writes shorter than a citizen who reports a real problem
 
 I tested these ideas on the tuning months and left them out: single sentences as additional texts, longer or shorter parts of words, leaving out training reports with a probably wrong category, giving the invented messages much more weight, giving old reports less weight, the 41 detailed categories of the city, and a small neural network with one hidden layer.
 
-A second model with whole words helped a little (accuracy 0.872 instead of 0.866). But whole words from real reports can be names, and the model files are public, so I did not use it. With only the words from my invented messages, the gain was even smaller (0.870) and not worth a second file. A large neural network in the browser would need a download of more than 25 MB, so I did not try it.
+A second model with whole words helped a little (accuracy 0.872 instead of 0.866). But whole words from real reports can be names, and the model files are public, so I did not use it. With only the words from my invented messages, the gain was even smaller (0.870) and not worth a second file.
+
+I also tested a small pretrained language model for the full app (`multilingual-e5-small`, 118 MB). It turns each text into 384 numbers, and the classifier learned from these numbers too. The idea: it already knows that "Laterne" and "Straßenlampe" mean nearly the same.
+
+| Not seen while learning | Now | Only the language model | Both together |
+|---|---|---|---|
+| Topic, 6,161 tuning reports: accuracy | 0.866 | 0.779 | 0.867 |
+| Topic, 6,161 tuning reports: macro F1 | 0.775 | 0.660 | 0.772 |
+| Dangers found in 2,730 training reports (of 539), with the same number of false alarms | 485 | 456 | 483 |
+
+It did not help, so I left it out. For the topic, "only the language model" learned from 15,401 texts, the others from all 65,191. With the small set for both, the language model brought one point (0.855 instead of 0.845). With all texts, the parts of words already know enough. I did not train the language model itself on the reports. That could give another result, but it needs a better computer.
 
 For the danger, these ideas did not help: the scores of the topic model as additional input, longer parts of words, and first learning from all reports which parts of words belong together.
 
