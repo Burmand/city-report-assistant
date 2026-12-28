@@ -37,7 +37,7 @@ def test_unclear_report_gets_a_reason(message, reason):
 # The demo only says yes or no. The app has a third answer for the cases in between
 @pytest.mark.parametrize("score, danger", [(0.14, "no"), (0.15, "not clear")])
 def test_danger_can_be_not_clear(monkeypatch, score, danger):
-    answer = {"results": [{"category": "Wilder Müll", "score": 0.9}], "place": "Musterweg", "danger": "no", "dangerScore": score}
+    answer = {"results": [{"category": "Wilder Müll", "score": 0.9}], "place": "Musterweg", "placeHasName": True, "danger": "no", "dangerScore": score}
     monkeypatch.setattr(suggest_module, "classify_in_node", lambda texts: [answer])
     result = suggest("Müll im Musterweg")
     assert result.danger == danger
@@ -46,7 +46,7 @@ def test_danger_can_be_not_clear(monkeypatch, score, danger):
 
 def test_models_get_the_text_without_personal_data(monkeypatch):
     seen = []
-    answer = {"results": [{"category": "Wilder Müll", "score": 0.9}], "place": "Musterweg", "danger": "no", "dangerScore": 0.1}
+    answer = {"results": [{"category": "Wilder Müll", "score": 0.9}], "place": "Musterweg", "placeHasName": True, "danger": "no", "dangerScore": 0.1}
     monkeypatch.setattr(suggest_module, "classify_in_node", lambda texts: seen.extend(texts) or [answer])
     suggest("Müll im Musterweg, Kontakt: 0221 1234567")
     assert "1234567" not in seen[0] and "[TELEFON]" in seen[0]

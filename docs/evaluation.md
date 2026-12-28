@@ -30,13 +30,15 @@ I labelled both fields by hand for the same 204 reports ([rules](labelling_rules
 | Place | Language model | First rules | Current version |
 |---|---|---|---|
 | **The text names a place (111 reports)** | | | |
-| exactly the same as my label | 34 | 21 | 36 |
-| partly the same, for example without the postcode | 41 | 41 | 39 |
+| exactly the same as my label | 34 | 21 | 37 |
+| partly the same, for example without the postcode | 41 | 41 | 38 |
 | wrong place | 8 | 11 | 11 |
 | no answer | 28 | 38 | 25 |
 | **The text names no place (93 reports)** | | | |
-| correctly left empty | 63 | 86 | 84 |
-| something else given as a place | 30 | 7 | 9 |
+| correctly left empty | 63 | 86 | 83 |
+| something else given as a place | 30 | 7 | 10 |
+
+A place without a name, such as "Mensa", does not count here, as in my labelling rules. The language model got the same rule, but it did not always follow it. The browser demo shows such places too, with a note that a street or town would help. That happens in 5 of the 204 reports.
 
 | Danger | Language model | First rules | Current version |
 |---|---|---|---|

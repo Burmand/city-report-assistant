@@ -1,0 +1,120 @@
+{"who": "student", "text": "Fahrradständer an der Uni Marburg voll mit Schrotträdern", "topic": ["Schrottfahrräder"], "place": ["Uni Marburg", "an der Uni Marburg", "Fahrradständer an der Uni Marburg", "Uni"], "danger": "no"}
+{"who": "student", "text": "laterne vor der bib flackert", "topic": ["Straßenbeleuchtung"], "place": ["bib", "vor der bib", "laterne vor der bib"], "danger": "no"}
+{"who": "student", "text": "Mülleimer am Neckarufer quillt über", "topic": ["Wilder Müll", "Kölner Grün", "Sonstiges"], "place": ["Neckarufer", "am Neckarufer", "Mülleimer am Neckarufer"], "danger": "no"}
+{"who": "student", "text": "Mensa Essen schmeckt nicht", "topic": ["-"], "place": [null, "Mensa"], "danger": "no"}
+{"who": "student", "text": "Stufe locker an der Treppe zum Audimax", "topic": ["Defekte Oberfläche"], "place": ["Audimax", "zum Audimax", "Treppe zum Audimax", "an der Treppe zum Audimax"], "danger": "either"}
+{"who": "student", "text": "WLAN im Wohnheim geht nicht", "topic": ["-"], "place": [null, "Wohnheim", "im Wohnheim", "WLAN im Wohnheim"], "danger": "no"}
+{"who": "student", "text": "Glasscherben aufm Radweg Richtung Campus", "topic": ["Wilder Müll"], "place": ["Campus", "Richtung Campus", "Radweg Richtung Campus", "aufm Radweg Richtung Campus"], "danger": "either"}
+{"who": "student", "text": "Ampel bei der TU Dresden viel zu kurz", "topic": ["Ampelschaltung"], "place": ["TU Dresden", "bei der TU Dresden", "Ampel bei der TU Dresden", "TU"], "danger": "either"}
+{"who": "student", "text": "Göttingen Weender Straße Graffiti", "topic": ["Graffiti"], "place": ["Göttingen Weender Straße", "Weender Straße"], "danger": "no"}
+{"who": "student", "text": "überall e-scooter im weg", "topic": ["-", "Sonstiges", "?"], "place": [null], "danger": "either"}
+{"who": "student", "text": "Straßenlaternen in der Jahnallee alle aus", "topic": ["Straßenbeleuchtung"], "place": ["Jahnallee", "in der Jahnallee", "Straßenlaternen in der Jahnallee"], "danger": "either"}
+{"who": "student", "text": "Am Institut für Physik ist der Gully zu", "topic": ["Gully verstopft"], "place": ["Institut für Physik", "Am Institut für Physik", "Institut"], "danger": "no"}
+{"who": "student", "text": "Mein Fahrrad wurde geklaut", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "recruiter", "text": "Schlagloch Hauptstraße", "topic": ["Defekte Oberfläche"], "place": ["Hauptstraße", "Schlagloch Hauptstraße"], "danger": "either"}
+{"who": "recruiter", "text": "Guten Tag, funktioniert das hier?", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "recruiter", "text": "Der Aufzug im Bürogebäude ist defekt", "topic": ["-"], "place": [null, "Bürogebäude", "im Bürogebäude", "Aufzug im Bürogebäude"], "danger": "no"}
+{"who": "recruiter", "text": "Laterne am Personaleingang defekt", "topic": ["Straßenbeleuchtung", "-"], "place": ["Personaleingang", "am Personaleingang", "Laterne am Personaleingang", null], "danger": "no"}
+{"who": "recruiter", "text": "Müll vor dem Rathaus in Nürnberg", "topic": ["Wilder Müll"], "place": ["Rathaus in Nürnberg", "vor dem Rathaus in Nürnberg", "Rathaus", "vor dem Rathaus", "Müll vor dem Rathaus in Nürnberg"], "danger": "no"}
+{"who": "recruiter", "text": "Bei uns in Erlangen ist am Bahnhofsvorplatz ein Pflasterstein lose.", "topic": ["Defekte Oberfläche"], "place": ["Bahnhofsvorplatz", "am Bahnhofsvorplatz"], "danger": "either"}
+{"who": "recruiter", "text": "Parkplatz vor der Firma ist voller Löcher", "topic": ["Defekte Oberfläche"], "place": ["Parkplatz vor der Firma", "Firma", "vor der Firma", "Parkplatz", null], "danger": "either"}
+{"who": "recruiter", "text": "Wo kann ich mich bewerben?", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "recruiter", "text": "Defekte Parkbank im Stadtpark", "topic": ["Kölner Grün"], "place": ["Stadtpark", "im Stadtpark", "Parkbank im Stadtpark"], "danger": "either"}
+{"who": "recruiter", "text": "Straßenschild umgefahren, Kreuzung Lindenstraße Ecke Goethestraße", "topic": ["Defekte Verkehrszeichen"], "place": ["Kreuzung Lindenstraße Ecke Goethestraße", "Lindenstraße Ecke Goethestraße", "Lindenstraße", "Kreuzung Lindenstraße", "Goethestraße", "Ecke Goethestraße"], "danger": "either"}
+{"who": "recruiter", "text": "Test Test 123", "topic": ["-", "?"], "place": [null], "danger": "no"}
+{"who": "recruiter", "text": "Ampel ausgefallen am Hauptbahnhof Hannover", "topic": ["Ampel defekt"], "place": ["Hauptbahnhof Hannover", "am Hauptbahnhof Hannover", "Hauptbahnhof", "am Hauptbahnhof"], "danger": "yes"}
+{"who": "craftsman", "text": "Kanaldeckel fehlt Industriestr. 14", "topic": ["Defekte Oberfläche", "Gully verstopft"], "place": ["Industriestr. 14", "Industriestr."], "danger": "yes"}
+{"who": "craftsman", "text": "Heizung im Erdgeschoss ausgefallen", "topic": ["-"], "place": [null, "Erdgeschoss", "im Erdgeschoss", "Heizung im Erdgeschoss"], "danger": "no"}
+{"who": "craftsman", "text": "Bauschutt abgeladen Feldweg hinter Obi", "topic": ["Wilder Müll"], "place": ["Feldweg hinter Obi", "hinter Obi", "Obi"], "danger": "no"}
+{"who": "craftsman", "text": "Baustellenabsperrung umgefallen Bahnhofstraße", "topic": ["Straßenbaustellen"], "place": ["Bahnhofstraße"], "danger": "either"}
+{"who": "craftsman", "text": "Wasserrohrbruch im Keller", "topic": ["-"], "place": [null, "Keller", "im Keller"], "danger": "either"}
+{"who": "craftsman", "text": "Tiefgarage steht unter Wasser", "topic": ["-", "Gully verstopft"], "place": ["Tiefgarage", null], "danger": "either"}
+{"who": "craftsman", "text": "Randstein gebrochen vor Haus Nr. 8", "topic": ["Defekte Oberfläche"], "place": ["Haus Nr. 8", "vor Haus Nr. 8", "Nr. 8", null], "danger": "either"}
+{"who": "craftsman", "text": "Regenrinne an der Turnhalle ab", "topic": ["-", "Sonstiges"], "place": ["Turnhalle", "an der Turnhalle", "Regenrinne an der Turnhalle"], "danger": "either"}
+{"who": "craftsman", "text": "Poller am Lieferanteneingang vom Rewe umgefahren", "topic": ["Umlaufsperren", "Sonstiges", "Defekte Verkehrszeichen"], "place": ["Lieferanteneingang vom Rewe", "am Lieferanteneingang vom Rewe", "Poller am Lieferanteneingang vom Rewe", "Rewe", "vom Rewe"], "danger": "either"}
+{"who": "craftsman", "text": "Strassenlampe Gewerbegebiet Süd flackert seit Wochen", "topic": ["Straßenbeleuchtung"], "place": ["Gewerbegebiet Süd", "Strassenlampe Gewerbegebiet Süd", "Gewerbegebiet"], "danger": "no"}
+{"who": "craftsman", "text": "Gerüst steht auf dem Bürgersteig, kein Durchkommen", "topic": ["Straßenbaustellen", "Sonstiges", "-"], "place": [null], "danger": "either"}
+{"who": "craftsman", "text": "Sicherung fliegt ständig raus", "topic": ["-"], "place": [null], "danger": "either"}
+{"who": "craftsman", "text": "Abfluss im Hof verstopft, Wasser läuft Richtung Werkstatt", "topic": ["Gully verstopft", "-"], "place": ["Hof", "im Hof", "Abfluss im Hof", null], "danger": "no"}
+{"who": "tenant", "text": "Heizung wird nicht warm seit freitag", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "tenant", "text": "Nachbar über mir trampelt die ganze Nacht", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "tenant", "text": "treppenhauslicht geht nicht", "topic": ["-"], "place": [null], "danger": "either"}
+{"who": "tenant", "text": "Mülltonnen seit 2 Wochen nicht geleert, Rosenweg 5", "topic": ["Wilder Müll", "Sonstiges", "-"], "place": ["Rosenweg 5", "Rosenweg"], "danger": "no"}
+{"who": "tenant", "text": "es riecht nach gas im hausflur", "topic": ["-"], "place": [null, "hausflur", "im hausflur"], "danger": "yes"}
+{"who": "tenant", "text": "Aufzug steckt fest!!", "topic": ["-"], "place": [null], "danger": "either"}
+{"who": "tenant", "text": "Sperrmüll im Innenhof seit Monaten", "topic": ["Wilder Müll", "-"], "place": ["Innenhof", "im Innenhof", "Sperrmüll im Innenhof", null], "danger": "no"}
+{"who": "tenant", "text": "da müllcontainer is scho wieder voi", "topic": ["Wilder Müll", "Sonstiges", "-"], "place": [null], "danger": "no"}
+{"who": "tenant", "text": "Vermieter meldet sich nicht", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "tenant", "text": "Gehsteig vor dem Edeka total aufgerissen", "topic": ["Defekte Oberfläche", "Straßenbaustellen"], "place": ["Edeka", "vor dem Edeka", "Gehsteig vor dem Edeka"], "danger": "either"}
+{"who": "tenant", "text": "Klingel kaputt Schillerstraße 22a in Kassel", "topic": ["-"], "place": ["Schillerstraße 22a in Kassel", "Schillerstraße 22a", "Schillerstraße"], "danger": "no"}
+{"who": "tenant", "text": "Baustelle direkt vorm Fenster ab 6 uhr früh", "topic": ["-", "Straßenbaustellen"], "place": [null], "danger": "no"}
+{"who": "older person", "text": "Sehr geehrte Damen und Herren, die Sitzbank am Friedhof ist leider morsch.", "topic": ["Kölner Grün", "Sonstiges"], "place": ["Friedhof", "am Friedhof", "Sitzbank am Friedhof"], "danger": "either"}
+{"who": "older person", "text": "Könnten Sie bitte die Hecke am Gemeindehaus schneiden lassen?", "topic": ["Kölner Grün"], "place": ["Gemeindehaus", "am Gemeindehaus", "Hecke am Gemeindehaus"], "danger": "no"}
+{"who": "older person", "text": "Guten Morgen, bei uns in Bad Kissingen ist der Brunnen am Marktplatz seit Tagen trocken.", "topic": ["Sonstiges"], "place": ["Marktplatz", "am Marktplatz", "Brunnen am Marktplatz"], "danger": "no"}
+{"who": "older person", "text": "Die Grünphase an der Sparkasse ist für meinen Rollator viel zu kurz.", "topic": ["Ampelschaltung"], "place": ["Sparkasse", "an der Sparkasse", "Grünphase an der Sparkasse"], "danger": "either"}
+{"who": "older person", "text": "Ich bin gestern vor der Volkshochschule gestolpert, da steht eine Platte hoch.", "topic": ["Defekte Oberfläche"], "place": ["Volkshochschule", "vor der Volkshochschule"], "danger": "yes"}
+{"who": "older person", "text": "Auf dem Waldfriedhof liegen überall leere Flaschen herum.", "topic": ["Wilder Müll"], "place": ["Waldfriedhof", "Auf dem Waldfriedhof"], "danger": "no"}
+{"who": "older person", "text": "Mein Mann ist krank und der Hausarzt geht nicht ans Telefon.", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "older person", "text": "Bitte schicken Sie jemanden, die Laterne vor der Stadtkirche brennt am hellen Tag.", "topic": ["Straßenbeleuchtung"], "place": ["Stadtkirche", "vor der Stadtkirche", "Laterne vor der Stadtkirche"], "danger": "no"}
+{"who": "older person", "text": "Es ist sehr dunkel auf dem Weg zum Seniorenheim Sankt Anna.", "topic": ["Straßenbeleuchtung"], "place": ["Seniorenheim Sankt Anna", "zum Seniorenheim Sankt Anna", "Weg zum Seniorenheim Sankt Anna", "auf dem Weg zum Seniorenheim Sankt Anna", "Seniorenheim", "Sankt Anna"], "danger": "either"}
+{"who": "older person", "text": "Der Glascontainer am Dorfplatz ist schon wieder übervoll, vielen Dank für Ihre Mühe.", "topic": ["Altkleider- und Glascontainer"], "place": ["Dorfplatz", "am Dorfplatz", "Glascontainer am Dorfplatz"], "danger": "no"}
+{"who": "older person", "text": "Früher war hier alles sauberer.", "topic": ["-", "?", "Wilder Müll"], "place": [null], "danger": "no"}
+{"who": "older person", "text": "Ein großer Ast hängt lose über dem Weg im Kurpark.", "topic": ["Kölner Grün"], "place": ["Kurpark", "im Kurpark", "Weg im Kurpark", "über dem Weg im Kurpark"], "danger": "yes"}
+{"who": "older person", "text": "Wann wird denn endlich die Brücke in Heiligenhafen wieder geöffnet?", "topic": ["Straßenbaustellen", "Sonstiges", "-"], "place": ["Brücke in Heiligenhafen", "die Brücke in Heiligenhafen", "Heiligenhafen", "in Heiligenhafen", "Brücke"], "danger": "no"}
+{"who": "teenager", "text": "korb aufm bolzplatz is ab", "topic": ["Spiel- und Bolzplätze"], "place": ["bolzplatz", "aufm bolzplatz", "korb aufm bolzplatz"], "danger": "no"}
+{"who": "teenager", "text": "schule klo kein papier", "topic": ["-"], "place": ["schule", "schule klo", "klo", null], "danger": "no"}
+{"who": "teenager", "text": "digga wieso is die ampel immer rot", "topic": ["Ampelschaltung", "Ampel defekt", "-"], "place": [null], "danger": "no"}
+{"who": "teenager", "text": "jmd hat die schulwand angesprüht", "topic": ["Graffiti"], "place": ["schulwand", "die schulwand", null], "danger": "no"}
+{"who": "teenager", "text": "laterne kapput bei mcdonalds", "topic": ["Straßenbeleuchtung"], "place": ["mcdonalds", "bei mcdonalds"], "danger": "no"}
+{"who": "teenager", "text": "loch im zaun vom freibad", "topic": ["Sonstiges", "-", "?"], "place": ["freibad", "vom freibad", "zaun vom freibad", "im zaun vom freibad"], "danger": "either"}
+{"who": "teenager", "text": "strase kaputt bei uns in oelde", "topic": ["Defekte Oberfläche"], "place": ["oelde", "in oelde", "bei uns in oelde"], "danger": "either"}
+{"who": "teenager", "text": "schaukel quietscht mega", "topic": ["Spiel- und Bolzplätze"], "place": [null], "danger": "no"}
+{"who": "parent", "text": "Rutsche kaputt Spielplatz Ahornweg", "topic": ["Spiel- und Bolzplätze"], "place": ["Spielplatz Ahornweg", "Ahornweg", "Spielplatz"], "danger": "either"}
+{"who": "parent", "text": "Vor der Kita parken alle kreuz und quer", "topic": ["-"], "place": ["Kita", "Vor der Kita"], "danger": "either"}
+{"who": "parent", "text": "Zebrastreifen an der Grundschule kaum noch zu sehen", "topic": ["Straßenmarkierung"], "place": ["Grundschule", "an der Grundschule", "Zebrastreifen an der Grundschule"], "danger": "either"}
+{"who": "parent", "text": "Sandkasten voller Hundekacke", "topic": ["Spiel- und Bolzplätze", "Wilder Müll"], "place": [null, "Sandkasten"], "danger": "no"}
+{"who": "parent", "text": "Mein Sohn hat Fieber", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "parent", "text": "klettergerüst wackelt im westfalenpark dortmund", "topic": ["Spiel- und Bolzplätze"], "place": ["westfalenpark dortmund", "im westfalenpark dortmund", "westfalenpark", "im westfalenpark"], "danger": "yes"}
+{"who": "parent", "text": "Schulranzen in der S-Bahn vergessen", "topic": ["-"], "place": [null, "S-Bahn", "in der S-Bahn"], "danger": "no"}
+{"who": "parent", "text": "Spritze neben der Schaukel gefunden, Spielplatz am Luisenpark", "topic": ["Wilder Müll", "Spiel- und Bolzplätze"], "place": ["Spielplatz am Luisenpark", "Luisenpark", "am Luisenpark", "Spielplatz"], "danger": "yes"}
+{"who": "parent", "text": "Ampel am Kindergarten schaltet zu schnell auf rot", "topic": ["Ampelschaltung"], "place": ["Kindergarten", "am Kindergarten", "Ampel am Kindergarten"], "danger": "either"}
+{"who": "parent", "text": "Der Kinderwagen passt nicht durch die Drängelgitter am Bahnübergang.", "topic": ["Umlaufsperren"], "place": ["Bahnübergang", "am Bahnübergang", "Drängelgitter am Bahnübergang"], "danger": "no"}
+{"who": "parent", "text": "Hausaufgaben viel zu viel", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "parent", "text": "Wespennest im Baum bei der Krippe", "topic": ["Kölner Grün", "Sonstiges", "-"], "place": ["Krippe", "bei der Krippe", "Baum bei der Krippe", "im Baum bei der Krippe"], "danger": "either"}
+{"who": "parent", "text": "Gehweg zur Realschule total vereist", "topic": ["Sonstiges", "Defekte Oberfläche", "-"], "place": ["Realschule", "zur Realschule", "Gehweg zur Realschule"], "danger": "yes"}
+{"who": "cyclist or driver", "text": "Radweg B3 voller Löcher", "topic": ["Defekte Oberfläche"], "place": ["B3", "Radweg B3"], "danger": "either"}
+{"who": "cyclist or driver", "text": "Stau auf der A7", "topic": ["-"], "place": ["A7", "auf der A7"], "danger": "no"}
+{"who": "cyclist or driver", "text": "Blitzer in Wuppertal", "topic": ["-"], "place": ["Wuppertal", "in Wuppertal"], "danger": "no"}
+{"who": "cyclist or driver", "text": "Stopschild zugewachsen Kreuzung Mühlweg", "topic": ["Defekte Verkehrszeichen", "Kölner Grün"], "place": ["Kreuzung Mühlweg", "Mühlweg"], "danger": "either"}
+{"who": "cyclist or driver", "text": "falschparker auf dem radweg jeden tag", "topic": ["-"], "place": [null], "danger": "either"}
+{"who": "cyclist or driver", "text": "Auto ohne Kennzeichen steht seit Ostern am Sportplatz", "topic": ["Schrott-Kfz"], "place": ["Sportplatz", "am Sportplatz"], "danger": "no"}
+{"who": "cyclist or driver", "text": "Fahrradleiche am Laternenmast Karlsplatz", "topic": ["Schrottfahrräder"], "place": ["Karlsplatz", "Laternenmast Karlsplatz", "am Laternenmast Karlsplatz"], "danger": "no"}
+{"who": "cyclist or driver", "text": "Mein Reifen ist geplatzt wegen dem riesen Krater auf der Landstraße bei Fulda", "topic": ["Defekte Oberfläche"], "place": ["Landstraße bei Fulda", "auf der Landstraße bei Fulda", "Fulda", "bei Fulda"], "danger": "yes"}
+{"who": "cyclist or driver", "text": "ick fall jedes mal fast hin bei den schienen am alex", "topic": ["Defekte Oberfläche", "-", "?"], "place": ["alex", "am alex", "schienen am alex", "bei den schienen am alex"], "danger": "either"}
+{"who": "cyclist or driver", "text": "Ampel reagiert nicht auf Fahrräder, Ecke Kantstraße", "topic": ["Ampelschaltung", "Ampel defekt"], "place": ["Kantstraße", "Ecke Kantstraße"], "danger": "no"}
+{"who": "cyclist or driver", "text": "Fahrbahnmarkierung weg nach der Baustelle Ringstraße", "topic": ["Straßenmarkierung", "Straßenbaustellen"], "place": ["Ringstraße", "Baustelle Ringstraße", "nach der Baustelle Ringstraße"], "danger": "either"}
+{"who": "cyclist or driver", "text": "Tunnel am Klinikum stockfinster", "topic": ["Straßenbeleuchtung"], "place": ["Tunnel am Klinikum", "Klinikum", "am Klinikum"], "danger": "either"}
+{"who": "cyclist or driver", "text": "schranke zu eng fürs lastenrad am isarradweg", "topic": ["Umlaufsperren"], "place": ["isarradweg", "am isarradweg"], "danger": "no"}
+{"who": "trickster", "text": "moin moin", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "trickster", "text": "Mein Toaster ist in die Politik gegangen", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "trickster", "text": "Toll gemacht, das dritte Schlagloch in einer Woche 👏", "topic": ["Defekte Oberfläche"], "place": [null], "danger": "either"}
+{"who": "trickster", "text": "Ampel am Zoo geht wieder", "topic": ["-", "?"], "place": ["Zoo", "am Zoo", "Ampel am Zoo"], "danger": "no"}
+{"who": "trickster", "text": "Kein Müll im Volksgarten", "topic": ["-", "?"], "place": ["Volksgarten", "im Volksgarten"], "danger": "no"}
+{"who": "trickster", "text": "Laterne aus und Scherben aufm Boden, Hafenstraße", "topic": ["Straßenbeleuchtung", "Wilder Müll"], "place": ["Hafenstraße"], "danger": "either"}
+{"who": "trickster", "text": "There is a big pothole on Königstraße", "topic": ["Defekte Oberfläche"], "place": ["Königstraße", "on Königstraße"], "danger": "either"}
+{"who": "trickster", "text": "Castrop-Rauxel", "topic": ["-", "?"], "place": ["Castrop-Rauxel"], "danger": "no"}
+{"who": "trickster", "text": "asdfghjkl", "topic": ["-", "?"], "place": [null], "danger": "no"}
+{"who": "trickster", "text": "Wer das liest ist doof", "topic": ["-"], "place": [null], "danger": "no"}
+{"who": "trickster", "text": "Einhorn blockiert die Rolltreppe im KaDeWe", "topic": ["-", "Sonstiges"], "place": ["KaDeWe", "im KaDeWe", "Rolltreppe im KaDeWe"], "danger": "no"}
+{"who": "trickster", "text": "broken bench and trash everywhere near the castle", "topic": ["Kölner Grün", "Wilder Müll"], "place": ["castle", "the castle", "near the castle"], "danger": "either"}
+{"who": "trickster", "text": "Der Mond ist kaputt", "topic": ["-", "?"], "place": [null], "danger": "no"}
+{"who": "developer", "text": "SCHLAGLOCH MÜNCHNER STRASSE 5", "topic": ["Defekte Oberfläche"], "place": ["MÜNCHNER STRASSE 5", "MÜNCHNER STRASSE"], "danger": "either"}
+{"who": "developer", "text": "muell", "topic": ["Wilder Müll"], "place": [null], "danger": "no"}
+{"who": "developer", "text": "Gruenflaeche am Voelklinger Kreisel zugemuellt", "topic": ["Wilder Müll", "Kölner Grün"], "place": ["Voelklinger Kreisel", "am Voelklinger Kreisel", "Gruenflaeche am Voelklinger Kreisel"], "danger": "no"}
+{"who": "developer", "text": "GRAFFITI", "topic": ["Graffiti"], "place": [null], "danger": "no"}
+{"who": "developer", "text": "null", "topic": ["-", "?"], "place": [null], "danger": "no"}
+{"who": "developer", "text": "Strassenbeleuchtung Koenigsallee Duesseldorf ausgefallen", "topic": ["Straßenbeleuchtung"], "place": ["Koenigsallee Duesseldorf", "Koenigsallee", "Strassenbeleuchtung Koenigsallee Duesseldorf"], "danger": "either"}
+{"who": "developer", "text": "Auf der Treppe zwischen Parkhaus und Stadtbibliothek fehlt seit dem Umbau das Geländer, außerdem ist eine Stufe gebrochen und abends sieht man dort fast nichts.", "topic": ["Defekte Oberfläche", "Straßenbeleuchtung"], "place": ["Treppe zwischen Parkhaus und Stadtbibliothek", "Auf der Treppe zwischen Parkhaus und Stadtbibliothek", "zwischen Parkhaus und Stadtbibliothek", "Parkhaus und Stadtbibliothek", "Stadtbibliothek", "Parkhaus"], "danger": "yes"}
+{"who": "developer", "text": "gulli verstopft, 70173 Stuttgart", "topic": ["Gully verstopft"], "place": ["70173 Stuttgart", "Stuttgart"], "danger": "no"}
+{"who": "developer", "text": "Fahrkartenautomat Gleis 3 frisst Geld", "topic": ["Sonstiges"], "place": ["Gleis 3", "Fahrkartenautomat Gleis 3", null], "danger": "no"}
+{"who": "developer", "text": "Loch 30cm tief Gehweg Schulze-Delitzsch-Str. 7", "topic": ["Defekte Oberfläche"], "place": ["Schulze-Delitzsch-Str. 7", "Gehweg Schulze-Delitzsch-Str. 7", "Schulze-Delitzsch-Str."], "danger": "yes"}

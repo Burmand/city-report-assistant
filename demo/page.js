@@ -1,7 +1,8 @@
 // The page of the demo. The message is never sent anywhere
-import { NO_TOPIC, classify, prepareModel } from "./classifier.js";
+import { NO_TOPIC, prepareModel } from "./classifier.js";
 import { judgeDanger } from "./danger.js";
 import { findPlace, prepareNames, removePlaces } from "./places.js";
+import { findTopic } from "./topic.js";
 
 const element = (id) => document.getElementById(id);
 const number = (value) => value.toLocaleString("de-DE", { useGrouping: "always" });
@@ -103,12 +104,15 @@ function showGuesses(results) {
 const hasEnoughWords = (text = message.value) => (text.match(/\p{L}/gu) ?? []).length >= MIN_LETTERS;
 
 // A person can only confirm a form that has a topic
-function showButton(stillTyping) {
+function showButton(stillTyping, needsName = false) {
   element("confirm").disabled = !hasEnoughWords() || !fields.topic.value;
   element("confirm").textContent = "Stimmt so";
   element("status").classList.remove("done");
   element("status").textContent = !hasEnoughWords() ? "Schreiben Sie, was kaputt ist."
-    : fields.topic.value || stillTyping ? "" : "Bitte wählen Sie ein Thema.";
+    : stillTyping ? ""
+    : !fields.topic.value ? "Bitte wählen Sie ein Thema."
+    // "Mensa" is a place, but which one?
+    : needsName ? "Straße oder Stadt hilft beim Finden." : "";
 }
 
 function fillForm(hint = "", stillTyping = false) {
@@ -122,7 +126,7 @@ function fillForm(hint = "", stillTyping = false) {
   const place = findPlace(text, names);
   const textWithoutPlaces = removePlaces(finished, names);
   const danger = judgeDanger(dangerModel, finished, textWithoutPlaces);
-  const { results, importantWords, ...answer } = classify(model, textWithoutPlaces);
+  const { results, importantWords, ...answer } = findTopic(model, textWithoutPlaces);
   // "Kein passendes Thema" also waits for the end, because the problem often comes last
   const tooEarly = stillTyping && results[0].category === NO_TOPIC && fields.topic.value !== NO_TOPIC;
   const sure = ready && answer.sure && !tooEarly;
@@ -141,7 +145,7 @@ function fillForm(hint = "", stillTyping = false) {
   const outside = found.topic?.[0] === NO_TOPIC;
   element("hint").textContent = hint || (outside ? "Diese Meldung liest ein Mensch und leitet sie weiter." : "");
   markWords(Object.fromEntries(Object.entries(found).map(([name, [, words]]) => [name, words])));
-  showButton(stillTyping);
+  showButton(stillTyping, Boolean(found.place?.[0]) && !place.hasName);
 }
 
 // A note outside the form with an arrow to the text. It goes away when the visitor clicks into the text

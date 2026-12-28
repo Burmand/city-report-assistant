@@ -34,7 +34,9 @@ def make_suggestion(form: dict) -> Suggestion:
         check.append("no fitting category found")
     elif best["score"] < SURE_FROM:
         check.append("category not sure")
-    if form["place"] is None:
+    # "Vor der Mensa" is not enough for the city, so a person must add the street or the town
+    place = form["place"] if form["placeHasName"] else None
+    if place is None:
         check.append("no place found")
     danger = form["danger"]
     if danger == "yes":
@@ -44,4 +46,4 @@ def make_suggestion(form: dict) -> Suggestion:
         check.append("danger not clear")
     # The form needs one of the 17 categories
     category = next(item["category"] for item in form["results"] if item["category"] != NO_TOPIC)
-    return Suggestion(category=category, place=form["place"], danger=danger, check=check)
+    return Suggestion(category=category, place=place, danger=danger, check=check)

@@ -1,9 +1,12 @@
 // Find the place in a message. The place is always copied from the text, never added
 // 1. Known names: streets, stops, parks and districts of Köln, well-known places of other cities. 2. Patterns, for example "Musterweg 5" or "A57"
+// 3. Only if there is no name: an unknown town ("in Musterdorf") or a building without a name ("vor der Mensa")
 
 // One spelling for all: "Äußere Kanalstr." and "aeussere kanalstrasse" become "ausserekanalstrasse"
 export const plain = (word) => word.toLowerCase().replaceAll("ß", "ss")
-  .replace(/ä|ae/g, "a").replace(/ö|oe/g, "o").replace(/ü|ue/g, "u").replace(/str$/, "strasse");
+  .replace(/ä|ae/g, "a").replace(/ö|oe/g, "o").replace(/ü|ue/g, "u")
+  // Also with a typing mistake: "Musterstrase", "Musterstarsse"
+  .replace(/str$|(?<=..)(?:strase|stase|stasse|starsse|strsse|strasee)$/, "strasse");
 
 const STREET_ENDING = /(strasse|weg|platz|allee|gasse|ufer|damm|markt|gurtel|wall|brucke|pfad|ring|park)$/;
 // "Gehweg" or "Parkplatz" say what it is, not where it is
@@ -42,9 +45,25 @@ const makeKey = (words) => [words.length > 1 ? words[0].replace(/(?:e|er|en|em|e
 // In Köln, "Altermarkt" and "Alter Markt" are the same place
 const makeShortKey = (words) => withoutEnding(words.join(""));
 
+// A building or an open space that people of the town can find, also without a name. A town behind it belongs to it: "Uni Bayreuth"
+export const BUILDING = "(?:" + [
+  // Words that also stand at the end of a longer word: "Grundschule", "Hauptbahnhof", "Stadtbibliothek"
+  "\\p{L}*(?:schule|universität|universitaet|bibliothek|bücherei|buecherei|bahnhof|haltestelle|kirche|kapelle|museum|theater|klinik|klinikum|krankenhaus|friedhof|supermarkt|apotheke|unterführung|unterfuehrung|brücke|bruecke|wohnheim|kindergarten|tankstelle|innenstadt|altstadt|gymnasium|rathaus)",
+  "\\p{L}+(?:halle|gebäude|gebaeude|markt|center|zentrum)", "(?:alten|alters|senioren|pflege|tier|jugend|studenten)(?:heim|zentrum)", "(?:frei|hallen|schwimm)bad", "(?:finanz|arbeits|bürger|buerger|landrats|ordnungs)amt",
+  "(?:spiel|sport|bolz|markt|dorf|camping|\\p{L}*ball)platz", "(?:park|kranken|gast|wirts|kauf|festspiel)haus",
+  "uni|campus|mensa|audimax|bib|kita|post|sparkasse|volksbank|polizei|feuerwehr|bäcker(?:ei)?|baecker(?:ei)?|metzger(?:ei)?|friseur|kiosk|hotel|restaurant|café|cafe|kneipe|disco|club|kino|imbiss|dönerladen|stadion|zoo|schloss|burg|denkmal|hbf|zob|tunnel|fußgängerzone|fussgängerzone|stadtmitte|skatepark|stadtpark|park|flughafen|\\p{L}*weiher|see|teich|cafete|cafeteria|kantine|schulhof|mcdonalds|mcces|mäcces",
+  // "Schuleingang" and "Bahnhofsvorplatz" belong to the building
+].join("|") + ")(?:s?(?:eingang|ausgang|parkplatz|vorplatz|gelände))?";
+// Short names of universities. "Müll an der LMU" needs no town
+const SHORT_NAME = "(?:TU|TH|FH|LMU|TUM|RWTH|FAU|KIT|BTU|HTW|HAW)";
+const SHOP = "rewe|aldi|lidl|edeka|penny|netto|norma|kaufland|rossmann|dm|obi|hornbach|bauhaus|ikea|mcdonalds|mcdonald's|burger king|starbucks|saturn|mediamarkt|media markt|karstadt|galeria|douglas|hit|globus|real|toom|hagebau|decathlon|h&m|c&a|deichmann|kfc|subway|aral|sparkasse|trinkgut|dennree|alnatura|denns|kik|tedi|action|woolworth|müller|dhl";
+const TOWN_FOLLOWS = new RegExp(`^(?:${BUILDING}|${SHORT_NAME}|${SHOP}|\\d{5})$`, "iu");
+// What may stand between two parts of one place: "Musterstraße 5, Bayreuth", "zwischen Bayreuth und Kulmbach"
+const SAME_PLACE = /^[\s,]*(?:\d{1,3}\s?[a-h]?)?[\s,]*$|^ und $/i;
+
 const WORD = /\p{L}+|\p{N}+/gu;
 // A town or a place outside Köln only counts after one of these words, or if it has several words
-const BEFORE_TOWN = ["koln", "in", "aus", "bei", "nach", "vor", "richtung"];
+const BEFORE_TOWN = ["koln", "in", "aus", "bei", "nach", "vor", "richtung", "zwischen"];
 const BEFORE_DISTRICT = ["in", "aus", "bei", "bahnhof", "haltestelle", "station"];
 const BEFORE_STOP = ["am", "beim", "vom", "haltestelle", "station"];
 const BEFORE_PLACE = ["am", "an", "im", "in", "der", "dem", "den", "beim", "vom", "zum", "zur", "nach", "ab", "richtung", "haltestelle", "station", "bahnhof", "spielplatz", "parkplatz", "park"];
@@ -54,19 +73,20 @@ const NUMBER = "(?:,?\\s*(?:nr\\.?|hausnummer|hausnr\\.?|höhe|höhe hausnummer|
 const AFTER_STREET = new RegExp(`^${NUMBER}`, "iu");
 const POSTCODE = /^,?\s*(?:in\s+)?\d{5}(?!\d)(?:\s+(?:Köln|[A-ZÄÖÜ][\p{L}-]+))?/u;
 // Names without a street: shops, motorways, stations
-const SHOP = "rewe|aldi|lidl|edeka|penny|netto|norma|kaufland|rossmann|dm|obi|hornbach|bauhaus|ikea|mcdonalds|mcdonald's|burger king|starbucks|saturn|mediamarkt|media markt|karstadt|galeria|douglas|hit|globus|real|toom|hagebau|decathlon|h&m|c&a|deichmann|kfc|subway|aral|sparkasse|trinkgut|dennree|alnatura|denns|kik|tedi|action|woolworth|müller|dhl";
 const PATTERNS = [
   ["area", /(?<![\p{L}\p{N}])(?:autobahn\s+|bundesstraße\s+|BAB\s+)?[ABab]\s?\d{1,3}(?![\p{L}\p{N}])/gu],
   ["stop", /(?<![\p{L}-])(?:(?:[Bb]us|[Bb]ahn|[Ss]traßenbahn|[UuSs]-?[Bb]ahn-?)?-?[Hh]altestelle|[Hh]st\.?|(?:[UuSs]-?[Bb]ahn[- ]?)?[Ss]tation|(?:[SsUu]-)?[Bb]ahnhof)\s+(?:der\s+|am\s+|an der\s+|im\s+)?["„]?(?!(?:Linie|KVB|AST|Scheibe|Müll|Dach|Glas|Fahrplan|Sitz|Bank|Licht|Lampe|Ist|Dort|Hier|Seit|Der|Die|Das|Es|Bitte|Köln\s|Voller|Total)(?!\p{L}))[A-ZÄÖÜ][\p{L}-]+(?:\s(?:Süd|Nord|West|Ost|Str\.|Straße|Platz|Markt|Tor|Ring|Kirche|Post|Friedhof))?/gu],
-  ["area", new RegExp(`(?<!\\p{L})(?:beim|bei|am|vor dem|vorm|hinter dem|hinterm|neben dem|gegenüber(?: vom| dem| von)?|vom|zum|im|an der|bei der|vor der|hinter der|neben der)\\s+((?:${SHOP})(?!\\p{L}))`, "giu")],
+  ["area", new RegExp(`(?<!\\p{L})(?:beim|bei|am|vor|vor dem|vorm|hinter|hinter dem|hinterm|neben|neben dem|höhe|gegenüber(?: vom| dem| von)?|vom|zum|im|an der|bei der|vor der|hinter der|neben der)\\s+((?:${SHOP})(?!\\p{L}))`, "giu")],
   ["area", /(?<!\p{L})(?:Kölner\s+|kölner\s+)?(?:Hauptbahnhof|hauptbahnhof|Hbf|hbf|HBF|(?:Ost|West|Nord|Süd)bahnhof)(?!\p{L})/gu],
   ["area", /(?<=(?<!\p{L})(?:am|auf dem|beim|vorm|vor dem|hinterm|hinter dem|um den|neben dem|Am|Auf dem|Beim|Vorm|Vor dem|Hinter dem|Neben dem)\s+)(?:Kölner\s+|kölner\s+)?(?:Dom|dom|Zoo|zoo|Rathaus|rathaus|Rhein|Flughafen|flughafen|Stadion|stadion|Schloss|Messegelände|Stadtpark|stadtpark|Stadtgarten|Stadtwald|stadtwald|stadtgarten|Marktplatz|marktplatz|Dorfplatz|dorfplatz|Kirchplatz|kirchplatz|Rathausplatz|Hafen|Volksgarten|Wasserturm|Kurpark|Schlosspark)(?!\p{L})/gu],
   ["area", /(?<=(?<!\p{L})(?:[Ii]m|[Aa]us dem|[Dd]urch den|[Ii]n den|[Zz]um|[Vv]om)\s+)(?:(?:[Ää]ußeren|[Ii]nneren)\s+)?(?:Stadtpark|stadtpark|Stadtwald|stadtwald|Stadtgarten|stadtgarten|Volksgarten|volksgarten|Grüngürtel|grüngürtel|Kurpark|Schlosspark|Zoo|Hauptbahnhof)(?!\p{L})/gu],
   ["area", /(?<!\p{L})(?!(?:Unser|Dies|Jed|Kein|Ein|Groß|Klein|Neu|Alt|Ander|Schön|Ober|Unter|Vorder|Hinter|Nächst|Letzt|Öffentlich|Viel|Mehrer|Kaputt|Gesamt|Ganz|Welch|Jen|Hinter|Dreckig|Voll)er)[A-ZÄÖÜ][\p{L}-]+er\s(?:Weiher|See|Wald|Wäldchen|Viertel|Verteiler|Tor|Friedhof|Bad|Freibad|Heide|Kirche|Hof|Hafen|Bahnhof|Kreisel|Kreuz|Dreieck|Anger|Berg|Schloss|Rathaus|Museum|Dom|Ei|Groov|Zubringer|Siedlung|Schule|Kaserne|Rheinufer|Mainufer|Innenstadt|Altstadt|Hauptbahnhof)(?!\p{L})/gu],
-  ["area", /(?<!\p{L})(?:Museum|Theater|Schloss|Klinikum|Bürgeramt|Rathaus|Stadtteilbibliothek|Grundschule|Gesamtschule|Gymnasium|Realschule|KiTa|Kita|GGS|KGS|Friedhof|Freibad|Hallenbad|Jugendzentrum|Seniorenheim|Fort|Stadion|Kirche|Einkaufszentrum|Bastei)\s(?:der\s|am\s|an der\s|im\s|in\s(?!Nähe|Richtung|Höhe)(?=\p{Lu}))?(?!Der|Die|Das|Ist|Dort|Hier|Seit|Es|Bitte|Und|Da|Müll|Hallo|Guten|Sehr)[A-ZÄÖÜ][\p{L}-]+(?:\s?str\.|\sStraße)?/gu],
+  ["area", /(?<!\p{L})(?:Museum|Theater|Schloss|Klinikum|Bürgeramt|Rathaus|Stadtteilbibliothek|Grundschule|Gesamtschule|Gymnasium|Realschule|KiTa|Kita|GGS|KGS|Friedhof|Freibad|Hallenbad|Jugendzentrum|Seniorenheim|Fort|Stadion|Kirche|Einkaufszentrum|Bastei)\s(?:der\s|am\s|an der\s|im\s|in\s(?!Nähe|Richtung|Höhe)(?=\p{Lu}))?(?!Der|Die|Das|Ist|Dort|Hier|Seit|Es|Bitte|Und|Da|Müll|Hallo|Guten|Sehr|Alle|Kein|Kaputt|Defekt|Licht|Laterne|Lampe|Graffiti|Loch|Schlagl|Ampel|Schild|Zaun|Tür|Fenster|Dach|Bank|Baum|Gehweg|Straße|Treppe|Aufzug|Fahrrad|Fahrräder|Glas|Scherben|Sperrmüll|Mülleimer|Abfall|Dreck|Wasser|Heizung|Beleuchtung|Gully|Toilette|Spielplatz|Parkplatz|In|Am|An|Vor)(?:St\.\s?)?[A-ZÄÖÜ][\p{L}-]+(?:\s?str\.|\sStraße)?/gu],
   ["area", /(?<!\p{L})(?:Stadtbibliothek|Philharmonie|Opernhaus|Schauspielhaus|Stadthalle|Hofgarten|Festspielhaus|Kaiserburg|Marienplatz|Elbphilharmonie|Reeperbahn|Unter den Linden|unter den linden|Alexanderplatz|Kudamm|Domplatte|Rheinpark|Rheinauhafen|Lanxess[- ]Arena|Kranhäuser|Unicenter|Mediapark)(?!\p{L})/gu],
 ];
 PATTERNS.push(
+  // "Köln" alone says nothing in a form of the city, but "Uni Köln" does. "Hof" and "Halle" are only towns after a building
+  ["town", new RegExp(`(?<=(?<!\\p{L})(?:${BUILDING}|${SHORT_NAME})\\s)(?:Köln|Koeln|Hof|Halle)(?![\\p{L}-])`, "giu")],
   // Rivers. "Main" and "Lech" are only names after a word such as "am"
   ["river", /(?<=(?<!\p{L})(?:am|an den|an der|im|in den|in der|in die|aus dem|aus der|über den|über die|neben der|neben dem|entlang der|entlang des)\s)(?:(?:roten|weißen|Roten|Weißen)\s)?(?:rhein|main|donau|elbe|isar|pegnitz|regnitz|rednitz|spree|havel|neckar|mosel|weser|ruhr|wupper|erft|saale|alster|altmühl|fulda|lahn|lech|strunde)(?!\p{L})/giu],
   // "St. Johannis"
@@ -80,6 +100,9 @@ export function prepareNames(file) {
     const words = (name.match(WORD) ?? []).map(plain);
     // The first kind wins, so a street of Köln is never replaced by a place somewhere else
     if (!names.has(makeKey(words))) names.set(makeKey(words), kind);
+    // Nobody writes "Frankfurt am Main" in a short message. Shorter names can be normal words: "Weil am Rhein"
+    const shortName = kind === "town" && name.match(/^(\p{L}{7,}) (?:am|an|im|in|bei|ob|vor)(?= )/u);
+    if (shortName && !names.has(plain(shortName[1]))) names.set(plain(shortName[1]), kind);
     // "Rotmain-Center" is often written "Rotmaincenter"
     if (kind === "other" && /^[^ ]+-[^ ]+$/.test(name)) names.set(words.join(""), kind);
     if (kind !== "town" && kind !== "other") koeln.set(makeShortKey(words), koeln.get(makeShortKey(words)) ?? kind);
@@ -120,13 +143,16 @@ function findAll(text, { names, koeln, short }) {
       const wordsBefore = ["district", "town"].includes(kind) ? BEFORE_DISTRICT : kind === "other" ? [] : BEFORE_STOP;
       // On a phone, many people write everything in small letters. Then small letters say nothing
       const smallOk = allSmall && (kind === "district" || ["am", "im", "in", "beim"].includes(before));
-      if (!isStreet && !part.some(capital) && size === 1 && !wordsBefore.includes(before) && !smallOk) continue;
+      // "Uni Bayreuth", "95444 Bayreuth", "Musterstraße 5, Bayreuth"
+      const inFront = words[i - (before === "von" ? 2 : 1)]?.text ?? "";
+      const belongsToPlace = kind === "town" && (TOWN_FOLLOWS.test(inFront) || places.length > 0 && SAME_PLACE.test(text.slice(places.at(-1).end, words[i].start)));
+      if (!isStreet && !part.some(capital) && size === 1 && !wordsBefore.includes(before) && !smallOk && !belongsToPlace) continue;
       // "in weiß markieren" is a colour, "in Weiß" is a district
       if (keys[0] === "weiss" && size === 1 && !capital(part[0])) continue;
       // "ein Loch im Feld" does not mean the street "Im Feld"
       if (/^(?:im feld|am damm)$/.test(keys.join(" ")) && !capital(part[0]) && !/^ \d/.test(text.slice(part[1].end))) continue;
       const isShort = words.length <= 6;
-      if (kind === "town" && !BEFORE_TOWN.includes(before) && !(size === 1 && isShort)) continue;
+      if (kind === "town" && !BEFORE_TOWN.includes(before) && !belongsToPlace && !(size === 1 && isShort)) continue;
       if (kind === "other" && size === 1 && !BEFORE_PLACE.includes(before) && !isShort && last < words.length - 1) continue;
       found = { last, kind };
     }
@@ -183,8 +209,42 @@ function findAll(text, { names, koeln, short }) {
   return places.sort((a, b) => a.start - b.start);
 }
 
-const LINK = /^\s*(?:,?\s*(?:an der\s+)?(?:ecke|kreuzung|zwischen|\/|\/\s?(?:ecke|höhe)|-|–|und|bis(?: zur| zum)?|richtung|fahrtrichtung|in richtung|(?:auf |in )?höhe(?: der| des| von)?|nähe|in|gegenüber)|,)\s*(?:der\s+|dem\s+|zur\s+|zum\s+)?$/iu;
+const LINK = /^\s*(?:,?\s*(?:an der\s+)?(?:ecke|kreuzung|zwischen|\/|\/\s?(?:ecke|höhe)|-|–|und|bis(?: zur| zum)?|richtung|fahrtrichtung|in richtung|(?:auf |in )?höhe(?: der| des| von)?|nähe|in|bei|gegenüber)|,)\s*(?:der\s+|dem\s+|zur\s+|zum\s+)?$/iu;
 const FRONT = /(?:(?:^|(?<=[\s(]))(?:(?:ecke|kreuzung|zwischen|hinter|hinterm|unter|unterm|neben|gegenüber|haltestelle|bushaltestelle|hst|\p{L}*(?:spiel|bolz|ball|park|skate)platz|parkhaus|park|friedhof|(?:s-)?bahnhof|(?:bahn|fußgänger)?unterführung|brücke|tunnel|kita|schule|grundschule|ggs|kirche|treppe|eingang|einfahrt|ausfahrt|zugang|denkmal|wiese|grünstreifen|grünanlage|bahndamm|wartehäuschen|kreisverkehr|zebrastreifen|radweg|gehweg|fußweg|fahrradweg|bürgersteig|parkplatz|weg|ortsausgang|ortseingang)(?:\s+(?:nach|richtung|an der|am|an den|der|dem|den|in der|von der|vom|von|auf der|auf dem|zur|zum|im|vor der|vor dem|hinter der|hinter dem|neben der|neben dem|zwischen))?|in der nähe(?: der| des| vom| von)?)\s+)$/iu;
+
+// Small words between a problem and a building: "vor der Mensa", "gegenüber vom Bahnhof"
+const NEAR = "(?:in der nähe (?:der|des|vom|von der|von)|gegenüber(?: der| dem| des| vom| von der)?|(?:an|in|auf|vor|hinter|neben|bei|unter|nahe) (?:der|dem|den)|am|im|beim|vom|vorm|hinterm|unterm|überm|in|an|nähe|höhe)";
+const BUILDING_IN_FRONT = new RegExp(`(?:^|(?<=[\\s(,]))(?:${BUILDING}|${SHORT_NAME}|${SHOP}|\\d{5}) (?:(?:${NEAR}|der|des|von|vom) )?$`, "iu");
+const BUILDING_BEHIND = new RegExp(`^,?\\s+(?:${NEAR}\\s+)?${BUILDING}(?![\\p{L}-])`, "iu");
+// 1. "vor der Mensa", "am Spielplatz neben der Kirche". 2. "Eingang der Mensa", "Weg zur Uni". 3. "zwischen Bahnhof und Rathaus"
+const WITHOUT_NAME = new RegExp(`(?<!\\p{L})(?:${NEAR}|\\p{L}*(?:weg|eingang|einfahrt|parkplatz|treppe|kreuzung|straße|strasse) (?:zur|zum|der|des|vom|von der)|zwischen(?= (?:de[rm] )?${BUILDING} und ))\\s+(?:(?:unser|mein|ein)(?:er|em)\\s+|de[rm]\\s+)?` +
+  `((?:${BUILDING}|(?:LMU|RWTH|FAU|TUM|KIT))(?:\\s+(?:${NEAR}|der|des|vom|und(?: de[rm])?)\\s+${BUILDING})*)(?![\\p{L}-])`, "iu");
+const ENGLISH = /(?<!\p{L})(?:in front of|at|near|behind|next to|in|on) the ((?:train |bus |gas )?(?:library|university|school|station|stop|supermarket|church|park|playground|bridge|cafeteria|kindergarten|hospital))(?!\p{L})/iu;
+// "licht kaputt schule", "Tankstelle alles voll Müll", but not "Wo bleibt meine Post"
+const FIRST_OR_LAST = new RegExp(`^(?:${BUILDING}|köln|koeln)(?=[.!?\\s]*$|\\s)|(?<!(?:^|\\s)(?:der|die|das|den|dem|ein|eine|kein|keine|mein|meine|unser|unsere|zur|zum|von|vom|nach)\\s+)(?<=\\s)(?:${BUILDING}|köln|koeln)(?=[.!?\\s]*$)`, "iu");
+// "in Musterdorf" can be a town that is not in the list. After "in" without "der" or "dem", these words are no towns
+const NO_TOWN = new RegExp("^(?:" + [
+  "\\p{L}*(?:ung|heit|keit|richtung|nähe|höhe|lage|mitte|teile?n?|säcke?n?|tüten|taschen|kisten|anlagen?|decke|stand|form|sachen|stücke?n?|flächen?|bucht|streifen|gebüsch|schicht|zonen?|wagen|tonnen?|tüte|fällen|einfahrt|straßen?|ampel|hammer|deckel|kanal|tour|funktion)",
+  "Ordnung|Betrieb|Gefahr|Verzug|Anbetracht|Anspruch|Folge|Zukunft|Mitleidenschaft|Kauf|Sicht|Fahrbahn|Straßenmitte|Bezug|Betracht|Angriff|Kurven?|Konflikt|Gebrauch|Gänze|Kontakt|Ihre[rnm]?|Augenschein|Beschlag|Wirklichkeit|Kürze|Massen|Silber|Gold|Voraus|Zeiten|Auftrag|Eile|Not|Panik",
+  "Flammen|Brand|Rauch|Scherben|Trümmern|Fetzen|Bewegung|Ruhe|Frieden|Rente|Urlaub|Ferien|Schuss|Gang|Takt|Reihe|Gruppen|Größe|Farbe|Rot|Gelb|Grün|Blau|Schwarz|Weiß|Bunt|Planung|Bau|Arbeit|Reparatur|Wartung|Behandlung|Garantie|Wahrheit|Haft|Mode|Google|Internet|Echt|Deutsch|Englisch|Zufahrt|Einfahrten?|Parks|Wohngebieten|Büschen|Pfützen|Dreck|Müll|Kreuzung|Gehweg|Radweg|Garage|Wohnungen|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember",
+].join("|") + ")$", "iu");
+const UNKNOWN_TOWN = /(?<!\p{L})[Ii]n ([A-ZÄÖÜ][a-zäöüß]{2,}(?:-[A-ZÄÖÜ][a-zäöüß]+)*)(?![\p{L}-])/gu;
+// In a long report, "in" stands before too many other words
+const SHORT_MESSAGE = 12;
+
+// The last chance if the message has no known name. The page and the app ask for more if the place has no name
+function findPlaceWithoutName(text) {
+  const words = text.match(/\p{L}+/gu)?.length ?? 0;
+  if (words <= SHORT_MESSAGE) {
+    const town = [...text.matchAll(UNKNOWN_TOWN)].find(([, name]) => !NO_TOWN.test(name));
+    // The city of Köln knows that a report is about Köln, so this is no real place
+    if (town) return { start: town.index + 3, end: town.index + town[0].length, hasName: !/^k(?:ö|oe)ln$/i.test(town[1]) };
+  }
+  const found = text.match(WITHOUT_NAME) ?? text.match(ENGLISH);
+  if (found) return { start: found.index + found[0].length - found[1].length, end: found.index + found[0].length, hasName: false };
+  const word = words <= SHORT_MESSAGE / 2 && text.match(FIRST_OR_LAST);
+  return word ? { start: word.index, end: word.index + word[0].length, hasName: false } : null;
+}
 
 export function findPlace(text, known) {
   const places = findAll(text, known);
@@ -202,18 +262,27 @@ export function findPlace(text, known) {
   for (const place of places) {
     const before = joined.at(-1);
     const between = before && text.slice(before.end, place.start);
-    if (before && place.start >= before.end && LINK.test(between) && !(/und|,|-/.test(between) && !/ecke/i.test(between) && before.number && place.number) && !(/^\s*,?\s*$|^[\s,]*in\s/i.test(between) && !["district", "town"].includes(place.kind) && !(["district", "town"].includes(before.kind) && place.street))) {
+    // "Hauptbahnhof München": only a space, but a town or a district behind a place belongs to it
+    const isLinked = LINK.test(between) || between === " " && ["district", "town"].includes(place.kind);
+    if (before && place.start >= before.end && isLinked && !(/und|,|-/.test(between) && !/ecke/i.test(between) && before.number && place.number) && !(/^\s*,?\s*$|^[\s,]*in\s/i.test(between) && !["district", "town"].includes(place.kind) && !(["district", "town"].includes(before.kind) && place.street))) {
       before.end = place.end; before.street ||= place.street; before.number ||= place.number; before.parts += 1;
       before.strength = Math.max(before.strength, STRENGTH[place.kind]);
     } else joined.push({ ...place, parts: 1, strength: STRENGTH[place.kind] });
   }
-  for (const place of joined) for (let i = 0; i < 2; i++) {
-    const front = text.slice(0, place.start).match(FRONT);
-    if (front) place.start -= front[0].length;
-  }
   const points = (place) => place.strength * 2 + (place.number ? 3 : 0);
-  const best = joined.reduce((winner, place) => (!winner || points(place) > points(winner) ? place : winner), null);
-  return best && { text: text.slice(best.start, best.end).trim(), start: best.start, end: best.end };
+  let best = joined.reduce((winner, place) => (!winner || points(place) > points(winner) ? place : winner), null);
+  if (best) best.hasName = true;
+  best ??= findPlaceWithoutName(text);
+  if (!best) return null;
+  // "Spielplatz in der Musterstraße", "Eingang der Mensa der Uni Bayreuth"
+  for (let i = 0; i < 3; i++) {
+    const front = text.slice(0, best.start).match(FRONT) ?? text.slice(0, best.start).match(BUILDING_IN_FRONT);
+    if (front) best.start -= front[0].length;
+  }
+  // "in Bayreuth am Bahnhof", "Berlin-Mitte"
+  const behind = best.strength < 2 && (text.slice(best.end).match(BUILDING_BEHIND) ?? text.slice(best.end).match(/^-\p{Lu}\p{Ll}+(?!\p{L})/u));
+  if (behind) best.end += behind[0].length;
+  return { text: text.slice(best.start, best.end).trim(), start: best.start, end: best.end, hasName: best.hasName };
 }
 
 // "Schlossallee" says nothing about the topic. Spaces instead of the names keep all other words at their position

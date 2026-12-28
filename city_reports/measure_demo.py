@@ -66,13 +66,23 @@ def score_messages(messages: list[dict], best: list[dict]) -> dict:
     }
 
 
+# My labelling rules only count places with a name, so "vor der Mensa" is no answer here
+def place_with_name(form: dict) -> str | None:
+    return form["place"] if form["placeHasName"] else None
+
+
 # Place and danger, with the first simple rules for comparison
 def score_rules(texts: list[str], labels: list[dict], forms: list[dict]) -> dict:
     places, dangers = [label["place"] for label in labels], [label["danger"] for label in labels]
     return {
         "place": {
             "first_rules": score_places(places, [find_place(text) for text in texts]),
-            "demo": score_places(places, [form["place"] for form in forms]),
+            "demo": score_places(places, [place_with_name(form) for form in forms]),
+            # How often does the page show a place without a name, for texts with and without a labelled place?
+            "without_name": {
+                "with_place": sum(bool(form["place"]) and not form["placeHasName"] for form, place in zip(forms, places) if place),
+                "without_place": sum(bool(form["place"]) and not form["placeHasName"] for form, place in zip(forms, places) if not place),
+            },
         },
         "danger": {
             "first_rules": score_danger(dangers, [find_danger(text) for text in texts]),

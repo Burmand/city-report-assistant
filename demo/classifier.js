@@ -7,6 +7,8 @@ const SURE_FROM = 0.5;
 export const NO_TOPIC = "Kein passendes Thema";
 // "Loch" alone brings about 4 points for a topic, "Hallo" about 0
 const CLEAR_POINTS = 3;
+// From this score on, "no fitting topic" is clear, although "Radweg" in "Falschparker auf dem Radweg" speaks for a topic
+const NO_TOPIC_FROM = 0.8;
 
 // The model counts parts of words, so it cannot understand "kein". Without waste or holes there is no such problem
 const NEGATED = /(?<!\p{L})(?:(?:hier|da|dort) )?(?:liegt |liegen )?kein(?:e|en|erlei)? (?:müll|abfall|dreck|unrat|sperrmüll|schlagl(?:och|öcher)|loch|löcher|graffiti|schmierereien|scherben)(?!\p{L})/giu;
@@ -53,15 +55,16 @@ export function cutIntoPieces(word) {
 export function isSure([best, second]) {
   if (best.score < SURE_FROM) return false;
   // The page never says "no fitting topic" if the words speak clearly for a topic
-  return best.category !== NO_TOPIC || second.points < CLEAR_POINTS;
+  return best.category !== NO_TOPIC || second.points < CLEAR_POINTS || best.score >= NO_TOPIC_FROM;
 }
 
 // Return all categories, the best one first, and the words that spoke most for it
-export function classify(model, message) {
+// "spell" can change the spelling of a word before the model reads it
+export function classify(model, message, spell = (word) => word) {
   const text = message.replace(NEGATED, (words) => " ".repeat(words.length));
   // Everything between two spaces is one word. Its position is needed to mark it on the page
   const words = [...text.matchAll(/\S+/g)].map(({ 0: word, index }) => ({ word, index }));
-  const piecesOfWords = words.map(({ word }) => cutIntoPieces(word.toLowerCase()).filter((piece) => model.position.has(piece)));
+  const piecesOfWords = words.map(({ word }) => cutIntoPieces(spell(word.toLowerCase())).filter((piece) => model.position.has(piece)));
 
   // 1. Count each known piece
   const counts = new Map();

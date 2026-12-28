@@ -11,8 +11,10 @@ import pytest
 from city_reports.browser_code import NO_TOPIC, classify_in_node
 from city_reports.demo_map import SQUARE, blur, find_area, find_width, is_inside, join_pieces, to_metres
 from city_reports.demo_model import make_small_model, save_small_model, train_model
+from city_reports.files import read_json
 from city_reports.fill_impressum import PLACEHOLDER, fill_impressum
 from city_reports.measure_demo import score_messages
+from city_reports.measure_visitors import RESULT_FILE, measure
 
 DEMO = Path("demo")
 TEXTS = [
@@ -82,8 +84,22 @@ PLACES = {
     "Bitte die Linie in weiß markieren": None, "Müll liegt im Feld": None, "Oder ist das normal?": None,
     "Hier steht ein großer Baum neben dem neuen Haus": None, "Die Laterne nervt, weil er so flackert": None,
     "Müll weg": None, "Kein Platz für Kinderwagen": None, "Dunkler Weg ohne Licht": None, "Mein Heimweg ist dunkel": None,
-    "Der Gehweg vor dem Supermarkt ist kaputt": None, "Loch in der Einbahnstraße": None, "Die Straße ist kaputt": None,
+    "Loch in der Einbahnstraße": None, "Die Straße ist kaputt": None,
     "Der Hering stinkt": None, "Das Loch ist 5 cm tief": None, "": None,
+    # A town belongs to the building or the street in front of it
+    "In der Nähe von Uni Bayreuth gibt es kein Licht.": "In der Nähe von Uni Bayreuth", "uni bayreuth licht aus": "uni bayreuth",
+    "An der Uni Köln ist die Laterne kaputt": "Uni Köln", "Laterne an der TU München flackert": "TU München",
+    "Vor der Mensa der Uni Bayreuth ist ein Loch": "Mensa der Uni Bayreuth", "Müll am Hauptbahnhof München": "Hauptbahnhof München",
+    "goethestr 5 bayreuth müll": "goethestr 5 bayreuth", "Schlagloch, 95444 Bayreuth": "95444 Bayreuth", "Müll in Berlin-Mitte": "Berlin-Mitte",
+    "In Bayreuth am Bahnhof liegt Müll": "Bayreuth am Bahnhof", "Loch zwischen Bayreuth und Kulmbach": "zwischen Bayreuth und Kulmbach",
+    # A typing mistake, and a town that is not in the list
+    "Loch in der Musterstrase 5": "Musterstrase 5", "Müll in Musterdorf": "Musterdorf", "Müll in Säcken": None, "Der Weg ist in Ordnung": None,
+}
+# Places without a name are only used if the message has no other place
+PLACES_WITHOUT_NAME = {
+    "Loch vor der Mensa": "Mensa", "Müll am Bahnhof": "Bahnhof", "Der Gehweg vor dem Supermarkt ist kaputt": "Gehweg vor dem Supermarkt",
+    "Müll zwischen Bahnhof und Rathaus": "zwischen Bahnhof und Rathaus", "licht kaputt schule": "schule", "Müll in Köln": "Köln",
+    "Dunkel auf dem Weg zur Uni": "Weg zur Uni", "Hole in front of the library": "library",
 }
 DANGERS = {
     "Gestern ist fast jemand gestürzt": True, "Die Ampel ist komplett ausgefallen": True, "Gullideckel fehlt": True,
@@ -103,6 +119,7 @@ DANGERS = {
     "Der Bus ist ohne mich gefahren": False, "Seit ungefähr drei Wochen": False, "Am Straßenrand steht ein altes Sofa": False,
     # The city calls a traffic light "LZA". And some harmless words look like a danger
     "Die LZA ist seit gestern ausgefallen": True, "Eichenprozessionsspinner im Baum am Spielplatz": True, "Auf dem Weg liegt eine zerschlagene Flasche": True,
+    "Ölspur auf der Straße": True, "Reifen auf der A9": True, "Auf der Autobahn liegt ein Brett": True, "Reifen am Straßenrand": False,
     "Die Glühbirne ist defekt": False, "Wir sind gestern mit der Bahn nach Bonn gefahren": False, "Der Gully droht zu verstopfen": False,
     "In der Kanalstraße steht ein Schild zu weit weg": False,
     "Die Laterne flackert": False, "Hier steht ein Unfallwagen": False, "Die Hecke muss geschnitten werden": False, "": False,
@@ -112,9 +129,12 @@ DANGERS = {
 @needs_node
 def test_rules_find_place_and_danger(model, tmp_path):
     save_small_model(model, tmp_path / "model.json")
-    texts = [*PLACES, *DANGERS]
+    texts = [*PLACES, *PLACES_WITHOUT_NAME, *DANGERS]
     forms = dict(zip(texts, classify_in_node(texts, tmp_path / "model.json"), strict=True))
     assert {text: forms[text]["place"] for text in PLACES} == PLACES
+    assert all(forms[text]["placeHasName"] == (place is not None) for text, place in PLACES.items())
+    assert {text: forms[text]["place"] for text in PLACES_WITHOUT_NAME} == PLACES_WITHOUT_NAME
+    assert not any(forms[text]["placeHasName"] for text in PLACES_WITHOUT_NAME)
     assert {text: forms[text]["danger"] == "yes" for text in DANGERS} == DANGERS
 
 
@@ -127,9 +147,34 @@ def test_topic_does_not_depend_on_the_place():
 
 @needs_node
 def test_negated_and_repaired_problems_are_no_problem():
-    texts = ["Hier liegt kein Müll, alles sauber", "Das Schlagloch wurde repariert, danke"]
+    texts = ["Hier liegt kein Müll, alles sauber", "Das Schlagloch wurde repariert, danke", "Die Ampel ist nicht kaputt", "Die Laterne geht wieder"]
     for answer in classify_in_node(texts):
         assert answer["results"][0]["category"] == NO_TOPIC
+
+
+def find_topics(texts):
+    return [(answer["results"][0]["category"], answer["sure"]) for answer in classify_in_node(texts)]
+
+
+@needs_node
+def test_problems_inside_a_building_have_no_topic():
+    texts = ["Heizung kaputt", "Der Wasserhahn tropft", "Lampe in der Küche defekt", "Abfluss in der Dusche verstopft", "Licht im Treppenhaus geht nicht"]
+    assert find_topics(texts) == [(NO_TOPIC, True)] * len(texts)
+    # The same words outside
+    assert find_topics(["Gully verstopft, Wasser im Keller", "Kaputte Waschmaschine auf dem Gehweg"]) == [("Gully verstopft", True), ("Wilder Müll", True)]
+
+
+@needs_node
+def test_drain_covers_belong_to_the_street():
+    texts = ["Kanaldeckel klappert", "Gullydeckel fehlt vor der Mensa", "Der Gullydeckel ist mit Laub verstopft"]
+    assert find_topics(texts) == [("Defekte Oberfläche", True), ("Defekte Oberfläche", True), ("Gully verstopft", True)]
+
+
+# "vor meiner Haustür" is typical for messages without a topic, but it is not the problem
+@needs_node
+def test_second_look_ignores_where_it_is():
+    assert [topic for topic, _ in find_topics(["Straße kaputt vor meiner Haustür", "Die Straße ist kaputt am Bahnhof"])] == ["Defekte Oberfläche"] * 2
+    assert find_topics(["Hallo", "Falschparker auf dem Radweg"]) == [(NO_TOPIC, True)] * 2
 
 
 # With only two answers, scikit-learn saves one row of weights. The public file needs two
@@ -149,6 +194,11 @@ def test_browser_calculates_two_answers_like_python(tmp_path):
 def test_model_finds_danger_in_other_words():
     texts = ["Da tritt noch ein Kind rein", "Heizung ausgefallen", "Mein Hund ist weggelaufen", "Hallo, tolle Seite!"]
     assert [answer["danger"] for answer in classify_in_node(texts)] == ["yes", "no", "no", "no"]
+
+
+@needs_node
+def test_visitor_messages_give_the_published_result():
+    assert measure() == read_json(RESULT_FILE)
 
 
 def test_messages_can_have_two_right_topics_or_none():
@@ -253,7 +303,7 @@ def test_examples_on_the_page_give_the_described_answers():
         ("Straßenbeleuchtung", True, "Beispielplatz", "no"),
         ("Wilder Müll", True, "Parkallee", "no"),
         # The three mistakes: the waste is lost, the irony is not understood, and the hedge is the real problem
-        ("Kölner Grün", True, None, "no"),
+        ("Kölner Grün", True, "Park", "no"),
         (NO_TOPIC, False, None, "no"),
         ("Defekte Verkehrszeichen", True, None, "yes"),
     ]

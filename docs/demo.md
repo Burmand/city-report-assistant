@@ -7,8 +7,8 @@ The folder [`demo`](../demo) contains a German web page for people without a tec
 **The demo is the simple version.** The full app uses the same code and models, so topic and place are equally good. But the app has a third answer for the danger, "not clear", and then a person has to look. On my 204 test reports, the demo missed 12 of 46 dangers and the app 2. For that, a person has to look at 36 of the 204 reports because of an unclear danger.
 
 - **Nothing is sent or saved.** Everything runs in the browser of the visitor, so there is no server that could store a message. A browser rule (Content Security Policy) also blocks requests to other servers.
-- **The topic** comes from a second TF-IDF model. It learned from 64,550 reports instead of 5,052, because more reports helped most in the tests on the tuning months. Names of places are removed first, so a street such as "Schlossallee" cannot change the topic.
-- **The place** is copied from the text. JavaScript rules look for 6,186 names of streets, stops, parks and districts in Köln, for 9,388 names of towns and well known places in other German cities, and for patterns such as "Musterweg 5" or "Haltestelle X".
+- **The topic** comes from a second TF-IDF model. It learned from 64,550 reports instead of 5,052, because more reports helped most in the tests on the tuning months. Names of places are removed first, so a street such as "Schlossallee" cannot change the topic. For messages with at most 15 words, [four small rules](#what-visitors-type-first) help the model.
+- **The place** is copied from the text. JavaScript rules look for 6,186 names of streets, stops, parks and districts in Köln, for 9,388 names of towns and well known places in other German cities, and for patterns such as "Musterweg 5" or "Haltestelle X". If there is only a place without a name, such as "Mensa", the page shows it and adds "Straße oder Stadt hilft beim Finden." The full app leaves the field empty, so a person has to look.
 - **The danger** comes from rules and a small model. The rules look for typical words, for example for holes, broken traffic lights or falling branches. Parts such as "keine Gefahr" are removed first. If no rule fits, a TF-IDF model decides. It finds dangers in other words, such as "Da tritt noch ein Kind rein".
 - **It says when it is unsure.** If the best topic has a score below 0.5, the field stays empty and the page shows two guesses. Below 0.25 it shows no guesses. Then it asks for more details, or after a long message it asks the visitor to choose the topic. On the test reports, sure answers were right in 90 % of the cases, unsure ones only in 45 %.
 - **It knows an 18th answer, "Kein passendes Thema"**, for messages about noise, parked cars or a lost cat. A linear model without this answer must always choose one of the 17 topics.
@@ -26,11 +26,11 @@ The folder [`demo`](../demo) contains a German web page for people without a tec
 
 | Place and danger in the 204 reports that I labelled | First version | Demo |
 |---|---|---|
-| Place: exactly the same as my label (of 111) | 21 | 36 |
-| Place: partly the same | 41 | 39 |
+| Place: exactly the same as my label (of 111) | 21 | 37 |
+| Place: partly the same | 41 | 38 |
 | Place: wrong | 11 | 11 |
 | Place: no answer | 38 | 25 |
-| Place: given, but the text names none (of 93) | 7 | 9 |
+| Place: given, but the text names none (of 93) | 7 | 10 |
 | Danger: found (of 46) | 20 | 34 |
 | Danger: "yes" answers that were right | 20 of 29 | 34 of 48 |
 
@@ -40,9 +40,9 @@ I also tested place and danger with 400 random reports from the last test. **A l
 
 | Place and danger in 400 newer reports | First version | Demo |
 |---|---|---|
-| Place: exactly or partly the same (of 169) | 129 | 151 |
+| Place: exactly or partly the same (of 169) | 129 | 152 |
 | Danger: found (of 76) | 51 | 73 |
-| Danger: "yes" answers that were right | 51 of 66 | 73 of 109 |
+| Danger: "yes" answers that were right | 51 of 66 | 73 of 110 |
 
 The rules were written with training and tuning reports. The danger model learned from 5,316 training reports and 2,016 invented messages. **A language model wrote these danger labels**, with my [labelling rules](labelling_rules.md). Another 2,062 invented messages from the topic model count as harmless, with half the weight. Nobody checked each one. My own 204 labels were only used for the test.
 
@@ -55,9 +55,9 @@ The demo that was online first had learned from 58,389 reports, and its danger m
 | | First online demo | Now |
 |---|---|---|
 | 13,885 new reports, accuracy | 0.835 | 0.840 |
-| 13,885 new reports, macro F1 | 0.778 | 0.784 |
+| 13,885 new reports, macro F1 | 0.778 | 0.785 |
 | 400 new reports, dangers found (of 76) | 68 | 73 |
-| 400 new reports, false alarms | 30 | 36 |
+| 400 new reports, false alarms | 30 | 37 |
 | My 204 reports, macro F1 for the topic | 0.77 | 0.75 |
 
 The topic became only a little better. The gain on the new reports is small but probably real: 199 answers became right and 131 became wrong. On my 204 reports, 2 became right and 6 became wrong, which can be chance.
@@ -74,12 +74,38 @@ A visitor of a web page writes shorter than a citizen who reports a real problem
 
 | 253 invented test messages | First version | Demo |
 |---|---|---|
-| Topic right (205 messages with a topic) | 79 % | **92 %** |
-| Sure, but wrong | 3 % | 2 % |
-| Place exactly right (150 messages with a place) | 40 % | **75 %** |
+| Topic right (205 messages with a topic) | 79 % | **93 %** |
+| Sure, but wrong | 3 % | 3 % |
+| Place exactly right (150 messages with a place) | 40 % | **77 %** |
 | Danger found (of 62) | 13 | **56** |
 | Danger: "yes" answers that were right | 13 of 24 | 56 of 89 |
 | "Kein passendes Thema" recognised (48 messages without a topic) | not possible | 85 % |
+
+### What visitors type first
+
+Someone who only tries the page writes things like "Vor der Mensa ist es dunkel" or "Heizung kaputt". Reports to the city look different. So I took 268 invented messages of this kind, compared the answers with what a person would expect, and looked for the reasons behind the mistakes:
+
+| Why it went wrong | What I changed |
+|---|---|
+| "Mensa" or "Bahnhof" stayed empty, because my labelling rules only count places with a name | The page shows them and asks for a street or town |
+| "Uni Bayreuth" was not found, because a town only counted after words such as "in" | A town behind a building, street or postcode belongs to it, also in small letters |
+| "Abfluss in der Dusche" became "Gully verstopft", because nobody reports a shower to the city | Rule 1: rooms and things at home have no fitting topic |
+| "Kanaldeckel klappert" became "Gully verstopft", because seven of my invented learning messages had the wrong topic. The city sorted 382 of 426 such reports into damaged streets | Rule 2: a drain cover belongs to the street, if nothing is blocked |
+| "Die Laterne geht wieder" was still a problem | Rule 3: if the message ends like this, nothing is broken |
+| "Öl auf der Straße" and "Reifen auf der A9" were no danger | Two new danger rules: oil on a road, objects on a motorway |
+| "vor unserer Firma" or "bei uns" sounded like a message without a topic | Rule 4: if the model is unsure or finds no topic, it looks again without these words, and reads "loecher" as "löcher" |
+
+After the changes were finished, I ran 120 new messages once, before and after. I did not change the code after that.
+
+| 120 [new messages](../demo_messages/visitors.jsonl) | Before | Now |
+|---|---|---|
+| Topic, place and danger all right | 80 | **96** |
+| Topic right | 108 | 109 |
+| Sure of a wrong topic | 4 | 2 |
+| Place right | 92 | **109** |
+| Danger right | 116 | 116 |
+
+**A language model wrote all these messages and the expected answers.** For the 120 new ones, it did not see the code. Real visitors can still surprise the page. Slang ("im arsch"), short names that only locals know ("am Alex") and problems in a garage often still go wrong. The results on real reports did not change: 0.84 for the topic on 17,260 reports, and 34 of 46 dangers.
 
 ## What did not help
 
@@ -127,5 +153,6 @@ python -m city_reports.demo_model --for-tuning
 python -m city_reports.measure_demo tune
 python -m city_reports.demo_model
 python -m city_reports.measure_demo final
+python -m city_reports.measure_visitors
 python -m city_reports.demo_facts
 ```

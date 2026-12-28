@@ -33,7 +33,7 @@ The workflow in [`n8n/city_report_workflow.json`](../n8n/city_report_workflow.js
 
 ![The checking step in n8n](n8n_check.jpg)
 
-**Saving directly is not reliable enough for real use yet.** On the test reports, 29 of 204 had nothing to check. The category was right for 25 of these 29, the place was wrong or invented for 6, and one report was dangerous. So the database marks every report that no person has checked. For real use, a person should see every report.
+**Saving directly is not reliable enough for real use yet.** On the test reports, 30 of 204 had nothing to check. The category was right for 26 of these 30, the place was wrong or invented for 7, and one report was dangerous. So the database marks every report that no person has checked. For real use, a person should see every report.
 
 Import the workflow while n8n is stopped, and keep the app running on port 8000 in another terminal. It was tested with Docker Desktop:
 
