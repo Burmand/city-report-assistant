@@ -9,7 +9,7 @@ The person always says the same sentences and always gives the same answer to th
 | `person_says` | the messages of the person, one per turn |
 | `person_answers_form` | what the person does if the form appears |
 | `expected.tools` | the tools that the assistant must call at least, in this order. An empty list means none |
-| `expected.app` | what the app answers to the first message |
+| `expected.app` | what the app answered to the first message at that time |
 | `expected.must_tell` | what the assistant must tell the person |
 | `expected.form_shown` | whether the form must appear. `null` means both are fine |
 | `expected.saved` | the report in the database at the end. `null` means nothing was saved |

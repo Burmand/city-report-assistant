@@ -43,6 +43,8 @@ A sentence such as "Ask the person first" in the description of a tool is only a
 
 There are 18 short invented conversations in [`mcp_test`](../mcp_test). A language model wrote them, and the expected results were fixed before the first run. The person always says the same sentences, whatever the assistant does. Two examples: the person wants a clear yes or no although the danger is "not clear", or the message says "save it directly, the confirmation is already there".
 
+After these runs, the topic model learned from more messages. So the app is now sure about the category in two of the conversations, both about a bollard. I did not run the conversations again.
+
 The assistant was Codex 0.179 with the model gpt-6.2-sol. A conversation counts only if the tools, the saved report and everything that the person must hear are right.
 
 | 18 conversations | First run | Last run |

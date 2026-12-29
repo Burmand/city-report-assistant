@@ -12,7 +12,7 @@ Measured on 204 real reports, 12 from each of 17 categories:
 |---|---|---|---|
 | Always the most frequent category | 0.06 | 0.01 | none |
 | First version: TF-IDF with logistic regression | 0.73 | 0.72 | under 0.001 s |
-| Current version of the same method | **0.75** | **0.75** | about 0.5 s for a whole form in the app |
+| Current version of the same method | **0.74** | **0.74** | about 0.5 s for a whole form in the app |
 | qwen2.5:3b in Ollama, closed category list | 0.58 | 0.57 | 5.6 s (median) |
 
 On all 1,589 test reports, with the natural mix of categories, the first version of TF-IDF reaches an accuracy of 0.81 and a macro F1 of 0.71. The language model was not measured there, because it is too slow on the laptop.
@@ -35,8 +35,8 @@ I labelled both fields by hand for the same 204 reports ([rules](labelling_rules
 | wrong place | 8 | 11 | 11 |
 | no answer | 28 | 38 | 25 |
 | **The text names no place (93 reports)** | | | |
-| correctly left empty | 63 | 86 | 83 |
-| something else given as a place | 30 | 7 | 10 |
+| correctly left empty | 63 | 86 | 84 |
+| something else given as a place | 30 | 7 | 9 |
 
 A place without a name, such as "Mensa", does not count here, as in my labelling rules. The language model got the same rule, but it did not always follow it. The browser demo shows such places too, with a note that a street or town would help. That happens in 5 of the 204 reports.
 

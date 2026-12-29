@@ -2,7 +2,8 @@
 import { NO_TOPIC, prepareModel } from "./classifier.js";
 import { judgeDanger } from "./danger.js";
 import { findPlace, prepareNames, removePlaces } from "./places.js";
-import { findTopic } from "./topic.js";
+import { readSentence } from "./sentence.js";
+import { ASK_BELOW, findTopic, isStillFirstGuess } from "./topic.js";
 
 const element = (id) => document.getElementById(id);
 const number = (value) => value.toLocaleString("de-DE", { useGrouping: "always" });
@@ -16,12 +17,10 @@ const SIMPLE_NAMES = {
   "Defekte Oberfläche": "Straßenschäden",
   "Kölner Grün": "Parks und Grünflächen",
   "Schrott-Kfz": "Schrottautos",
-  "Umlaufsperren": "Schranken und Gitter",
+  "Umlaufsperren": "Schranken und Poller",
   "Sonstiges": "Brunnen, Automaten, Sonstiges",
 };
 const showName = (category) => SIMPLE_NAMES[category] ?? category;
-// Below this score even two guesses are often wrong
-const ASK_BELOW = 0.25;
 // A long message is not "ungenau", the model just does not know the problem
 const MANY_WORDS = 7;
 const message = element("message");
@@ -30,9 +29,9 @@ let model;
 let dangerModel;
 let names;
 let facts;
-let typing;
+let typing = null;
 // Notes below the topic wait until nobody has typed for this time (milliseconds)
-const PAUSE = 600;
+const PAUSE = 1000;
 let pause = null;
 // Fields that the visitor changed. The program never overwrites them
 const edited = new Set();
@@ -80,8 +79,8 @@ function setField(name, value) {
   fields[name].classList.toggle("empty", !value || value === "no");
 }
 
-// If the AI is unsure, the topic stays empty and the visitor can click one of two guesses
-function showGuesses(results) {
+// If the AI is unsure, the visitor can click one of two guesses. If the topic was clear before, it stays in the field with a note
+function showGuesses(results, isKept) {
   if (results.length && results[0].score < ASK_BELOW) {
     const isLong = message.value.trim().split(/\s+/).length >= MANY_WORDS;
     element("guesses").replaceChildren(isLong ? "Dieses Thema erkennt die KI nicht. Bitte wählen Sie selbst." : "Das ist noch zu ungenau. Was genau ist kaputt?");
@@ -98,18 +97,19 @@ function showGuesses(results) {
     return button;
   });
   const guesses = buttons.flatMap((button, index) => [index ? " oder " : "Unsicher. Vielleicht ", button]);
-  element("guesses").replaceChildren(...guesses);
+  // The first guess is already in the field
+  element("guesses").replaceChildren(...isKept ? ["Unsicher. Oder doch ", buttons[categories.indexOf(results[1].category)], "?"] : guesses);
 }
 
 const hasEnoughWords = (text = message.value) => (text.match(/\p{L}/gu) ?? []).length >= MIN_LETTERS;
 
 // A person can only confirm a form that has a topic
-function showButton(stillTyping, needsName = false) {
+function showButton(namesNothing, waits, needsName) {
   element("confirm").disabled = !hasEnoughWords() || !fields.topic.value;
   element("confirm").textContent = "Stimmt so";
   element("status").classList.remove("done");
-  element("status").textContent = !hasEnoughWords() ? "Schreiben Sie, was kaputt ist."
-    : stillTyping ? ""
+  element("status").textContent = namesNothing && !fields.topic.value ? "Schreiben Sie, was kaputt ist."
+    : waits ? ""
     : !fields.topic.value ? "Bitte wählen Sie ein Thema."
     // "Mensa" is a place, but which one?
     : needsName ? "Straße oder Stadt hilft beim Finden." : "";
@@ -121,31 +121,39 @@ function fillForm(hint = "", stillTyping = false) {
   if (!model) return;
   const text = message.value;
   // Half words such as "Radw" give wrong answers, so the last word waits until it is finished
-  const finished = stillTyping ? text.replace(/[\p{L}\p{N}]+$/u, "") : text;
-  const ready = hasEnoughWords(finished);
   const place = findPlace(text, names);
+  const { finished, waits: isUnfinished } = readSentence(stillTyping ? text.replace(/[\p{L}\p{N}]+$/u, "") : text, place);
+  const waits = stillTyping || isUnfinished;
+  const ready = hasEnoughWords(finished);
   const textWithoutPlaces = removePlaces(finished, names);
   const danger = judgeDanger(dangerModel, finished, textWithoutPlaces);
-  const { results, importantWords, ...answer } = findTopic(model, textWithoutPlaces);
+  const answer = findTopic(model, textWithoutPlaces);
+  const { results, importantWords } = answer;
+  const [best] = results;
   // "Kein passendes Thema" also waits for the end, because the problem often comes last
-  const tooEarly = stillTyping && results[0].category === NO_TOPIC && fields.topic.value !== NO_TOPIC;
+  const tooEarly = waits && best.category === NO_TOPIC && fields.topic.value !== NO_TOPIC;
   const sure = ready && answer.sure && !tooEarly;
+  const isKept = ready && !sure && isStillFirstGuess(answer, fields.topic.value);
+  const hasTopic = sure || isKept;
+  // "Bayreuth" alone has no danger yet
+  const dangerIsClear = ready && (hasTopic || !isUnfinished);
 
   const found = {
-    topic: [sure ? results[0].category : "", sure && results[0].category !== NO_TOPIC ? importantWords : []],
+    topic: [hasTopic ? best.category : "", hasTopic && best.category !== NO_TOPIC ? importantWords : []],
     place: [place?.text ?? "", [place]],
-    danger: [ready ? (danger ? "yes" : "no") : "", ready ? danger ?? [] : []],
+    danger: [dangerIsClear ? (danger ? "yes" : "no") : "", dangerIsClear ? danger ?? [] : []],
   };
   for (const name of edited) delete found[name];
   for (const [name, [value]] of Object.entries(found)) setField(name, value);
-  fields.topic.options[0].textContent = ready && !stillTyping ? "Bitte wählen" : "Noch offen";
+  fields.topic.options[0].textContent = ready && !waits ? "Bitte wählen" : "Noch offen";
   fields.place.placeholder = ready ? "Nicht erkannt" : "Noch offen";
   // New guesses change the height of the form, so they never come between two letters
-  if (!stillTyping || !hasEnoughWords() || sure) showGuesses(ready && !sure && found.topic ? results : []);
+  if (!stillTyping || !hasEnoughWords() || sure) showGuesses(ready && !waits && !sure && found.topic ? results : [], isKept);
   const outside = found.topic?.[0] === NO_TOPIC;
   element("hint").textContent = hint || (outside ? "Diese Meldung liest ein Mensch und leitet sie weiter." : "");
   markWords(Object.fromEntries(Object.entries(found).map(([name, [, words]]) => [name, words])));
-  showButton(stillTyping, Boolean(found.place?.[0]) && !place.hasName);
+  // "Laterne kaputt" or "Loch vor der Mensa": a visitor should see what is missing
+  showButton(!ready || isUnfinished, waits, !outside && found.place && !place?.hasName);
 }
 
 // A note outside the form with an arrow to the text. It goes away when the visitor clicks into the text
@@ -196,11 +204,16 @@ function confirmForm() {
 }
 
 function showMessage(text, hint) {
-  clearInterval(typing);
+  stopExample();
   message.value = text;
   edited.clear();
   fillForm(hint);
   showInvitation(text !== "");
+}
+
+function stopExample() {
+  clearInterval(typing);
+  typing = null;
 }
 
 // Write the first example letter by letter, so everyone sees how the form fills itself
@@ -212,7 +225,7 @@ function typeExample(text) {
     message.value = text.slice(0, length);
     fillForm("", length < text.length);
     if (length === text.length) {
-      clearInterval(typing);
+      stopExample();
       showInvitation(true);
     }
   }, 28);
@@ -316,16 +329,27 @@ function drawMap(city) {
 // ---- Start ----
 
 message.oninput = () => {
-  clearInterval(typing);
+  // Copied text can contain other spaces, or "ü" as "u" and two dots
+  const clean = message.value.normalize("NFC").replaceAll("\u00a0", " ");
+  if (clean !== message.value) message.value = clean;
+  if (!clean.trim()) edited.clear();
+  stopExample();
   showInvitation(false);
   fillForm("", true);
   pause = setTimeout(fillForm, PAUSE);
 };
 // If the whole text is replaced, it is a new message with a new form
 message.onbeforeinput = () => {
-  if (message.selectionStart === 0 && message.selectionEnd === message.value.length) edited.clear();
+  if (!message.value || message.selectionStart !== 0 || message.selectionEnd !== message.value.length) return;
+  edited.clear();
+  setField("topic", "");
 };
-message.onfocus = () => { clearInterval(typing); showInvitation(false); };
+// Whoever clicks while the example is still being typed wants to write, so half of the example would be in the way
+message.onfocus = () => {
+  if (typing) { message.value = ""; fillForm(); }
+  stopExample();
+  showInvitation(false);
+};
 element("confirm").onclick = confirmForm;
 // The whole example is selected, so typing replaces it
 element("invitation").onclick = () => { message.focus(); message.select(); };
@@ -374,7 +398,8 @@ try {
   fields.topic.append(new Option("Noch offen", ""), ...topics.map((name) => new Option(showName(name), name)));
   drawMap(city);
   fillForm();
-  typeExample(document.querySelector(".examples button").dataset.text);
+  // Maybe the visitor was faster than the download
+  if (!message.value && document.activeElement !== message) typeExample(document.querySelector(".examples button").dataset.text);
 } catch {
   element("status").textContent = "Das Programm konnte nicht geladen werden. Bitte laden Sie die Seite neu.";
 }

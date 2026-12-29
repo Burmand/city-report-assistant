@@ -27,6 +27,10 @@ jobs:
           IMPRESSUM: ${{ secrets.IMPRESSUM }}
         run: python3 -m city_reports.fill_impressum
 
+      # Browsers keep files for ten minutes. A new address for each version, so old and new code never mix
+      - name: Add the version to the code files
+        run: sed -i -E "s/(from \"\.\/[a-z]+\.js|src=\"page\.js|href=\"style\.css)\"/\1?v=${GITHUB_SHA::7}\"/" demo/*.js demo/*.html
+
       # Only the demo folder goes online
       - uses: actions/upload-pages-artifact@v5
         with:

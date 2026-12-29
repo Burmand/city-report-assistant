@@ -1,6 +1,7 @@
 # Train the category model for the app and the online demo and make the small public file
 # Start: python -m city_reports.demo_model, or with --for-tuning
-# It learns from all days of January 2024 to March 2026 and from invented short messages in demo_messages
+# It learns from all days of January 2024 to March 2026, from invented short messages in demo_messages and
+# from messages that building_blocks.py puts together
 # The settings were chosen with the tuning reports and with demo_messages/tune.jsonl. For that, the model must not
 # know the tuning reports (--for-tuning). The finished model learns from them too, because more reports help
 # The demo calculates in the browser of the visitor, so the file is public
@@ -21,17 +22,23 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 from city_reports.browser_code import MODEL_FILE, NO_TOPIC
+from city_reports.building_blocks import make_messages
 from city_reports.files import read_lines
 from city_reports.settings import DATASET_DIR, DEMO_MODEL_FILE, LEARNING_SETS
 
 MESSAGE_DIR = Path("demo_messages")
+TEST_FILES = ["tune.jsonl", "final.jsonl", "visitors.jsonl"]
 
 MIN_TEXTS = 8
 ALPHA = 0.3
-# There are about 3,400 invented messages, each used twice, but more than 58,000 real reports
-# So each invented message counts as much as two or three real reports
-TOPIC_WEIGHT = 3
-NO_TOPIC_WEIGHT = 2.5
+# There are far fewer invented messages than real reports, so each one counts as much as two reports. Real reports always have
+# a topic, so messages without one count as much as five. The building blocks count as much as three, otherwise "Weg kaputt" goes wrong
+TOPIC_WEIGHT = 2
+NO_TOPIC_WEIGHT = 5
+BLOCK_WEIGHT = 3
+# A short part of a report often misses the important word, so it counts only a quarter
+PART_WEIGHT = 0.25
+PART_WORDS = (2, 8)
 # 0 would treat all reports the same, 1 would give each category the same total weight. 0.5 is the square root
 BALANCE = 0.5
 
@@ -54,15 +61,45 @@ def add_frames(messages: list[dict]) -> list[dict]:
     return messages + [{**message, "text": choose.choice(FRAMES).format(message["text"])} for message in messages]
 
 
-def load_learning_texts(names: list[str]) -> tuple[list[str], list[str], list[float]]:
+def only_words(text: str) -> str:
+    return " ".join(re.findall(r"\w+", text.lower()))
+
+
+# If the model learned a test message word for word, a right answer would prove nothing
+def make_new_messages() -> list[dict]:
+    test_texts = {only_words(message["text"]) for name in TEST_FILES for message in read_lines(MESSAGE_DIR / name)}
+    return [message for message in make_messages() if only_words(message["text"]) not in test_texts]
+
+
+# Visitors write a few words, but most reports are longer. So the model also learns from a short part of each long report
+def cut_out_part(text: str, random_numbers: random.Random) -> str | None:
+    words = text.split()
+    length = random_numbers.randint(*PART_WORDS)
+    if len(words) <= length + 1:
+        return None
+    start = random_numbers.randrange(len(words) - length + 1)
+    return " ".join(words[start : start + length])
+
+
+# Return the texts, their categories and weights, and the number of whole texts. The parts of reports stand behind them
+def load_learning_texts(names: list[str]) -> tuple[list[str], list[str], list[float], int]:
     reports = [report for name in names for report in read_lines(DATASET_DIR / f"{name}.jsonl")]
     with_topic = add_frames(read_lines(MESSAGE_DIR / "learn_topics.jsonl"))
     without_topic = add_frames(read_lines(MESSAGE_DIR / "learn_no_topic.jsonl"))
-    texts = [item["text"] for item in reports + with_topic + without_topic]
+    from_blocks = make_new_messages()
+    texts = remove_places([item["text"] for item in reports + with_topic + without_topic + from_blocks])
     categories = [report["category"] for report in reports] + [message["topic"] for message in with_topic]
-    categories += [NO_TOPIC] * len(without_topic)
+    categories += [NO_TOPIC] * len(without_topic) + [message["topic"] for message in from_blocks]
     weights = [1.0] * len(reports) + [TOPIC_WEIGHT] * len(with_topic) + [NO_TOPIC_WEIGHT] * len(without_topic)
-    return remove_places(texts), categories, weights
+    weights += [NO_TOPIC_WEIGHT if message["topic"] == NO_TOPIC else BLOCK_WEIGHT for message in from_blocks]
+    whole_texts = len(texts)
+    random_numbers = random.Random(7)
+    for text, category in zip(texts[: len(reports)], categories[: len(reports)], strict=True):
+        if part := cut_out_part(text, random_numbers):
+            texts.append(part)
+            categories.append(category)
+            weights.append(PART_WEIGHT)
+    return texts, categories, weights, whole_texts
 
 
 # "Schlossallee" says nothing about the topic. The page removes the names of places in the same way
@@ -83,14 +120,18 @@ def balance_categories(categories: list[str], weights: list[float]) -> dict[str,
     return {name: 1.0 if name == NO_TOPIC else (average / total) ** BALANCE for name, total in totals.items()}
 
 
-def train_model(texts: list[str], categories: list[str], weights: list[float], min_texts: int = MIN_TEXTS) -> Pipeline:
+# A part of a report is not a new text, so only the whole texts count for min_texts
+def train_model(
+    texts: list[str], categories: list[str], weights: list[float], whole_texts: int | None = None, min_texts: int = MIN_TEXTS
+) -> Pipeline:
     vectorizer = TfidfVectorizer(
         analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True, min_df=min_texts, dtype=np.float32
     )
     classifier = LogisticRegression(
         alpha=ALPHA, class_weight=balance_categories(categories, weights), solver="newton-cg", max_iter=200, tol=1e-3
     )
-    classifier.fit(vectorizer.fit_transform(texts), categories, sample_weight=np.array(weights))
+    vectorizer.fit(texts[:whole_texts])
+    classifier.fit(vectorizer.transform(texts), categories, sample_weight=np.array(weights))
     return Pipeline([("tfidf", vectorizer), ("classifier", classifier)])
 
 

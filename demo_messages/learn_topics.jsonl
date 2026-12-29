@@ -201,12 +201,12 @@
 {"text": "Gully dicht", "topic": "Gully verstopft"}
 {"text": "Gulli läuft über", "topic": "Gully verstopft"}
 {"text": "Abfluss verstopft", "topic": "Gully verstopft"}
-{"text": "Kanaldeckel klappert", "topic": "Gully verstopft"}
+{"text": "Kanaldeckel klappert", "topic": "Defekte Oberfläche"}
 {"text": "Wasser läuft nicht ab", "topic": "Gully verstopft"}
 {"text": "Sinkkasten voll Laub", "topic": "Gully verstopft"}
 {"text": "Straße steht unter Wasser", "topic": "Gully verstopft"}
 {"text": "Siel verstopft", "topic": "Gully verstopft"}
-{"text": "Gullideckel fehlt", "topic": "Gully verstopft"}
+{"text": "Gullideckel fehlt", "topic": "Defekte Oberfläche"}
 {"text": "Kloake stinkt", "topic": "Gully verstopft"}
 {"text": "Bei jedem Schauer entsteht hier ein kleiner See.", "topic": "Gully verstopft"}
 {"text": "Der Straßenablauf ist voller Schlamm.", "topic": "Gully verstopft"}
@@ -405,7 +405,7 @@
 {"text": "Pflastersteine fehlen", "topic": "Defekte Oberfläche"}
 {"text": "tiefe Spurrillen", "topic": "Defekte Oberfläche"}
 {"text": "Radweg voller Risse", "topic": "Defekte Oberfläche"}
-{"text": "Poller locker", "topic": "Defekte Verkehrszeichen"}
+{"text": "Poller locker", "topic": "Umlaufsperren"}
 {"text": "Straße abgesackt", "topic": "Defekte Oberfläche"}
 {"text": "Trottoir kaputt", "topic": "Defekte Oberfläche"}
 {"text": "Wurzeln haben den Fahrradweg hochgedrückt.", "topic": "Defekte Oberfläche"}
@@ -438,7 +438,7 @@
 {"text": "Wo die Telekom letztes Jahr gegraben hatte, ist der Asphalt nun eingesackt. Beim Drüberfahren setzt mein Wagen auf.", "topic": "Defekte Oberfläche"}
 {"text": "Hallo, auf dem Radweg am Fluss drücken Baumwurzeln von unten. Es fühlt sich an wie auf einem Waschbrett, mit Anhänger ist es kaum auszuhalten.", "topic": "Defekte Oberfläche"}
 {"text": "Die roten Steine vor der Sparkasse sind so glatt und ausgetreten, dass man bei Nässe ausrutscht.", "topic": "Defekte Oberfläche"}
-{"text": "Ein herausnehmbarer Poller fehlt, und die leere Hülse im Boden steht offen. Mein Hund ist mit der Pfote hineingeraten.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ein herausnehmbarer Poller fehlt, und die leere Hülse im Boden steht offen. Mein Hund ist mit der Pfote hineingeraten.", "topic": "Umlaufsperren"}
 {"text": "Nach jedem Winter dasselbe: die Straße sieht aus wie ein Schweizer Käse. Bitte nicht nur flicken, sondern richtig erneuern.", "topic": "Defekte Oberfläche"}
 {"text": "der bordstein an unserer einfahrt ist zerbroeselt, ein lkw ist da immer drueber. koennte man den neu setzen?", "topic": "Defekte Oberfläche"}
 {"text": "Bin gestern mit dem Rennrad gestürzt, weil sich quer über den Weg ein handbreiter Spalt zieht. Zum Glück nur Schürfwunden.", "topic": "Defekte Oberfläche"}
@@ -1093,8 +1093,8 @@
 {"text": "Gully stinkt", "topic": "Gully verstopft"}
 {"text": "Gully zu", "topic": "Gully verstopft"}
 {"text": "Gulli verstopft", "topic": "Gully verstopft"}
-{"text": "Gullydeckel weg", "topic": "Gully verstopft"}
-{"text": "Gullydeckel wackelt", "topic": "Gully verstopft"}
+{"text": "Gullydeckel weg", "topic": "Defekte Oberfläche"}
+{"text": "Gullydeckel wackelt", "topic": "Defekte Oberfläche"}
 {"text": "Gully kaputt", "topic": "Gully verstopft"}
 {"text": "Kanal verstopft", "topic": "Gully verstopft"}
 {"text": "Gully defekt", "topic": "Gully verstopft"}
@@ -1106,7 +1106,7 @@
 {"text": "Regenwasser staut sich", "topic": "Gully verstopft"}
 {"text": "überflutete Kreuzung", "topic": "Gully verstopft"}
 {"text": "guly verstopft", "topic": "Gully verstopft"}
-{"text": "Kanaldeckel offen", "topic": "Gully verstopft"}
+{"text": "Kanaldeckel offen", "topic": "Defekte Oberfläche"}
 {"text": "drain blocked", "topic": "Gully verstopft"}
 {"text": "blocked gully", "topic": "Gully verstopft"}
 {"text": "Der Gully vor dem Haus ist verstopft.", "topic": "Gully verstopft"}
@@ -1121,7 +1121,7 @@
 {"text": "vor der schule immer eine riesige pfutze", "topic": "Gully verstopft"}
 {"text": "Es stinkt aus dem Gully.", "topic": "Gully verstopft"}
 {"text": "gulydeckel liegt neben dem loch", "topic": "Gully verstopft"}
-{"text": "Der Gullydeckel klemmt und geht nicht auf.", "topic": "Gully verstopft"}
+{"text": "Der Gullydeckel klemmt und geht nicht auf.", "topic": "Defekte Oberfläche"}
 {"text": "Dreckiges Wasser kommt aus dem Kanal hoch.", "topic": "Gully verstopft"}
 {"text": "Der Abfluss an der Treppe funktioniert nicht.", "topic": "Gully verstopft"}
 {"text": "gullis in der ganzen strasse dicht", "topic": "Gully verstopft"}
@@ -1142,7 +1142,7 @@
 {"text": "Der Gully ist zu. Bei Regen droht der Keller vollzulaufen.", "topic": "Gully verstopft"}
 {"text": "An der Kreuzung steht das Wasser. Der Abfluss ist wohl verstopft.", "topic": "Gully verstopft"}
 {"text": "Der Gulli ist seit Wochen voll Dreck. Wann kommt jemand?", "topic": "Gully verstopft"}
-{"text": "gullideckel ist kaputt. da kann man reinfallen", "topic": "Gully verstopft"}
+{"text": "gullideckel ist kaputt. da kann man reinfallen", "topic": "Defekte Oberfläche"}
 {"text": "Es hat nur kurz geregnet. Trotzdem ist die Straße schon wieder überflutet.", "topic": "Gully verstopft"}
 {"text": "Auf dem Radweg ist eine große Pfütze. Das Wasser geht einfach nicht weg.", "topic": "Gully verstopft"}
 {"text": "Hier stinkt es nach Kanal. Kommt wahrscheinlich aus dem Gully.", "topic": "Gully verstopft"}
@@ -1460,11 +1460,11 @@
 {"text": "Straßenschild kaputt", "topic": "Defekte Verkehrszeichen"}
 {"text": "Stoppschild fehlt", "topic": "Defekte Verkehrszeichen"}
 {"text": "stopschild weg", "topic": "Defekte Verkehrszeichen"}
-{"text": "Poller fehlt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Poller fehlt", "topic": "Umlaufsperren"}
 {"text": "Schild zugewachsen", "topic": "Defekte Verkehrszeichen"}
 {"text": "Verkehrsspiegel kaputt", "topic": "Defekte Verkehrszeichen"}
-{"text": "Poller umgefahren", "topic": "Defekte Verkehrszeichen"}
-{"text": "Pfosten verbogen", "topic": "Defekte Verkehrszeichen"}
+{"text": "Poller umgefahren", "topic": "Umlaufsperren"}
+{"text": "Pfosten verbogen", "topic": "Umlaufsperren"}
 {"text": "Schild nicht lesbar", "topic": "Defekte Verkehrszeichen"}
 {"text": "verkehrschild verbogen", "topic": "Defekte Verkehrszeichen"}
 {"text": "broken sign", "topic": "Defekte Verkehrszeichen"}
@@ -1481,21 +1481,21 @@
 {"text": "das shild für den radweg fehlt", "topic": "Defekte Verkehrszeichen"}
 {"text": "Das Straßenschild ist alt und man kann nichts lesen.", "topic": "Defekte Verkehrszeichen"}
 {"text": "An der Haltestelle ist das Parkverbotsschild weg.", "topic": "Defekte Verkehrszeichen"}
-{"text": "Der Poller an der Schule wackelt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Poller an der Schule wackelt.", "topic": "Umlaufsperren"}
 {"text": "Jemand hat das Schild geklaut.", "topic": "Defekte Verkehrszeichen"}
 {"text": "Das Tempo 30 Schild ist schon wieder weg.", "topic": "Defekte Verkehrszeichen"}
 {"text": "Das Schild an der Brücke wackelt im Wind.", "topic": "Defekte Verkehrszeichen"}
 {"text": "Der Verkehrsspiegel vor dem Haus ist weg.", "topic": "Defekte Verkehrszeichen"}
 {"text": "Das Schild ist voll mit Aufklebern.", "topic": "Defekte Verkehrszeichen"}
 {"text": "Das Schild im Park ist hinter den Blättern nicht zu sehen.", "topic": "Defekte Verkehrszeichen"}
-{"text": "Der Absperrpfosten auf dem Radweg steht schief.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Absperrpfosten auf dem Radweg steht schief.", "topic": "Umlaufsperren"}
 {"text": "Der Verkehrsspiegel funktioniert nicht, alles trüb.", "topic": "Defekte Verkehrszeichen"}
 {"text": "verkersschild an der kita ist verdreht", "topic": "Defekte Verkehrszeichen"}
 {"text": "Der Schilderpfosten ist umgefahren worden.", "topic": "Defekte Verkehrszeichen"}
 {"text": "Das Einbahnstraßenschild muss repariert werden.", "topic": "Defekte Verkehrszeichen"}
-{"text": "Ein verbogener Poller liegt auf dem Gehweg.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ein verbogener Poller liegt auf dem Gehweg.", "topic": "Umlaufsperren"}
 {"text": "Das Schild am Tunnel leuchtet nicht mehr.", "topic": "Defekte Verkehrszeichen"}
-{"text": "Der Poller vor dem Haus klemmt und geht nicht hoch.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Poller vor dem Haus klemmt und geht nicht hoch.", "topic": "Umlaufsperren"}
 {"text": "Das Schild an der Treppe ist runtergefallen.", "topic": "Defekte Verkehrszeichen"}
 {"text": "The stop sign is bent.", "topic": "Defekte Verkehrszeichen"}
 {"text": "The traffic sign fell down on the sidewalk.", "topic": "Defekte Verkehrszeichen"}
@@ -1504,10 +1504,10 @@
 {"text": "Das Straßenschild fehlt. Der Postbote findet uns nicht.", "topic": "Defekte Verkehrszeichen"}
 {"text": "schild an der kreuzung ist verbogen. wann wird das repariert", "topic": "Defekte Verkehrszeichen"}
 {"text": "Der Spiegel ist kaputt. Man sieht beim Rausfahren kein Auto.", "topic": "Defekte Verkehrszeichen"}
-{"text": "Einer hat den Poller umgefahren. Er liegt noch an der Ecke.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Einer hat den Poller umgefahren. Er liegt noch an der Ecke.", "topic": "Umlaufsperren"}
 {"text": "Das Schild Achtung Kinder ist weg. Hier ist eine Kita.", "topic": "Defekte Verkehrszeichen"}
 {"text": "The mirror at the corner is broken. You cannot see cars coming.", "topic": "Defekte Verkehrszeichen"}
-{"text": "Der Poller ist weg. Jetzt fahren Autos über den Gehweg.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Poller ist weg. Jetzt fahren Autos über den Gehweg.", "topic": "Umlaufsperren"}
 {"text": "Baustelle", "topic": "Straßenbaustellen"}
 {"text": "Baustelle nervt", "topic": "Straßenbaustellen"}
 {"text": "Baustelle seit Wochen", "topic": "Straßenbaustellen"}
@@ -1931,9 +1931,9 @@
 {"text": "The sidewalk is damaged and people trip", "topic": "Defekte Oberfläche"}
 {"text": "Loose paving stones on the bike path", "topic": "Defekte Oberfläche"}
 {"text": "cracks in the road", "topic": "Defekte Oberfläche"}
-{"text": "Poller rausgerissen", "topic": "Defekte Verkehrszeichen"}
-{"text": "Der Poller liegt auf dem Weg", "topic": "Defekte Verkehrszeichen"}
-{"text": "Jemand hat den Poller umgefahren", "topic": "Defekte Verkehrszeichen"}
+{"text": "Poller rausgerissen", "topic": "Umlaufsperren"}
+{"text": "Der Poller liegt auf dem Weg", "topic": "Umlaufsperren"}
+{"text": "Jemand hat den Poller umgefahren", "topic": "Umlaufsperren"}
 {"text": "The stop sign is missing", "topic": "Defekte Verkehrszeichen"}
 {"text": "A traffic sign fell down", "topic": "Defekte Verkehrszeichen"}
 {"text": "street sign is broken", "topic": "Defekte Verkehrszeichen"}
@@ -1998,3 +1998,1691 @@
 {"text": "Altglascontainer voll", "topic": "Altkleider- und Glascontainer"}
 {"text": "There is a big pothole on the street", "topic": "Defekte Oberfläche"}
 {"text": "Pothole in the bike lane, someone will get hurt", "topic": "Defekte Oberfläche"}
+{"text": "Straße voll dreckig", "topic": "Wilder Müll"}
+{"text": "so viel Dreck hier", "topic": "Wilder Müll"}
+{"text": "alles zugemüllt", "topic": "Wilder Müll"}
+{"text": "Hier stinkts nach Abfall", "topic": "Wilder Müll"}
+{"text": "Kacke auf dem Gehweg", "topic": "Wilder Müll"}
+{"text": "tote Taube am Straßenrand", "topic": "Wilder Müll"}
+{"text": "Was für ne Sauerei", "topic": "Wilder Müll"}
+{"text": "Matratze auf dem Bürgersteig", "topic": "Wilder Müll"}
+{"text": "Papierkorb quillt über", "topic": "Wilder Müll"}
+{"text": "Kippen wohin man schaut", "topic": "Wilder Müll"}
+{"text": "ekelhaft dreckig", "topic": "Wilder Müll"}
+{"text": "Wer räumt den Müll weg?", "topic": "Wilder Müll"}
+{"text": "Altes Sofa am Waldrand", "topic": "Wilder Müll"}
+{"text": "festgetretene Kaugummis", "topic": "Wilder Müll"}
+{"text": "Kippenstummel ohne Ende", "topic": "Wilder Müll"}
+{"text": "Pizzakartons auf der Wiese", "topic": "Wilder Müll"}
+{"text": "Müllberg", "topic": "Wilder Müll"}
+{"text": "dreckige Gasse", "topic": "Wilder Müll"}
+{"text": "es müffelt nach Müll", "topic": "Wilder Müll"}
+{"text": "Bierflaschen zerdeppert", "topic": "Wilder Müll"}
+{"text": "trash everywhere", "topic": "Wilder Müll"}
+{"text": "Hundehaufen vor der Tür", "topic": "Wilder Müll"}
+{"text": "Vermüllter Bahnhofsvorplatz", "topic": "Wilder Müll"}
+{"text": "nur noch Unrat", "topic": "Wilder Müll"}
+{"text": "wie auf der Müllkippe", "topic": "Wilder Müll"}
+{"text": "Saustall", "topic": "Wilder Müll"}
+{"text": "ratten wegen dem müll", "topic": "Wilder Müll"}
+{"text": "Abfalleimer rappelvoll", "topic": "Wilder Müll"}
+{"text": "toter Igel", "topic": "Wilder Müll"}
+{"text": "Windeln im Gebüsch", "topic": "Wilder Müll"}
+{"text": "Fußweg total verdreckt", "topic": "Wilder Müll"}
+{"text": "lauter Plastiktüten", "topic": "Wilder Müll"}
+{"text": "stinkende Müllsäcke", "topic": "Wilder Müll"}
+{"text": "mei is des dreckat", "topic": "Wilder Müll"}
+{"text": "Bitte mal fegen", "topic": "Wilder Müll"}
+{"text": "alles vollgekackt", "topic": "Wilder Müll"}
+{"text": "Dreck weg bitte", "topic": "Wilder Müll"}
+{"text": "Glassplitter auf dem Radweg", "topic": "Wilder Müll"}
+{"text": "Bei uns ist es so schmutzig", "topic": "Wilder Müll"}
+{"text": "Warum ist unsere Straße immer so dreckig?", "topic": "Wilder Müll"}
+{"text": "Wo kann ich herumliegenden Müll melden?", "topic": "Wilder Müll"}
+{"text": "Wann wird hier endlich mal sauber gemacht?", "topic": "Wilder Müll"}
+{"text": "Ich möchte mich über den Dreck beschweren.", "topic": "Wilder Müll"}
+{"text": "Schaut euch mal an, wie es hier aussieht, überall Müll.", "topic": "Wilder Müll"}
+{"text": "Jemand hat seinen Fernseher am Straßenrand entsorgt.", "topic": "Wilder Müll"}
+{"text": "Bin heute schon wieder in Hundescheiße getreten.", "topic": "Wilder Müll"}
+{"text": "Der Nachbarshund macht auf den Gehweg und keiner räumt weg", "topic": "Wilder Müll"}
+{"text": "Die Leute schmeißen alles einfach auf den Boden.", "topic": "Wilder Müll"}
+{"text": "Vor meinem Haus liegen seit Tagen drei blaue Säcke.", "topic": "Wilder Müll"}
+{"text": "Am Bahnhof Bamberg liegt überall Abfall rum.", "topic": "Wilder Müll"}
+{"text": "Unsere Straße hat seit Silvester keinen Besen gesehen.", "topic": "Wilder Müll"}
+{"text": "Überall Böllerreste und zerbrochene Sektflaschen", "topic": "Wilder Müll"}
+{"text": "Neben der Laterne stapeln sich kaputte Stühle.", "topic": "Wilder Müll"}
+{"text": "unter der brücke liegt lauter schrott und dreck", "topic": "Wilder Müll"}
+{"text": "Hier könnte man eine Müllabfuhr nur für unsere Ecke gebrauchen.", "topic": "Wilder Müll"}
+{"text": "Der Mülleimer an der Haltestelle wird nie geleert", "topic": "Wilder Müll"}
+{"text": "Es liegt ein überfahrener Fuchs an der Straße.", "topic": "Wilder Müll"}
+{"text": "Meine Tochter ist in eine Glasscherbe getreten.", "topic": "Wilder Müll"}
+{"text": "Die Raben zerren den ganzen Abfall aus dem Eimer.", "topic": "Wilder Müll"}
+{"text": "Do liegd a Haufn Gerümbl und Dreeg rum", "topic": "Wilder Müll"}
+{"text": "Dat Veedel is total verdreckt!", "topic": "Wilder Müll"}
+{"text": "Hier siehts aus wie bei Hempels unterm Sofa, nur draußen.", "topic": "Wilder Müll"}
+{"text": "Alles voller Taschentücher und Kaffeebecher am Marktplatz.", "topic": "Wilder Müll"}
+{"text": "Die Ratten feiern bei uns Party im Müll.", "topic": "Wilder Müll"}
+{"text": "Autoreifen im Straßengraben abgeladen", "topic": "Wilder Müll"}
+{"text": "Mein Hund frisst ständig weggeworfene Essensreste auf der Straße.", "topic": "Wilder Müll"}
+{"text": "Kann bitte jemand die tote Katze abholen?", "topic": "Wilder Müll"}
+{"text": "Am Parkplatz vom Supermarkt fliegen überall Kassenzettel und Tüten rum.", "topic": "Wilder Müll"}
+{"text": "Es ist mir peinlich, Besuch durch diesen Dreck zu führen.", "topic": "Wilder Müll"}
+{"text": "da hat einer farbeimer und tapetenreste hingeschmissen", "topic": "Wilder Müll"}
+{"text": "Ey Leute euer Müll gehört nicht auf die Straße", "topic": "Wilder Müll"}
+{"text": "Someone dumped an old washing machine on our street.", "topic": "Wilder Müll"}
+{"text": "Die Tonnen für Hundebeutel laufen über.", "topic": "Wilder Müll"}
+{"text": "Neben dem verbogenen Schild liegt ein ganzer Haufen Bauschutt.", "topic": "Wilder Müll"}
+{"text": "Icke seh hier nur noch Dreck uffm Gehweg.", "topic": "Wilder Müll"}
+{"text": "Wieso stellt ihr nicht mehr Mülleimer auf, alles landet am Boden", "topic": "Wilder Müll"}
+{"text": "Am Rheinufer liegen nach jedem Wochenende Flaschen und Grillreste.", "topic": "Wilder Müll"}
+{"text": "Jede Woche ein neues Möbelstück vor unserer Haustür.", "topic": "Wilder Müll"}
+{"text": "wir haben hier inzwischen mehr müll als nachbarn", "topic": "Wilder Müll"}
+{"text": "Der Wind weht den ganzen Müll in meinen Vorgarten.", "topic": "Wilder Müll"}
+{"text": "Neues Freiluftwohnzimmer: Couch, Teppich und Lampe stehen am Straßenrand.", "topic": "Wilder Müll"}
+{"text": "Der Gehweg vor der Schule ist voller Zigarettenkippen.", "topic": "Wilder Müll"}
+{"text": "Guten Tag, seit einer Woche steht am Gehsteig ein aufgeweichter Karton mit alten Klamotten und Geschirr, den niemand abholt.", "topic": "Wilder Müll"}
+{"text": "Ich räume jeden Morgen fremde Verpackungen vor meiner Tür weg, langsam habe ich wirklich keine Lust mehr dazu.", "topic": "Wilder Müll"}
+{"text": "Nach dem Stadtfest in Kassel hat keiner aufgeräumt, der ganze Platz ist voll mit Bechern, Servietten und Scherben.", "topic": "Wilder Müll"}
+{"text": "Mir ist fast schlecht geworden, neben der Bank am Weg liegt ein totes Tier und verwest.", "topic": "Wilder Müll"}
+{"text": "Hier wirft jeder seinen Abfall hin, weil der einzige Eimer weit und breit seit Tagen überquillt.", "topic": "Wilder Müll"}
+{"text": "Es wäre schön, wenn die Kehrmaschine auch mal in unsere kleine Seitenstraße käme, hier wird der Dreck nur mehr.", "topic": "Wilder Müll"}
+{"text": "bei uns im dorf laden nachts irgendwelche leute ihren hausmüll am feldweg ab und fahren dann einfach weiter", "topic": "Wilder Müll"}
+{"text": "Meine Kinder spielen Slalom auf dem Schulweg, nämlich um die Hundehaufen herum, und das ist leider nicht lustig.", "topic": "Wilder Müll"}
+{"text": "Ich wollte nur kurz spazieren gehen und bin über einen alten Teppich gestolpert, den jemand auf den Weg geworfen hat.", "topic": "Wilder Müll"}
+{"text": "Jetzt hab i d'Schnauze voll, jeden Dag liegt vor unserm Haus en neuer Sack Müll!", "topic": "Wilder Müll"}
+{"text": "Wenn das so weitergeht, brauchen wir bald Gummistiefel, um durch den ganzen Abfall in der Unterführung zu waten.", "topic": "Wilder Müll"}
+{"text": "Hab mir gerade den Fahrradreifen aufgeschnitten, weil am Radweg eine zerschlagene Wodkaflasche liegt, bitte wegräumen lassen.", "topic": "Wilder Müll"}
+{"text": "Im Bushäuschen liegt so viel Müll, dass man sich nicht mehr hinsetzen möchte, sogar benutzte Windeln sind dabei.", "topic": "Wilder Müll"}
+{"text": "Kein Witz, bei uns hat jemand eine komplette Badewanne an den Straßenrand gestellt und ist abgehauen.", "topic": "Wilder Müll"}
+{"text": "Der ganze Platz ist versifft", "topic": "Wilder Müll"}
+{"text": "Alte Reifen am Feldrand", "topic": "Wilder Müll"}
+{"text": "Alles vollgeschmiert", "topic": "Graffiti"}
+{"text": "Hausmauer voller Kringel", "topic": "Graffiti"}
+{"text": "schon wieder Geschmiere", "topic": "Graffiti"}
+{"text": "Edding an der Haustür", "topic": "Graffiti"}
+{"text": "Sticker auf jeder Laterne", "topic": "Graffiti"}
+{"text": "Tags am Bahnhof", "topic": "Graffiti"}
+{"text": "Farbe an der Wand", "topic": "Graffiti"}
+{"text": "hässliche Schmiererei", "topic": "Graffiti"}
+{"text": "Plakate an Bäumen", "topic": "Graffiti"}
+{"text": "Wer putzt das Graffiti?", "topic": "Graffiti"}
+{"text": "Sprayer waren wieder da", "topic": "Graffiti"}
+{"text": "Wand bunt bekleckst", "topic": "Graffiti"}
+{"text": "Unterführung komplett zugesprüht", "topic": "Graffiti"}
+{"text": "Kritzeleien am Fahrstuhl", "topic": "Graffiti"}
+{"text": "schmierfinken unterwegs", "topic": "Graffiti"}
+{"text": "Naziparole am Trafohaus", "topic": "Graffiti"}
+{"text": "Schimpfwort an der Schule", "topic": "Graffiti"}
+{"text": "Garage angesprüht", "topic": "Graffiti"}
+{"text": "Brücke angemalt", "topic": "Graffiti"}
+{"text": "Wildes Plakatieren", "topic": "Graffiti"}
+{"text": "Farbbeutel gegen Fassade", "topic": "Graffiti"}
+{"text": "Denkmal beschmiert", "topic": "Graffiti"}
+{"text": "Werbezettel an Stromkästen", "topic": "Graffiti"}
+{"text": "Alte Konzertplakate hängen noch", "topic": "Graffiti"}
+{"text": "tagged walls", "topic": "Graffiti"}
+{"text": "Penis an Mauer gemalt", "topic": "Graffiti"}
+{"text": "Stromkasten vollgetaggt", "topic": "Graffiti"}
+{"text": "Die Wand ist verschmiert", "topic": "Graffiti"}
+{"text": "Graffitti entfernen bitte", "topic": "Graffiti"}
+{"text": "Nazi Sticker am Pfosten", "topic": "Graffiti"}
+{"text": "krakeleien am bushäuschen", "topic": "Graffiti"}
+{"text": "Rathaus mit Farbe beschmiert", "topic": "Graffiti"}
+{"text": "Bemalte Lärmschutzwand", "topic": "Graffiti"}
+{"text": "Gekritzel an der Bank", "topic": "Graffiti"}
+{"text": "Fußballsticker am Geländer", "topic": "Graffiti"}
+{"text": "alles angekritzelt", "topic": "Graffiti"}
+{"text": "Zettel überall hingeklebt", "topic": "Graffiti"}
+{"text": "Schmiererei weg machen", "topic": "Graffiti"}
+{"text": "Irgendwer hat unsere Hausmauer angesprüht.", "topic": "Graffiti"}
+{"text": "Heute Nacht waren wieder die Sprayer am Werk.", "topic": "Graffiti"}
+{"text": "Warum darf hier jeder die Wände bemalen?", "topic": "Graffiti"}
+{"text": "Wo melde ich eine beschmierte Wand?", "topic": "Graffiti"}
+{"text": "Wann werden die Schmierereien an der Schule endlich entfernt?", "topic": "Graffiti"}
+{"text": "Ich möchte mich über die vollgesprühte Unterführung beschweren.", "topic": "Graffiti"}
+{"text": "Guckt euch mal an, wie die Brücke vollgesprüht ist.", "topic": "Graffiti"}
+{"text": "An der Laterne kleben mindestens fünfzig Sticker.", "topic": "Graffiti"}
+{"text": "Jemand hat mit Lack auf unser Garagentor geschrieben", "topic": "Graffiti"}
+{"text": "An der Kirche steht ein übles Schimpfwort.", "topic": "Graffiti"}
+{"text": "Die Fassade sieht aus wie ein Malbuch.", "topic": "Graffiti"}
+{"text": "Picasso war das nicht, der unsere Mauer verziert hat.", "topic": "Graffiti"}
+{"text": "die ganze stadt ist zugeklebt mit aufklebern", "topic": "Graffiti"}
+{"text": "Am Trafohäuschen prangt jetzt ein riesiges pinkes Monster aus Farbe.", "topic": "Graffiti"}
+{"text": "Jemand hat die Bank mit schwarzem Stift vollgeschrieben.", "topic": "Graffiti"}
+{"text": "Meine Kinder fragen mich, was die Wörter an der Wand heißen.", "topic": "Graffiti"}
+{"text": "S'isch älles vollgschmiert an dr Unterführung", "topic": "Graffiti"}
+{"text": "Do ham's scho wieder d'Wand ogschmiert!", "topic": "Graffiti"}
+{"text": "Am Tunnel in Wuppertal ist jede Wand besprüht.", "topic": "Graffiti"}
+{"text": "Rechte Parolen an der Bushaltestelle, bitte schnell überstreichen.", "topic": "Graffiti"}
+{"text": "Auf dem Stromkasten vor unserem Haus klebt lauter Werbung.", "topic": "Graffiti"}
+{"text": "irgendein depp hat seinen namen an die säule gesprüht", "topic": "Graffiti"}
+{"text": "Von der Mauer grinst mich jeden Morgen eine gesprühte Fratze an.", "topic": "Graffiti"}
+{"text": "An den Pfeilern der Hochbrücke wird ständig neu gesprüht.", "topic": "Graffiti"}
+{"text": "Die Plakate vom Zirkus kleben immer noch überall.", "topic": "Graffiti"}
+{"text": "Kann man den Spruch an der Turnhalle wegmachen?", "topic": "Graffiti"}
+{"text": "Hier übt wohl jemand seine Unterschrift mit der Sprühdose.", "topic": "Graffiti"}
+{"text": "Someone painted ugly letters all over the underpass.", "topic": "Graffiti"}
+{"text": "Auf den Treppenstufen am Bahnhof ist blaue Farbe verschüttet.", "topic": "Graffiti"}
+{"text": "Der Aufzug ist innen komplett mit Edding bekritzelt.", "topic": "Graffiti"}
+{"text": "Die Haltestelle ist von oben bis unten vollgekritzelt.", "topic": "Graffiti"}
+{"text": "Am Brunnen hat jemand mit roter Farbe rumgesaut.", "topic": "Graffiti"}
+{"text": "Ich schäme mich für die Sprüche an unserer Wand", "topic": "Graffiti"}
+{"text": "Unsere Straße ist kein Klebealbum, macht die Aufkleber weg!", "topic": "Graffiti"}
+{"text": "Die Sprayer kommen schneller wieder als der Maler.", "topic": "Graffiti"}
+{"text": "Voll cringe was da einer an die Wand geschmiert hat", "topic": "Graffiti"}
+{"text": "Der Schaukasten der Gemeinde ist mit Lackstift beschmiert.", "topic": "Graffiti"}
+{"text": "An der Litfaßsäule daneben ist Platz, trotzdem kleben Plakate am Baum.", "topic": "Graffiti"}
+{"text": "antisemitischer spruch am friedhof bitte sofort weg", "topic": "Graffiti"}
+{"text": "Neben dem Glascontainer ist die Mauer frisch besprüht.", "topic": "Graffiti"}
+{"text": "Wat soll dat Jeschmier an d'r Wand?", "topic": "Graffiti"}
+{"text": "Watt hamse denn da wieder anjemalt, die janze Mauer is bunt.", "topic": "Graffiti"}
+{"text": "Die Stützmauer am Hang ist voller silberner Buchstaben.", "topic": "Graffiti"}
+{"text": "Lauter abgerissene Plakatreste am Bauzaun und an der Hauswand.", "topic": "Graffiti"}
+{"text": "Unser Vereinsheim wurde von Unbekannten mit grüner Farbe verunstaltet.", "topic": "Graffiti"}
+{"text": "Sehr geehrte Damen und Herren, an der Außenwand der Grundschule wurden über Nacht großflächige Schriftzüge in Schwarz angebracht. Können Sie die Reinigung veranlassen?", "topic": "Graffiti"}
+{"text": "Ich habe das Garagentor letztes Jahr neu gestrichen und heute früh war schon wieder ein riesiger Schriftzug drauf.", "topic": "Graffiti"}
+{"text": "Bei uns im Dorf gab es so etwas nie, jetzt sind Kapelle und Feuerwehrhaus mit Sprühfarbe beschmiert.", "topic": "Graffiti"}
+{"text": "Meine Oma traut sich nicht mehr durch die Unterführung, weil dort so bedrohliche Sprüche an den Wänden stehen.", "topic": "Graffiti"}
+{"text": "jeder pfosten in unserer straße ist mit fußballaufklebern vollgeklebt und keiner kratzt die wieder ab, das sieht einfach schlimm aus", "topic": "Graffiti"}
+{"text": "Kunst ist das nicht, was am Parkhaus in Erfurt an der Wand klebt, eher ein Unfall mit drei Farbdosen.", "topic": "Graffiti"}
+{"text": "Vor dem Spielplatz hat jemand die Trafostation mit obszönen Zeichnungen bemalt, das sollten Kinder wirklich nicht jeden Tag sehen.", "topic": "Graffiti"}
+{"text": "Hey, könnt ihr mal jemanden mit Hochdruckreiniger schicken, die ganze Treppenwand am Fluss ist seit Karneval vollgesprüht.", "topic": "Graffiti"}
+{"text": "Es werden ständig Zettel für Umzüge und Autoankauf an die Laternen geklebt, das sieht furchtbar aus und keiner entfernt sie.", "topic": "Graffiti"}
+{"text": "Auf die Rückwand vom Wartehäuschen wurde ein Hakenkreuz geschmiert, bitte entfernen Sie es so schnell wie möglich.", "topic": "Graffiti"}
+{"text": "Can you please remove the graffiti on the wall next to the station, it is really offensive.", "topic": "Graffiti"}
+{"text": "Hausfassade verunstaltet", "topic": "Graffiti"}
+{"text": "Parolen am Brückenpfeiler", "topic": "Graffiti"}
+{"text": "abgerissene Plakatfetzen", "topic": "Graffiti"}
+{"text": "Unser Haus trägt jetzt unfreiwillig Tattoos in Neongrün.", "topic": "Graffiti"}
+{"text": "Der Wartungskasten an der Ecke wurde mit Herzchen bemalt.", "topic": "Graffiti"}
+{"text": "Kriegt man Sprühlack wieder von Sandstein runter?", "topic": "Graffiti"}
+{"text": "bei den Flaschencontainern geht nix", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altglas passt nicht mehr", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altglas stapelt sich davor", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kleiderbox platzt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altpapier quillt raus", "topic": "Altkleider- und Glascontainer"}
+{"text": "Papiercontainer voll", "topic": "Altkleider- und Glascontainer"}
+{"text": "Glasmülltonne randvoll", "topic": "Altkleider- und Glascontainer"}
+{"text": "Container stinkt nach Bier", "topic": "Altkleider- und Glascontainer"}
+{"text": "Säcke vor dem Altkleidercontainer", "topic": "Altkleider- und Glascontainer"}
+{"text": "Klappe am Altglascontainer klemmt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Weißglas voll", "topic": "Altkleider- und Glascontainer"}
+{"text": "Müll am Glascontainer", "topic": "Altkleider- und Glascontainer"}
+{"text": "Glasiglu läuft über", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altkleidersammlung verdreckt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Leergut neben dem Container", "topic": "Altkleider- und Glascontainer"}
+{"text": "Wohin mit dem Altglas?", "topic": "Altkleider- und Glascontainer"}
+{"text": "bottle bank full", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kartons vor dem Papiercontainer", "topic": "Altkleider- und Glascontainer"}
+{"text": "glascontainer nie leer", "topic": "Altkleider- und Glascontainer"}
+{"text": "Scherben am Altglas", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kleiderspende geht nicht", "topic": "Altkleider- und Glascontainer"}
+{"text": "Pappe neben der Papiertonne", "topic": "Altkleider- und Glascontainer"}
+{"text": "Container endlich leeren", "topic": "Altkleider- und Glascontainer"}
+{"text": "Glas passt nimmer nei", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altkleidercontainer steht offen", "topic": "Altkleider- und Glascontainer"}
+{"text": "Braunglas seit Tagen voll", "topic": "Altkleider- und Glascontainer"}
+{"text": "altglascontainer brennt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Container umgekippt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Klamotten vorm Container verteilt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kein Glascontainer mehr da", "topic": "Altkleider- und Glascontainer"}
+{"text": "Einwurf am Glascontainer verstopft", "topic": "Altkleider- und Glascontainer"}
+{"text": "glass container broken", "topic": "Altkleider- und Glascontainer"}
+{"text": "Papiercontainer geklaut", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altglasinsel verdreckt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Glascontainer ist bumsvoll", "topic": "Altkleider- und Glascontainer"}
+{"text": "Container für Schuhe überfüllt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Containerplatz ist ein Saustall", "topic": "Altkleider- und Glascontainer"}
+{"text": "Ich krieg meine Flaschen nicht mehr in den Container.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Warum wird das Altglas bei uns so selten abgeholt?", "topic": "Altkleider- und Glascontainer"}
+{"text": "Wo kann ich melden, dass der Glascontainer voll ist?", "topic": "Altkleider- und Glascontainer"}
+{"text": "Wann wird der Papiercontainer endlich wieder geleert?", "topic": "Altkleider- und Glascontainer"}
+{"text": "Ich möchte mich über den überfüllten Altkleidercontainer beschweren.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Schaut euch mal an, was alles vor den Containern liegt.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Altkleidercontainer hat keine Klappe mehr", "topic": "Altkleider- und Glascontainer"}
+{"text": "Jemand wühlt die Kleiderspenden durch und lässt alles liegen.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Alle stellen ihre Flaschen einfach vor den Glascontainer.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Glascontainer hat wohl zu viel gefeiert, er spuckt Flaschen.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Die Kleidung hängt schon aus dem Container raus.", "topic": "Altkleider- und Glascontainer"}
+{"text": "bin extra hingelaufen und der glascontainer ist wieder voll", "topic": "Altkleider- und Glascontainer"}
+{"text": "Neben dem Altglascontainer stehen drei Kisten Marmeladengläser.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Da Glascontainer is scho wieda voi!", "topic": "Altkleider- und Glascontainer"}
+{"text": "De Jlascontainer is widder pickepackevoll.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Papiercontainer in Rosenheim ist seit Tagen gestopft voll.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Am Container für Altkleider liegen nasse Säcke am Boden.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Beim Einwerfen hab ich mich am kaputten Glascontainer geschnitten.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Die Container im Dorf gleichen einem Flaschenlager.", "topic": "Altkleider- und Glascontainer"}
+{"text": "An der Glasinsel klebt der Boden und es wimmelt von Wespen.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Ein Loch im Container, die Flaschen fallen wieder raus.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Mein Altglas wohnt jetzt bei mir im Keller, Container voll.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der grüne Container wurde geleert, der braune nicht.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Um den Kleidercontainer herum sieht es aus wie nach einem Flohmarkt.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Leute schmeißen Hausmüll in den Altpapiercontainer.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Deckel vom Papiercontainer geht nicht mehr auf.", "topic": "Altkleider- und Glascontainer"}
+{"text": "überall glasscherben vor den containern am edeka", "topic": "Altkleider- und Glascontainer"}
+{"text": "The clothing bank is overflowing and bags are everywhere.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Man läuft vor den Glascontainern nur noch über Scherben", "topic": "Altkleider- und Glascontainer"}
+{"text": "An den Containern vor der Kirche lagern Leute ihren Karton", "topic": "Altkleider- und Glascontainer"}
+{"text": "Die Altkleiderbox wurde aufgehebelt und die Kleider liegen verstreut.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Bitte stellt noch einen zweiten Glascontainer hin, einer reicht nicht.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kein Mensch leert bei uns den Altkleidercontainer.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Im Container steckt ein Sack fest, nichts geht mehr rein.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Meen Altpapier nehm ick jetzt wieder mit heeme, Container voll.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Schlitz vom Papiercontainer ist mit Pappe zugestopft.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Die Sammelstelle für Glas ist die reinste Müllhalde geworden.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kleidercontainer neben der Bushaltestelle ist komplett verbeult und offen", "topic": "Altkleider- und Glascontainer"}
+{"text": "Um den Altglascontainer stehen Bierkästen, Weinflaschen und ein kaputter Spiegel.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Glascontainer an der Schule müsste dringend geleert werden.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Altpapiercontainer ist so voll dass der Wind alles verteilt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Mir ist der halbe Container entgegengekommen, so voll war der mit Altglas.", "topic": "Altkleider- und Glascontainer"}
+{"text": "D'Altkloidrcontainer isch seit Woche voll bis obe na.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Sehr geehrte Stadtverwaltung, die Altglascontainer am Friedhofsparkplatz wurden seit drei Wochen nicht geleert, inzwischen stehen überall Flaschen auf dem Boden.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Ich wollte alte Jacken spenden, aber die Klappe vom Kleidercontainer hängt schief und lässt sich nicht mehr bewegen.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Nach Weihnachten ist jedes Jahr dasselbe, der Papiercontainer ist voll und die Geschenkkartons stapeln sich bis auf die Straße.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Mein kleiner Sohn wollte Flaschen einwerfen und wäre fast in die Scherben gefallen, die vor dem Glascontainer liegen.", "topic": "Altkleider- und Glascontainer"}
+{"text": "wenn man bei uns glas wegbringen will muss man erstmal drei stationen abfahren weil jeder container voll ist", "topic": "Altkleider- und Glascontainer"}
+{"text": "Am Containerstandort in Göttingen reißen Leute nachts die Kleidersäcke auf und werfen alles auf den Boden, was ihnen nicht gefällt.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Wäre es möglich, den Glascontainer öfter zu leeren? Jeden Montag stehen dort zwanzig Flaschen daneben und die Kinder treten sie um.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Ich habe das Gefühl, unser Papiercontainer ist auf Diät, er nimmt seit Tagen keinen einzigen Karton mehr an.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Rund um die Container riecht es nach altem Wein und Essig, die gehören mal ordentlich mit Wasser abgespritzt.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Beim Glascontainer fehlt unten eine Platte, deshalb rollen die Flaschen bei jedem Einwurf wieder raus auf den Gehweg.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Irgendwer hat Silvester einen Böller in den Altpapiercontainer geworfen, jetzt steht da nur noch ein verkohltes Gerippe.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Neben dem Laternenmast steht ein Glascontainer ohne Deckel, da fliegen die Scherben beim Einwerfen bis auf den Weg.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altglas überall daneben", "topic": "Altkleider- und Glascontainer"}
+{"text": "Grünglas nimmt nichts mehr", "topic": "Altkleider- und Glascontainer"}
+{"text": "Kleidercontainer müffelt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Schloss am Kleidercontainer kaputt", "topic": "Altkleider- und Glascontainer"}
+{"text": "Ich laufe mit zwei Taschen Altglas wieder nach Hause, alles voll.", "topic": "Altkleider- und Glascontainer"}
+{"text": "In den Glascontainer geht kein einziges Gurkenglas mehr rein.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Der Kleidercontainer ist so voll, die Ärmel winken schon raus.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Jemand hat Farbeimer in den Papiercontainer gekippt.", "topic": "Altkleider- und Glascontainer"}
+{"text": "Altes Fahrrad liegt rum", "topic": "Schrottfahrräder"}
+{"text": "verrostetes Rad am Zaun", "topic": "Schrottfahrräder"}
+{"text": "kaputte Räder am Bahnhof", "topic": "Schrottfahrräder"}
+{"text": "Felge, Rahmen, Rost, Fahrrad", "topic": "Schrottfahrräder"}
+{"text": "Fahrradfriedhof", "topic": "Schrottfahrräder"}
+{"text": "Uraltes Damenrad steht hier", "topic": "Schrottfahrräder"}
+{"text": "Fahrradgerippe an Laterne", "topic": "Schrottfahrräder"}
+{"text": "Schrottrad weg bitte", "topic": "Schrottfahrräder"}
+{"text": "Rad seit Monaten angekettet", "topic": "Schrottfahrräder"}
+{"text": "drahtesel verrottet", "topic": "Schrottfahrräder"}
+{"text": "vergessenes Kinderfahrrad", "topic": "Schrottfahrräder"}
+{"text": "Fahrrad im Bach", "topic": "Schrottfahrräder"}
+{"text": "Vergammeltes Mountainbike", "topic": "Schrottfahrräder"}
+{"text": "nur noch Rahmen da", "topic": "Schrottfahrräder"}
+{"text": "Räder rosten vor sich hin", "topic": "Schrottfahrräder"}
+{"text": "old bike dumped here", "topic": "Schrottfahrräder"}
+{"text": "zugewuchertes Fahrrad", "topic": "Schrottfahrräder"}
+{"text": "plattes Hollandrad am Pfosten", "topic": "Schrottfahrräder"}
+{"text": "Fahrradwrack im Hof", "topic": "Schrottfahrräder"}
+{"text": "Verbogenes Fahrrad im Gebüsch", "topic": "Schrottfahrräder"}
+{"text": "lauter alte Radl", "topic": "Schrottfahrräder"}
+{"text": "Radlleich vorm Haus", "topic": "Schrottfahrräder"}
+{"text": "Fahrrad wird nie abgeholt", "topic": "Schrottfahrräder"}
+{"text": "schrottiges Lastenrad", "topic": "Schrottfahrräder"}
+{"text": "Kaputtes Rad am Geländer", "topic": "Schrottfahrräder"}
+{"text": "Fahrradteile angekettet", "topic": "Schrottfahrräder"}
+{"text": "verlassene bikes", "topic": "Schrottfahrräder"}
+{"text": "Verrostete Fahrräder überall", "topic": "Schrottfahrräder"}
+{"text": "Rad komplett ausgeschlachtet", "topic": "Schrottfahrräder"}
+{"text": "einsames Vorderrad am Ständer", "topic": "Schrottfahrräder"}
+{"text": "Altes Klapprad liegt da", "topic": "Schrottfahrräder"}
+{"text": "Fahrradmüll am Bahnhof", "topic": "Schrottfahrräder"}
+{"text": "rostige räder entsorgen", "topic": "Schrottfahrräder"}
+{"text": "E-Bike ohne Akku vergessen", "topic": "Schrottfahrräder"}
+{"text": "Seit dem Sommer steht ein altes Fahrrad vor unserer Haustür.", "topic": "Schrottfahrräder"}
+{"text": "Am Bahnhof stehen lauter Räder, die keiner mehr fährt.", "topic": "Schrottfahrräder"}
+{"text": "Warum räumt niemand die kaputten Fahrräder weg?", "topic": "Schrottfahrräder"}
+{"text": "Wo kann ich ein herrenloses Fahrrad melden?", "topic": "Schrottfahrräder"}
+{"text": "Wann werden die alten Räder am Bahnhof endlich entfernt?", "topic": "Schrottfahrräder"}
+{"text": "Ich möchte mich über die vielen Schrottfahrräder beschweren.", "topic": "Schrottfahrräder"}
+{"text": "Schaut mal, wie viele kaputte Räder vor der Uni stehen.", "topic": "Schrottfahrräder"}
+{"text": "Das Fahrrad ist schon mit dem Zaun verwachsen.", "topic": "Schrottfahrräder"}
+{"text": "Zwei Räder ohne Reifen hängen seit Ewigkeiten am Geländer.", "topic": "Schrottfahrräder"}
+{"text": "Mein Rad findet keinen Platz, weil alles voller Rostlauben steht.", "topic": "Schrottfahrräder"}
+{"text": "Auf dem Fahrrad wächst mittlerweile Moos.", "topic": "Schrottfahrräder"}
+{"text": "da steht ein rad das gehört schon zum inventar", "topic": "Schrottfahrräder"}
+{"text": "Dieses Fahrrad hat bessere Tage gesehen, etwa 1985.", "topic": "Schrottfahrräder"}
+{"text": "Jemand hat sein kaputtes Fahrrad einfach in die Hecke geworfen", "topic": "Schrottfahrräder"}
+{"text": "Das Rad steht so lange da, die Spinnen zahlen schon Miete.", "topic": "Schrottfahrräder"}
+{"text": "Am Straßenschild hängt ein Fahrrad ohne Räder.", "topic": "Schrottfahrräder"}
+{"text": "Do hängt seit am Joar a verrosts Fohrrod.", "topic": "Schrottfahrräder"}
+{"text": "An da Laterne loant a hiniges Radl seit Monaten.", "topic": "Schrottfahrräder"}
+{"text": "Dat ahl Fahrrad steiht do ald ewig eröm.", "topic": "Schrottfahrräder"}
+{"text": "Vor meinem Haus gammelt ein altes Rennrad vor sich hin.", "topic": "Schrottfahrräder"}
+{"text": "Am Fahrradständer der Bibliothek stehen fünf Räder mit plattem Reifen.", "topic": "Schrottfahrräder"}
+{"text": "Das Kinderrad liegt seit dem Herbst neben dem Weg.", "topic": "Schrottfahrräder"}
+{"text": "Von dem Fahrrad ist nur noch das Schloss übrig und der Rahmen.", "topic": "Schrottfahrräder"}
+{"text": "Der Besitzer von diesem Rostrad ist wohl ausgewandert.", "topic": "Schrottfahrräder"}
+{"text": "There are ten rusty bicycles locked to the fence.", "topic": "Schrottfahrräder"}
+{"text": "Das Fahrrad im Fluss guckt mit dem Lenker aus dem Wasser.", "topic": "Schrottfahrräder"}
+{"text": "Bei uns im Hof der Stadtbücherei stapeln sich alte Räder.", "topic": "Schrottfahrräder"}
+{"text": "fahrrad liegt mitten aufm gehweg und gehört niemandem", "topic": "Schrottfahrräder"}
+{"text": "Über das umgefallene Schrottrad bin ich gestern Abend fast gestolpert.", "topic": "Schrottfahrräder"}
+{"text": "Der halbe Fahrradständer ist mit Wracks belegt.", "topic": "Schrottfahrräder"}
+{"text": "Neben dem Container lehnt ein völlig verrostetes Herrenrad.", "topic": "Schrottfahrräder"}
+{"text": "Digga da stehen nur noch Skelette von Fahrrädern", "topic": "Schrottfahrräder"}
+{"text": "Am Bahnhof Freiburg fehlt Platz wegen vergessener Studentenräder.", "topic": "Schrottfahrräder"}
+{"text": "Bitte das kaputte Rad an der Ampel mitnehmen.", "topic": "Schrottfahrräder"}
+{"text": "Meine Kinder reißen sich an dem rostigen Fahrrad die Jacken auf.", "topic": "Schrottfahrräder"}
+{"text": "An der Brücke hängt ein Rad ohne Kette und Lenker.", "topic": "Schrottfahrräder"}
+{"text": "Kaputtes Leihrad liegt seit Wochen am Kanal.", "topic": "Schrottfahrräder"}
+{"text": "Das alte Rad blockiert die ganze Zeit unseren Gehweg.", "topic": "Schrottfahrräder"}
+{"text": "Jeder klaut sich ein Teil und der Rest vom Fahrrad bleibt hängen.", "topic": "Schrottfahrräder"}
+{"text": "Ick kann ditt olle Rostrad vorm Haus nich mehr sehn.", "topic": "Schrottfahrräder"}
+{"text": "Rad ist abgeschlossen aber total hinüber, bitte aufschneiden.", "topic": "Schrottfahrräder"}
+{"text": "Am Baum lehnt ein Fahrrad mit zwei Achtern und ohne Bremsen.", "topic": "Schrottfahrräder"}
+{"text": "Seit meinem Einzug steht hier dasselbe platte Fahrrad.", "topic": "Schrottfahrräder"}
+{"text": "Unter der Treppe am Bahnsteig verstauben drei Fahrräder", "topic": "Schrottfahrräder"}
+{"text": "Guten Tag, am Fahrradständer vor dem Rathaus stehen mehrere Räder, die offensichtlich seit Jahren nicht bewegt wurden. Bitte lassen Sie diese entfernen.", "topic": "Schrottfahrräder"}
+{"text": "Ich suche jeden Morgen einen Stellplatz für mein Rad, aber die Hälfte ist mit rostigen Fahrrädern ohne Kette zugestellt.", "topic": "Schrottfahrräder"}
+{"text": "Ein Fahrrad mit geklautem Vorderrad steht seit Ostern an unserem Gartenzaun und ich weiß nicht, wem es gehört.", "topic": "Schrottfahrräder"}
+{"text": "Nach den Semesterferien bleiben in Marburg immer dutzende Fahrräder stehen, die niemand mehr abholt und die dann vor sich hin rosten.", "topic": "Schrottfahrräder"}
+{"text": "Mein Opa ist mit dem Rollator an dem kaputten Fahrrad hängen geblieben, das seit Wochen quer auf dem Gehweg liegt.", "topic": "Schrottfahrräder"}
+{"text": "wenn ihr noch ersatzteile braucht, bei uns am bahnhof stehen ungefähr dreißig verlassene räder zum ausschlachten rum", "topic": "Schrottfahrräder"}
+{"text": "Wie lange darf ein kaputtes Fahrrad eigentlich auf dem Gehweg stehen, bevor die Stadt es mitnimmt? Unseres feiert bald Jubiläum.", "topic": "Schrottfahrräder"}
+{"text": "S'Fahrrädle am Gländer isch durchgroschtet ond koiner holt's ab, des könnt mr doch oifach mol wegdoa.", "topic": "Schrottfahrräder"}
+{"text": "Hinter der Turnhalle liegt ein Haufen aus alten Fahrrädern, alle ineinander verkeilt, verrostet und ohne Reifen.", "topic": "Schrottfahrräder"}
+{"text": "Es wäre toll, wenn mal jemand die Radruinen vor dem Schwimmbad einsammelt, da passt kein einziges fahrbereites Fahrrad mehr hin.", "topic": "Schrottfahrräder"}
+{"text": "Fahrrad rostet vor sich hin", "topic": "Schrottfahrräder"}
+{"text": "Rostlaube auf zwei Rädern", "topic": "Schrottfahrräder"}
+{"text": "Altes Rad im Gestrüpp", "topic": "Schrottfahrräder"}
+{"text": "Räder ohne Besitzer", "topic": "Schrottfahrräder"}
+{"text": "Rad mit Achter vergessen", "topic": "Schrottfahrräder"}
+{"text": "Fahrradskelett am Parkscheinautomaten", "topic": "Schrottfahrräder"}
+{"text": "rostiger Drahtesel", "topic": "Schrottfahrräder"}
+{"text": "kaputtes Einrad im Graben", "topic": "Schrottfahrräder"}
+{"text": "Dem Fahrrad an unserer Ecke fehlt alles außer dem Rost.", "topic": "Schrottfahrräder"}
+{"text": "Vorm Schwimmbad vergammeln mindestens sieben Räder.", "topic": "Schrottfahrräder"}
+{"text": "Holt doch bitte das platte Kinderrad vom Gehweg.", "topic": "Schrottfahrräder"}
+{"text": "Auf dem Sattel vom alten Rad hat ein Vogel genistet.", "topic": "Schrottfahrräder"}
+{"text": "Schrottauto vor der Tür", "topic": "Schrott-Kfz"}
+{"text": "altes Auto steht rum", "topic": "Schrott-Kfz"}
+{"text": "kaputter Transporter parkt ewig", "topic": "Schrott-Kfz"}
+{"text": "Rostlaube auf vier Rädern", "topic": "Schrott-Kfz"}
+{"text": "abgestellter Wohnwagen", "topic": "Schrott-Kfz"}
+{"text": "Auto ausgebrannt", "topic": "Schrott-Kfz"}
+{"text": "Unfallauto seit Wochen hier", "topic": "Schrott-Kfz"}
+{"text": "Karre ohne TÜV", "topic": "Schrott-Kfz"}
+{"text": "vergammelter Wohnanhänger", "topic": "Schrott-Kfz"}
+{"text": "wrecked car", "topic": "Schrott-Kfz"}
+{"text": "Altes Mofa am Waldweg", "topic": "Schrott-Kfz"}
+{"text": "Schrottkarre muss weg", "topic": "Schrott-Kfz"}
+{"text": "Kleinbus rostet vor sich hin", "topic": "Schrott-Kfz"}
+{"text": "Autoleiche", "topic": "Schrott-Kfz"}
+{"text": "Pkw nicht zugelassen", "topic": "Schrott-Kfz"}
+{"text": "herrenloses Auto", "topic": "Schrott-Kfz"}
+{"text": "Wagen steht seit Weihnachten", "topic": "Schrott-Kfz"}
+{"text": "Auto auf Ziegelsteinen", "topic": "Schrott-Kfz"}
+{"text": "Auto verliert Öl, stillgelegt", "topic": "Schrott-Kfz"}
+{"text": "Lieferwagen ohne Räder", "topic": "Schrott-Kfz"}
+{"text": "Oller Golf vergammelt", "topic": "Schrott-Kfz"}
+{"text": "Wohnmobil verrottet am Straßenrand", "topic": "Schrott-Kfz"}
+{"text": "kiste ohne schilder", "topic": "Schrott-Kfz"}
+{"text": "verlassenes Auto im Wald", "topic": "Schrott-Kfz"}
+{"text": "Alter Anhänger ohne Kennzeichen", "topic": "Schrott-Kfz"}
+{"text": "car without plates", "topic": "Schrott-Kfz"}
+{"text": "Schrottwagen blockiert Parkplatz", "topic": "Schrott-Kfz"}
+{"text": "schrottmoped", "topic": "Schrott-Kfz"}
+{"text": "Auto mit vier Platten", "topic": "Schrott-Kfz"}
+{"text": "Auto schon halb zerlegt", "topic": "Schrott-Kfz"}
+{"text": "da hiniga Opel", "topic": "Schrott-Kfz"}
+{"text": "Auto wächst langsam zu", "topic": "Schrott-Kfz"}
+{"text": "Fahrzeug ohne Zulassung", "topic": "Schrott-Kfz"}
+{"text": "Pannenauto nie abgeholt", "topic": "Schrott-Kfz"}
+{"text": "Bei uns steht ein Auto, das keiner mehr fährt.", "topic": "Schrott-Kfz"}
+{"text": "Das Auto hat keine Nummernschilder und platte Reifen.", "topic": "Schrott-Kfz"}
+{"text": "Warum steht dieses kaputte Auto immer noch da?", "topic": "Schrott-Kfz"}
+{"text": "Wo kann ich ein Auto ohne Kennzeichen melden?", "topic": "Schrott-Kfz"}
+{"text": "Wann wird der alte Transporter endlich abgeschleppt?", "topic": "Schrott-Kfz"}
+{"text": "Ich möchte mich über ein Schrottauto in unserer Straße beschweren.", "topic": "Schrott-Kfz"}
+{"text": "Schaut euch mal an, wie das Auto hier verrottet.", "topic": "Schrott-Kfz"}
+{"text": "In dem Auto wohnen inzwischen wahrscheinlich Mäuse.", "topic": "Schrott-Kfz"}
+{"text": "Der Wagen hat schon einen Pelz aus Moos.", "topic": "Schrott-Kfz"}
+{"text": "Ein kaputter Wohnwagen steht seit dem Frühjahr am Sportplatz.", "topic": "Schrott-Kfz"}
+{"text": "Seit Monaten nimmt ein abgemeldetes Auto uns den Parkplatz weg.", "topic": "Schrott-Kfz"}
+{"text": "auto steht da ohne schilder und mit offener tür", "topic": "Schrott-Kfz"}
+{"text": "Der Kombi vor der Kirche hat keine Räder mehr.", "topic": "Schrott-Kfz"}
+{"text": "Jemand hat seinen alten Motorroller am Kanal entsorgt.", "topic": "Schrott-Kfz"}
+{"text": "Vor unserem Haus parkt ein Museum auf platten Reifen.", "topic": "Schrott-Kfz"}
+{"text": "Der TÜV ist seit drei Jahren abgelaufen und der Wagen rostet.", "topic": "Schrott-Kfz"}
+{"text": "Am Parkplatz steht a Audo ohne Nummernschild, scho ewich.", "topic": "Schrott-Kfz"}
+{"text": "Do stoht en alter Bus ohne Schilder, scho a halbs Johr.", "topic": "Schrott-Kfz"}
+{"text": "Dä Schrottkaar steiht he ald zick Karneval.", "topic": "Schrott-Kfz"}
+{"text": "Vor der Schule steht ein Auto mit zerschlagenen Fenstern.", "topic": "Schrott-Kfz"}
+{"text": "Unter dem alten Lieferwagen bildet sich ein Ölfleck.", "topic": "Schrott-Kfz"}
+{"text": "Der Van ohne Kennzeichen wird langsam zum Taubenschlag.", "topic": "Schrott-Kfz"}
+{"text": "Auf dem Waldparkplatz hat einer sein Auto einfach zurückgelassen.", "topic": "Schrott-Kfz"}
+{"text": "Meine Kinder klettern in das offene Autowrack, das ist gefährlich.", "topic": "Schrott-Kfz"}
+{"text": "Ein ausgebranntes Auto steht seit letzter Woche an der Ecke.", "topic": "Schrott-Kfz"}
+{"text": "kann mal bitte jemand die schrottkarre vor nummer eins abschleppen", "topic": "Schrott-Kfz"}
+{"text": "Der Besitzer vom alten Mercedes ist wohl verschollen.", "topic": "Schrott-Kfz"}
+{"text": "Das Moped ohne Kennzeichen liegt seit Tagen am Radweg.", "topic": "Schrott-Kfz"}
+{"text": "Im Gewerbegebiet sammeln sich alte Autos ohne Schilder.", "topic": "Schrott-Kfz"}
+{"text": "Der Autohändler stellt seine unangemeldeten Autos in unsere Straße.", "topic": "Schrott-Kfz"}
+{"text": "There is an abandoned van parked behind the school.", "topic": "Schrott-Kfz"}
+{"text": "Neben dem Glascontainer gammelt ein altes Wohnmobil.", "topic": "Schrott-Kfz"}
+{"text": "Bruder das Auto fährt nirgendwo mehr hin, holt das ab", "topic": "Schrott-Kfz"}
+{"text": "Im Handschuhfach nisten Vögel, so lange steht der Wagen schon.", "topic": "Schrott-Kfz"}
+{"text": "Am Bahnhof Fulda steht ein Auto mit fehlender Motorhaube.", "topic": "Schrott-Kfz"}
+{"text": "Das Auto unter der Laterne wurde seit Jahren nicht bewegt.", "topic": "Schrott-Kfz"}
+{"text": "An dem abgestellten Auto fehlen beide Nummernschilder und ein Spiegel.", "topic": "Schrott-Kfz"}
+{"text": "Schon wieder hat jemand bei uns ein kaputtes Auto abgestellt.", "topic": "Schrott-Kfz"}
+{"text": "Ick wart schon Monate, dit die Schrottkiste abjeschleppt wird.", "topic": "Schrott-Kfz"}
+{"text": "Der platte Anhänger mit dem Boot verfault am Straßenrand.", "topic": "Schrott-Kfz"}
+{"text": "Ein Quad ohne Schild steht verlassen auf dem Dorfplatz", "topic": "Schrott-Kfz"}
+{"text": "Das Auto ist nur noch Rost, der von Farbe zusammengehalten wird.", "topic": "Schrott-Kfz"}
+{"text": "Wem gehört der zerbeulte Kleinwagen ohne Kennzeichen?", "topic": "Schrott-Kfz"}
+{"text": "Der abgebrannte Roller liegt immer noch neben dem Spielplatz.", "topic": "Schrott-Kfz"}
+{"text": "Sehr geehrte Damen und Herren, in unserer Straße steht seit etwa vier Monaten ein nicht mehr zugelassener Kleinwagen mit platten Reifen.", "topic": "Schrott-Kfz"}
+{"text": "Da hat jemand sein Auto nach einem Unfall einfach stehen lassen, vorne ist alles eingedrückt und die Scheibe fehlt.", "topic": "Schrott-Kfz"}
+{"text": "Am Ortsrand von unserem Dorf rosten zwei Transporter ohne Schilder vor sich hin, und im Regen läuft Öl raus.", "topic": "Schrott-Kfz"}
+{"text": "Ich dachte erst, der Wagen sei Kunst, aber nein, er steht einfach nur seit einem Jahr kaputt am Straßenrand.", "topic": "Schrott-Kfz"}
+{"text": "meine tochter hat sich an der scharfen kante von dem autowrack geschnitten, das seit ewigkeiten neben dem gehweg steht", "topic": "Schrott-Kfz"}
+{"text": "In dem alten Wohnwagen am Festplatz in Celle schläft niemand mehr, das Dach ist eingestürzt und die Tür hängt raus.", "topic": "Schrott-Kfz"}
+{"text": "Auf dem Auto liegt so viel Laub, dass man die Farbe nicht mehr erkennt, Kennzeichen hat es auch keine.", "topic": "Schrott-Kfz"}
+{"text": "Der rote Aufkleber vom Ordnungsamt klebt seit Monaten an dem Schrottauto, passiert ist danach leider überhaupt nichts mehr.", "topic": "Schrott-Kfz"}
+{"text": "Vor der Einfahrt steht ein Motorroller ohne Kennzeichen, der Sitz ist aufgeschlitzt und das Hinterrad fehlt, bitte abholen lassen.", "topic": "Schrott-Kfz"}
+{"text": "Ein Laster mit kaputter Achse steht seit Wochen am Friedhof, der ist nicht zugelassen und keiner kümmert sich darum.", "topic": "Schrott-Kfz"}
+{"text": "Kommt bei Ihnen irgendwann jemand vorbei und schleppt diesen verrosteten Bus ab, oder soll ich Blumen reinpflanzen?", "topic": "Schrott-Kfz"}
+{"text": "Oida, des Auto steht do seit am Joahr ohne Taferl und koana duat wos!", "topic": "Schrott-Kfz"}
+{"text": "Das abgestellte Auto zieht Leute an, die nachts Teile abbauen, seit gestern fehlen auch noch die Türen und Sitze.", "topic": "Schrott-Kfz"}
+{"text": "Abgemeldetes Auto parkt hier", "topic": "Schrott-Kfz"}
+{"text": "Schrottlaster am Ortseingang", "topic": "Schrott-Kfz"}
+{"text": "Vespa ohne Kennzeichen vergessen", "topic": "Schrott-Kfz"}
+{"text": "Auto komplett zugemoost", "topic": "Schrott-Kfz"}
+{"text": "Altauto blockiert Einfahrt", "topic": "Schrott-Kfz"}
+{"text": "verbeulter Fiat, keine Schilder", "topic": "Schrott-Kfz"}
+{"text": "Traktorwrack am Dorfrand", "topic": "Schrott-Kfz"}
+{"text": "Wann holt einer den zerlegten Transporter aus unserer Straße?", "topic": "Schrott-Kfz"}
+{"text": "Der Wagen hat Dornröschenschlaf, Efeu wächst schon über die Türen.", "topic": "Schrott-Kfz"}
+{"text": "Straße unter Wasser", "topic": "Gully verstopft"}
+{"text": "Riesenpfütze vor der Tür", "topic": "Gully verstopft"}
+{"text": "Kanal ist dicht", "topic": "Gully verstopft"}
+{"text": "gully voller laub", "topic": "Gully verstopft"}
+{"text": "Abfluss läuft über", "topic": "Gully verstopft"}
+{"text": "Überschwemmung nach Regen", "topic": "Gully verstopft"}
+{"text": "Unterführung steht unter Wasser", "topic": "Gully verstopft"}
+{"text": "Gullideckel voll Blätter", "topic": "Gully verstopft"}
+{"text": "Der Gully gluckert nur", "topic": "Gully verstopft"}
+{"text": "water won't drain away", "topic": "Gully verstopft"}
+{"text": "Wasser steht auf Straße", "topic": "Gully verstopft"}
+{"text": "See statt Straße", "topic": "Gully verstopft"}
+{"text": "Pfütze geht nie weg", "topic": "Gully verstopft"}
+{"text": "Dole verstopft", "topic": "Gully verstopft"}
+{"text": "Gulli randvoll mit Schlamm", "topic": "Gully verstopft"}
+{"text": "Straßenablauf dicht", "topic": "Gully verstopft"}
+{"text": "knöcheltiefes Wasser am Zebrastreifen", "topic": "Gully verstopft"}
+{"text": "Gully spuckt Wasser", "topic": "Gully verstopft"}
+{"text": "da läuft nix mehr ab", "topic": "Gully verstopft"}
+{"text": "Land unter", "topic": "Gully verstopft"}
+{"text": "Gehweg überflutet", "topic": "Gully verstopft"}
+{"text": "Gulli reinigen bitte", "topic": "Gully verstopft"}
+{"text": "flooded street", "topic": "Gully verstopft"}
+{"text": "Rinne voller Blätter", "topic": "Gully verstopft"}
+{"text": "Gully säuft ab", "topic": "Gully verstopft"}
+{"text": "Nasse Füße, Gulli zu", "topic": "Gully verstopft"}
+{"text": "Einlaufschacht voller Dreck", "topic": "Gully verstopft"}
+{"text": "verschlammter Gully", "topic": "Gully verstopft"}
+{"text": "gulli frisst kein wasser", "topic": "Gully verstopft"}
+{"text": "Gully stinkt, Brühe steht", "topic": "Gully verstopft"}
+{"text": "Bushaltestelle unter Wasser", "topic": "Gully verstopft"}
+{"text": "Laub verstopft Abfluss", "topic": "Gully verstopft"}
+{"text": "Tunnel vollgelaufen", "topic": "Gully verstopft"}
+{"text": "Regenrinne der Straße dicht", "topic": "Gully verstopft"}
+{"text": "Bei Regen steht unsere ganze Straße unter Wasser.", "topic": "Gully verstopft"}
+{"text": "Das Wasser fließt einfach nicht in den Gully.", "topic": "Gully verstopft"}
+{"text": "Warum läuft das Wasser hier nicht mehr ab?", "topic": "Gully verstopft"}
+{"text": "Wo kann ich einen verstopften Gulli melden?", "topic": "Gully verstopft"}
+{"text": "Wann wird der Gully endlich mal sauber gemacht?", "topic": "Gully verstopft"}
+{"text": "Ich möchte mich über den verstopften Abfluss beschweren.", "topic": "Gully verstopft"}
+{"text": "Schaut euch mal an, wie das Wasser auf der Straße steht.", "topic": "Gully verstopft"}
+{"text": "Nach jedem Regen haben wir einen See vor der Haustür.", "topic": "Gully verstopft"}
+{"text": "Die Enten fühlen sich auf unserer Straße schon wohl.", "topic": "Gully verstopft"}
+{"text": "Mit Gummistiefeln komme ich gerade noch über die Kreuzung.", "topic": "Gully verstopft"}
+{"text": "Der Gulli hat sich verschluckt und spuckt alles wieder aus.", "topic": "Gully verstopft"}
+{"text": "Bei uns im Dorf laufen die Gullys ständig über.", "topic": "Gully verstopft"}
+{"text": "Jedes Auto spritzt mich nass, weil das Wasser nicht abläuft.", "topic": "Gully verstopft"}
+{"text": "gully ist komplett zu mit blättern und dreck", "topic": "Gully verstopft"}
+{"text": "Da Gulli is zua und as Wasser steht bis zum Gehsteig.", "topic": "Gully verstopft"}
+{"text": "D'Dole isch zu, s'Wasser lauft uff d'Stroß.", "topic": "Gully verstopft"}
+{"text": "Dä Jully es verstopp un dat Wasser steiht op d'r Stroß.", "topic": "Gully verstopft"}
+{"text": "Der Gulli is dichd, des Wasser leffd ned ab.", "topic": "Gully verstopft"}
+{"text": "Aus dem Kanal blubbert es bei Regen auf die Fahrbahn.", "topic": "Gully verstopft"}
+{"text": "Venedig ist schön, aber unsere Straße muss nicht so aussehen.", "topic": "Gully verstopft"}
+{"text": "In der Unterführung in Hanau steht das Wasser kniehoch.", "topic": "Gully verstopft"}
+{"text": "Der Ablauf vor der Garage ist voller Kies und Schlamm.", "topic": "Gully verstopft"}
+{"text": "Die Kinder kommen nur mit nassen Schuhen zur Schule, Gully dicht.", "topic": "Gully verstopft"}
+{"text": "Im Gully wächst schon Gras, da passt kein Tropfen durch.", "topic": "Gully verstopft"}
+{"text": "Unser Keller läuft voll, weil die Gullys nichts mehr schlucken.", "topic": "Gully verstopft"}
+{"text": "Regen gestern, heute immer noch alles voll Wasser auf der Straße", "topic": "Gully verstopft"}
+{"text": "Vor dem Spielplatz steht nach Regen immer eine riesige Lache.", "topic": "Gully verstopft"}
+{"text": "Every time it rains the drain overflows onto the pavement.", "topic": "Gully verstopft"}
+{"text": "Neben der Ampel ist der Gully mit Laub zugestopft.", "topic": "Gully verstopft"}
+{"text": "Man bräuchte ein Schlauchboot, um zur Bushaltestelle zu kommen.", "topic": "Gully verstopft"}
+{"text": "Aus dem Gully stinkt es und das Wasser steht drin.", "topic": "Gully verstopft"}
+{"text": "Der Straßenablauf gegenüber der Post nimmt kein Wasser auf.", "topic": "Gully verstopft"}
+{"text": "Der Radweg unter der Brücke ist nach Regen ein Schwimmbad.", "topic": "Gully verstopft"}
+{"text": "Alda die Straße is komplett überflutet weil Gully dicht", "topic": "Gully verstopft"}
+{"text": "Ditt Wasser looft hier nich mehr ab, allet steht voll.", "topic": "Gully verstopft"}
+{"text": "Kann jemand den Schlamm aus dem Gulli holen?", "topic": "Gully verstopft"}
+{"text": "Bei Starkregen schießt das Wasser aus dem Schacht nach oben.", "topic": "Gully verstopft"}
+{"text": "Das Wasser sucht sich den Weg in meinen Hof, weil der Gully voll ist.", "topic": "Gully verstopft"}
+{"text": "Der Abfluss am Marktplatz ist mit Eis und Blättern zu.", "topic": "Gully verstopft"}
+{"text": "Die Gullys wurden hier seit Jahren nicht mehr gereinigt.", "topic": "Gully verstopft"}
+{"text": "Pfützen so groß wie ein Fußballfeld, nichts fließt ab", "topic": "Gully verstopft"}
+{"text": "Die Entwässerungsrinne am Bahnhofsplatz ist mit Kippen verstopft.", "topic": "Gully verstopft"}
+{"text": "Das Wasser schwappt über den Bordstein bis zur Ladentür.", "topic": "Gully verstopft"}
+{"text": "Seit dem Gewitter steht die Einfahrt zur Siedlung unter Wasser.", "topic": "Gully verstopft"}
+{"text": "Sehr geehrte Damen und Herren, der Gully vor unserem Haus ist seit dem Herbst mit Laub verstopft und das Regenwasser läuft in die Einfahrt.", "topic": "Gully verstopft"}
+{"text": "Ich musste heute mein Fahrrad durch die Unterführung tragen, weil das Wasser dort nach dem Regen nicht abfließt.", "topic": "Gully verstopft"}
+{"text": "Wenn es stark regnet, verwandelt sich unsere Kreuzung in einen Teich und die Autos fahren im Schritttempo durch.", "topic": "Gully verstopft"}
+{"text": "Meine Mutter traut sich bei Regen nicht mehr raus, weil der ganze Gehweg wegen des verstopften Gullys überschwemmt ist.", "topic": "Gully verstopft"}
+{"text": "Jetzt soll es auch noch frieren, und vor unserer Tür steht das ganze Wasser, weil der Abfluss dicht ist.", "topic": "Gully verstopft"}
+{"text": "da hat wohl jemand beton oder mörtel in den gulli gekippt, jedenfalls geht seitdem überhaupt kein wasser mehr durch", "topic": "Gully verstopft"}
+{"text": "In Passau kennt man Hochwasser, aber dieses hier kommt nur daher, dass zwei Gullys am Straßenrand verstopft sind.", "topic": "Gully verstopft"}
+{"text": "Der Gully am tiefsten Punkt der Straße schafft gar nichts mehr, das Wasser steht dort jetzt schon den dritten Tag.", "topic": "Gully verstopft"}
+{"text": "Bei jedem Schauer kommt aus dem Kanal eine braune Brühe hoch, läuft über die Straße und stinkt fürchterlich.", "topic": "Gully verstopft"}
+{"text": "Liebe Stadt, unser Gully macht Urlaub, seit Wochen schluckt er keinen Tropfen und wir laufen durch Pfützen zur Arbeit.", "topic": "Gully verstopft"}
+{"text": "Gully steht bis oben voll", "topic": "Gully verstopft"}
+{"text": "Wasserstau an der Kreuzung", "topic": "Gully verstopft"}
+{"text": "gullis nie gereinigt", "topic": "Gully verstopft"}
+{"text": "Fahrbahn schwimmt", "topic": "Gully verstopft"}
+{"text": "Gulli total zugesetzt", "topic": "Gully verstopft"}
+{"text": "Wassermassen auf der Fahrbahn", "topic": "Gully verstopft"}
+{"text": "Rinnstein läuft über", "topic": "Gully verstopft"}
+{"text": "Teich vor der Garage", "topic": "Gully verstopft"}
+{"text": "Sinkkasten müsste geleert werden", "topic": "Gully verstopft"}
+{"text": "Ein Wolkenbruch, und schon paddeln wir zur Arbeit, Gully dicht.", "topic": "Gully verstopft"}
+{"text": "Vor der Eisdiele steht das Wasser bis zur Stufe.", "topic": "Gully verstopft"}
+{"text": "Wer pumpt eigentlich die vollgelaufene Unterführung leer?", "topic": "Gully verstopft"}
+{"text": "Ampel macht schlapp", "topic": "Ampel defekt"}
+{"text": "Ampelausfall", "topic": "Ampel defekt"}
+{"text": "rotes Licht fehlt", "topic": "Ampel defekt"}
+{"text": "Ampel komplett tot", "topic": "Ampel defekt"}
+{"text": "Ampeltaste sitzt fest", "topic": "Ampel defekt"}
+{"text": "Kein Piepen an Ampel", "topic": "Ampel defekt"}
+{"text": "grünes männchen leuchtet nicht", "topic": "Ampel defekt"}
+{"text": "Ampel spinnt", "topic": "Ampel defekt"}
+{"text": "Lichtzeichenanlage ohne Funktion", "topic": "Ampel defekt"}
+{"text": "Ampelmast umgefahren", "topic": "Ampel defekt"}
+{"text": "Drücker reagiert nicht", "topic": "Ampel defekt"}
+{"text": "Die Ampel streikt", "topic": "Ampel defekt"}
+{"text": "stoplight not working", "topic": "Ampel defekt"}
+{"text": "Ampelglas zerbrochen", "topic": "Ampel defekt"}
+{"text": "Taster an Ampel abgerissen", "topic": "Ampel defekt"}
+{"text": "Blindenampel stumm", "topic": "Ampel defekt"}
+{"text": "Ampel tut nix", "topic": "Ampel defekt"}
+{"text": "Ampel hat Stromausfall", "topic": "Ampel defekt"}
+{"text": "Ampel dauerhaft orange", "topic": "Ampel defekt"}
+{"text": "Fußgängerampel ohne Licht", "topic": "Ampel defekt"}
+{"text": "Gelblicht ausgefallen", "topic": "Ampel defekt"}
+{"text": "Ampel am Bahnhof hinüber", "topic": "Ampel defekt"}
+{"text": "Ampel im Eimer", "topic": "Ampel defekt"}
+{"text": "ampel geht net", "topic": "Ampel defekt"}
+{"text": "Ampel seit gestern aus", "topic": "Ampel defekt"}
+{"text": "Radampel schwarz", "topic": "Ampel defekt"}
+{"text": "Rot und Grün gleichzeitig", "topic": "Ampel defekt"}
+{"text": "Ampelkabel hängt raus", "topic": "Ampel defekt"}
+{"text": "Bettelampel defekt", "topic": "Ampel defekt"}
+{"text": "Ampelmännchen gestorben", "topic": "Ampel defekt"}
+{"text": "Ampel zeigt gar nichts", "topic": "Ampel defekt"}
+{"text": "Signalton an Ampel weg", "topic": "Ampel defekt"}
+{"text": "Die Ampel vor der Schule leuchtet nicht mehr.", "topic": "Ampel defekt"}
+{"text": "An der Kreuzung ist die Ampel schon wieder ausgefallen.", "topic": "Ampel defekt"}
+{"text": "Warum ist die Ampel seit Tagen aus?", "topic": "Ampel defekt"}
+{"text": "Wo kann ich eine kaputte Ampel melden?", "topic": "Ampel defekt"}
+{"text": "Wann wird die Ampel am Markt endlich repariert?", "topic": "Ampel defekt"}
+{"text": "Ich möchte mich über die ständig defekte Ampel beschweren.", "topic": "Ampel defekt"}
+{"text": "Schaut euch mal an, wie schief die Ampel hängt.", "topic": "Ampel defekt"}
+{"text": "Die Ampel hat heute frei, sie leuchtet nicht.", "topic": "Ampel defekt"}
+{"text": "Das rote Männchen ist verschwunden, nur Grün funktioniert.", "topic": "Ampel defekt"}
+{"text": "Ich drücke und drücke, aber der Ampelknopf macht nichts.", "topic": "Ampel defekt"}
+{"text": "Meine blinde Schwester hört an der Ampel keinen Ton mehr.", "topic": "Ampel defekt"}
+{"text": "die ampel blinkt seit heute morgen nur noch gelb vor sich hin", "topic": "Ampel defekt"}
+{"text": "Der Knopf an der Ampel wurde rausgerissen.", "topic": "Ampel defekt"}
+{"text": "Weil die Ampel aus ist, traut sich keiner über die Straße.", "topic": "Ampel defekt"}
+{"text": "Der Sturm hat die Ampel weggedreht, man sieht sie nicht mehr.", "topic": "Ampel defekt"}
+{"text": "Disco an der Kreuzung, die Ampel flackert in allen Farben.", "topic": "Ampel defekt"}
+{"text": "Ein Laster hat die Ampel gestreift, jetzt baumelt sie.", "topic": "Ampel defekt"}
+{"text": "De Ampel deit et nit mih!", "topic": "Ampel defekt"}
+{"text": "D'Ampel goht ned, do isch älles dunkel.", "topic": "Ampel defekt"}
+{"text": "De Ambl is widder kabudd, bassd fei auf!", "topic": "Ampel defekt"}
+{"text": "D'Ampel bei uns in da Ortsmitt is hi.", "topic": "Ampel defekt"}
+{"text": "Alle Lampen an der Ampel sind erloschen.", "topic": "Ampel defekt"}
+{"text": "In Potsdam am Bahnhof ist gerade die Ampel ausgefallen.", "topic": "Ampel defekt"}
+{"text": "Bei Gelb leuchtet an dieser Ampel gar nichts.", "topic": "Ampel defekt"}
+{"text": "Die Ampel zeigt meinem Auto Rot und Grün auf einmal.", "topic": "Ampel defekt"}
+{"text": "Heute hätte es fast gekracht, die Ampel war aus.", "topic": "Ampel defekt"}
+{"text": "Die kleine Ampel für Fahrräder ist schwarz.", "topic": "Ampel defekt"}
+{"text": "Das Glas vom roten Licht ist eingeschlagen.", "topic": "Ampel defekt"}
+{"text": "Der Vibrationsknopf für Blinde an der Ampel ist kaputt.", "topic": "Ampel defekt"}
+{"text": "Die Fußgängerampel am Kindergarten hat den Geist aufgegeben.", "topic": "Ampel defekt"}
+{"text": "the pedestrian light has been dark since yesterday", "topic": "Ampel defekt"}
+{"text": "Auf der einen Seite geht die Ampel, gegenüber nicht.", "topic": "Ampel defekt"}
+{"text": "An der Baumarktkreuzung blinkt alles, keiner weiß wer fahren darf.", "topic": "Ampel defekt"}
+{"text": "Die Ampel leuchtet so schwach, dass man nichts erkennt.", "topic": "Ampel defekt"}
+{"text": "Ampel am Zebrastreifen macht keinen Mucks mehr.", "topic": "Ampel defekt"}
+{"text": "Die Abdeckung vom Ampelkasten fehlt und man sieht Drähte.", "topic": "Ampel defekt"}
+{"text": "Bro die Ampel ist komplett tot was geht ab", "topic": "Ampel defekt"}
+{"text": "Ditt Ampelmännchen hat sich verabschiedet, keen Licht mehr da.", "topic": "Ampel defekt"}
+{"text": "Die Ampel wackelt bei Wind wie ein Lampion.", "topic": "Ampel defekt"}
+{"text": "Unsere Ampel macht Winterschlaf, bitte aufwecken und reparieren.", "topic": "Ampel defekt"}
+{"text": "Der Taster für Fußgänger hängt nur noch an einem Kabel.", "topic": "Ampel defekt"}
+{"text": "Seit dem Gewitter geht an der Ampel gar nichts mehr.", "topic": "Ampel defekt"}
+{"text": "Neben dem Glascontainer steht eine Ampel ohne Licht.", "topic": "Ampel defekt"}
+{"text": "Die Ampel hört nachts nicht auf zu piepen, obwohl keiner drückt.", "topic": "Ampel defekt"}
+{"text": "Sehr geehrte Damen und Herren, die Fußgängerampel an der Grundschule ist seit Montag komplett ausgefallen und die Kinder müssen ohne Hilfe über die Straße.", "topic": "Ampel defekt"}
+{"text": "Ich bin sehbehindert und auf das Klacken der Ampel angewiesen, seit letzter Woche kommt dort aber überhaupt kein Ton mehr.", "topic": "Ampel defekt"}
+{"text": "An unserer Kreuzung regelt gerade der Zufall den Verkehr, denn die Ampel hat sich heute Mittag verabschiedet.", "topic": "Ampel defekt"}
+{"text": "Die untere Lampe an der Ampel ist durchgebrannt, deshalb weiß man als Autofahrer nie, ob schon Grün ist oder nicht.", "topic": "Ampel defekt"}
+{"text": "Nach dem Unfall gestern steht der Ampelmast schräg und die Lichter zeigen in den Himmel statt auf die Straße.", "topic": "Ampel defekt"}
+{"text": "ich steh hier seit zehn minuten weil der knopf an der ampel kaputt ist und deshalb nie grün wird", "topic": "Ampel defekt"}
+{"text": "Das grüne Licht für Fußgänger ist ausgefallen, meine Oma wartet immer, bis andere loslaufen, und geht dann einfach mit.", "topic": "Ampel defekt"}
+{"text": "Bei uns im Dorf gibt es genau eine Ampel, und ausgerechnet die ist seit einer Woche kaputt.", "topic": "Ampel defekt"}
+{"text": "Bitte schickt einen Techniker, an der Ampel vor dem Krankenhaus blinken alle Seiten gelb und es wird wild gehupt.", "topic": "Ampel defekt"}
+{"text": "Die Ampel am Theater in Kiel geht ständig aus und wieder an, vermutlich ist da irgendein Kabel locker.", "topic": "Ampel defekt"}
+{"text": "Der Pfeil für Linksabbieger leuchtet nicht mehr, also bleiben alle stehen und hinten hupen die Leute.", "topic": "Ampel defekt"}
+{"text": "Das Ampellicht ist von innen beschlagen und so trüb, dass man bei Sonne nicht sieht, welche Farbe gerade dran ist.", "topic": "Ampel defekt"}
+{"text": "Rotlicht durchgebrannt", "topic": "Ampel defekt"}
+{"text": "Ampeldrücker eingeschlagen", "topic": "Ampel defekt"}
+{"text": "Die Ampel piept nicht", "topic": "Ampel defekt"}
+{"text": "Ampel ohne Strom", "topic": "Ampel defekt"}
+{"text": "Lichtsignal erloschen", "topic": "Ampel defekt"}
+{"text": "unsere ampel hat aufgegeben", "topic": "Ampel defekt"}
+{"text": "grüne Lampe durchgebrannt", "topic": "Ampel defekt"}
+{"text": "Seit Dienstag zeigt die Ampel weder Rot noch Grün.", "topic": "Ampel defekt"}
+{"text": "Polizist regelt Verkehr, weil die Ampel ausgefallen ist.", "topic": "Ampel defekt"}
+{"text": "Der Kasten zum Drücken an der Ampel ist zertreten.", "topic": "Ampel defekt"}
+{"text": "Keine Farbe, kein Ton, die Ampel ist einfach tot.", "topic": "Ampel defekt"}
+{"text": "ampel zu kurz grün", "topic": "Ampelschaltung"}
+{"text": "Warte ewig an Ampel", "topic": "Ampelschaltung"}
+{"text": "Rote Welle", "topic": "Ampelschaltung"}
+{"text": "Ampeln schlecht abgestimmt", "topic": "Ampelschaltung"}
+{"text": "Ampel schaltet viel zu schnell", "topic": "Ampelschaltung"}
+{"text": "Dauerrot für Fußgänger", "topic": "Ampelschaltung"}
+{"text": "endlos rot", "topic": "Ampelschaltung"}
+{"text": "Grün nur zwei Sekunden", "topic": "Ampelschaltung"}
+{"text": "ampelphasen miserabel", "topic": "Ampelschaltung"}
+{"text": "Bitte grüne Welle", "topic": "Ampelschaltung"}
+{"text": "Fußgänger warten zu lange", "topic": "Ampelschaltung"}
+{"text": "red light too long", "topic": "Ampelschaltung"}
+{"text": "Immer Rot, nie Grün", "topic": "Ampelschaltung"}
+{"text": "Ampel nachts unnötig", "topic": "Ampelschaltung"}
+{"text": "Radfahrer kriegen kaum Grün", "topic": "Ampelschaltung"}
+{"text": "Ampeltakt ändern bitte", "topic": "Ampelschaltung"}
+{"text": "Grün reicht nicht", "topic": "Ampelschaltung"}
+{"text": "Ampel falsch programmiert", "topic": "Ampelschaltung"}
+{"text": "Linksabbieger zu kurz Grün", "topic": "Ampelschaltung"}
+{"text": "Ampel hasst Fußgänger", "topic": "Ampelschaltung"}
+{"text": "Ampelphase verlängern", "topic": "Ampelschaltung"}
+{"text": "Ampel schaltet zu früh um", "topic": "Ampelschaltung"}
+{"text": "Oma schafft Grün nicht", "topic": "Ampelschaltung"}
+{"text": "Wartezeit an Ampel", "topic": "Ampelschaltung"}
+{"text": "ampel schläft bei rot ein", "topic": "Ampelschaltung"}
+{"text": "Ampel braucht drei Minuten", "topic": "Ampelschaltung"}
+{"text": "Zwei Autos pro Grünphase", "topic": "Ampelschaltung"}
+{"text": "Ampelschaltung ist Mist", "topic": "Ampelschaltung"}
+{"text": "kaum grün schon rot", "topic": "Ampelschaltung"}
+{"text": "Ampeln nicht synchron", "topic": "Ampelschaltung"}
+{"text": "Rotphase nervt", "topic": "Ampelschaltung"}
+{"text": "Ampel dauert mir zulang", "topic": "Ampelschaltung"}
+{"text": "Geduldsprobe Ampel", "topic": "Ampelschaltung"}
+{"text": "Bei Grün kommt man nur bis zur Mitte der Straße.", "topic": "Ampelschaltung"}
+{"text": "Ich warte jeden Morgen gefühlt eine Stunde an der Ampel.", "topic": "Ampelschaltung"}
+{"text": "Warum ist die Ampel für Fußgänger so kurz grün?", "topic": "Ampelschaltung"}
+{"text": "Wo kann ich mich über die Ampelschaltung beschweren?", "topic": "Ampelschaltung"}
+{"text": "Wann wird die Ampel am Bahnhof endlich besser eingestellt?", "topic": "Ampelschaltung"}
+{"text": "Ich möchte mich über die langen Rotzeiten beschweren.", "topic": "Ampelschaltung"}
+{"text": "Schaut mal, wie lange man hier an der Ampel steht.", "topic": "Ampelschaltung"}
+{"text": "An der Ampel kann man in Ruhe ein Buch lesen.", "topic": "Ampelschaltung"}
+{"text": "Bis es grün wird, ist mein Eis geschmolzen.", "topic": "Ampelschaltung"}
+{"text": "Meine Oma schafft es nie bei Grün über die Straße.", "topic": "Ampelschaltung"}
+{"text": "Man rennt los und nach drei Schritten ist wieder rot.", "topic": "Ampelschaltung"}
+{"text": "Kaum fährt man los, steht man an der nächsten roten Ampel.", "topic": "Ampelschaltung"}
+{"text": "die ampel ist nachts um drei rot obwohl niemand kommt", "topic": "Ampelschaltung"}
+{"text": "Für diese Grünphase muss man Olympiasprinter sein.", "topic": "Ampelschaltung"}
+{"text": "Kinder stehen auf der Mittelinsel fest, weil es sofort rot wird.", "topic": "Ampelschaltung"}
+{"text": "Hier hat die rote Ampel mehr Ausdauer als ich.", "topic": "Ampelschaltung"}
+{"text": "Die Ampeln in Mannheim sind überhaupt nicht aufeinander abgestimmt.", "topic": "Ampelschaltung"}
+{"text": "Es kommen nur drei Autos rüber, dann ist wieder Rot.", "topic": "Ampelschaltung"}
+{"text": "Do stehsch dr d'Fiaß in Bauch an dera Ampel.", "topic": "Ampelschaltung"}
+{"text": "Bis de Ampel jrön weed, bess do alt un jrau.", "topic": "Ampelschaltung"}
+{"text": "Bis dass do greana wird, is Weihnachten.", "topic": "Ampelschaltung"}
+{"text": "An dera Ambl steht mer sich die Baa in Bauch.", "topic": "Ampelschaltung"}
+{"text": "Zu Fuß muss man hier zweimal warten, um einmal rüberzukommen.", "topic": "Ampelschaltung"}
+{"text": "Nie ist grün, wenn der Bus kommt, immer verpasse ich ihn.", "topic": "Ampelschaltung"}
+{"text": "Der Rückstau reicht wegen der kurzen Grünphase bis zum Kreisel.", "topic": "Ampelschaltung"}
+{"text": "Fahrradfahrer müssen an jeder Ampel extra lange stehen.", "topic": "Ampelschaltung"}
+{"text": "Wenn man drückt, passiert zwei Minuten lang gar nichts, dann Grün.", "topic": "Ampelschaltung"}
+{"text": "The green light is way too short for elderly people.", "topic": "Ampelschaltung"}
+{"text": "Könnt ihr die Ampel bitte etwas länger grün lassen?", "topic": "Ampelschaltung"}
+{"text": "Autos haben ewig Grün und wir Fußgänger frieren am Rand.", "topic": "Ampelschaltung"}
+{"text": "Die Ampel springt schon um, da bin ich noch mittendrauf.", "topic": "Ampelschaltung"}
+{"text": "Abbieger und Fußgänger haben gleichzeitig grün, das ist richtig gefährlich.", "topic": "Ampelschaltung"}
+{"text": "Mit Kinderwagen komme ich in einer Grünphase nicht rüber.", "topic": "Ampelschaltung"}
+{"text": "Ich hab Rot, die Autos haben Rot, alle haben Rot", "topic": "Ampelschaltung"}
+{"text": "Digga ich werd alt an dieser Ampel", "topic": "Ampelschaltung"}
+{"text": "Nachts könnte man die Ampel doch einfach ausschalten.", "topic": "Ampelschaltung"}
+{"text": "Vor dem Altenheim ist die Ampel viel zu schnell wieder rot.", "topic": "Ampelschaltung"}
+{"text": "Die Ampel an der Post lässt immer nur zwei Autos durch.", "topic": "Ampelschaltung"}
+{"text": "Ick steh mir hier die Beene in Bauch, imma rot.", "topic": "Ampelschaltung"}
+{"text": "Seit der Umstellung der Ampel ist jeden Morgen Stau.", "topic": "Ampelschaltung"}
+{"text": "Ampelzeit reicht für Rollstuhlfahrer hinten und vorne nicht.", "topic": "Ampelschaltung"}
+{"text": "Eine Ampel nach der anderen wird rot, wenn ich komme.", "topic": "Ampelschaltung"}
+{"text": "Muss die Ampel sonntags wirklich so lange rot sein?", "topic": "Ampelschaltung"}
+{"text": "Die Nebenstraße kriegt ewig Grün, obwohl da kein Mensch fährt.", "topic": "Ampelschaltung"}
+{"text": "Der Linksabbiegerpfeil ist so kurz, da kommt genau einer durch.", "topic": "Ampelschaltung"}
+{"text": "Sehr geehrte Damen und Herren, die Grünphase für Fußgänger an der Hauptstraße ist so kurz, dass ältere Menschen es nicht auf die andere Seite schaffen.", "topic": "Ampelschaltung"}
+{"text": "Ich habe mit der Uhr gestoppt, man steht als Fußgänger fast zwei Minuten und hat danach sechs Sekunden Grün.", "topic": "Ampelschaltung"}
+{"text": "Auf dem Ring erwischt man jede einzelne Ampel bei Rot, selbst wenn man sich genau an fünfzig hält.", "topic": "Ampelschaltung"}
+{"text": "Meine Mutter geht am Stock und hat jedes Mal Panik, weil die Ampel umschaltet, wenn sie gerade erst losgegangen ist.", "topic": "Ampelschaltung"}
+{"text": "wer hat sich diese ampelschaltung ausgedacht, ich stehe jeden tag drei runden an derselben kreuzung und komme nicht weiter", "topic": "Ampelschaltung"}
+{"text": "An der Ampel vor dem Freibad könnte man eigentlich einen Kiosk aufmachen, so lange stehen die Leute dort bei Rot.", "topic": "Ampelschaltung"}
+{"text": "Radfahrer bekommen in Münster überall Vorrang, nur an dieser Kreuzung warten wir viermal so lange auf Grün wie die Autos.", "topic": "Ampelschaltung"}
+{"text": "Die Rechtsabbieger bekommen genau dann Grün, wenn auch die Schulkinder loslaufen, das muss man dringend zeitlich trennen.", "topic": "Ampelschaltung"}
+{"text": "Mit dem Rollator brauche ich zwei Grünphasen für eine Straße und stehe dazwischen mitten im Verkehr, das macht mir Angst.", "topic": "Ampelschaltung"}
+{"text": "Zum Glück habe ich immer Strickzeug dabei, denn an dieser Ampel wartet man länger als beim Zahnarzt.", "topic": "Ampelschaltung"}
+{"text": "Rot dauert ewig", "topic": "Ampelschaltung"}
+{"text": "Grün zu knapp", "topic": "Ampelschaltung"}
+{"text": "schaltet zu schnell um", "topic": "Ampelschaltung"}
+{"text": "Ampelzeiten anpassen", "topic": "Ampelschaltung"}
+{"text": "Ewig warten bei Rot", "topic": "Ampelschaltung"}
+{"text": "Grün viel zu selten", "topic": "Ampelschaltung"}
+{"text": "Ampel taktet falsch", "topic": "Ampelschaltung"}
+{"text": "Schildkrötenampel", "topic": "Ampelschaltung"}
+{"text": "Blitzgrün für Fußgänger", "topic": "Ampelschaltung"}
+{"text": "Ampelabstimmung eine Katastrophe", "topic": "Ampelschaltung"}
+{"text": "Sobald der Bus abbiegen will, springt die Ampel auf Rot.", "topic": "Ampelschaltung"}
+{"text": "Wer sich hier an Rot hält, verpasst garantiert die Bahn.", "topic": "Ampelschaltung"}
+{"text": "Loch in der Straße", "topic": "Defekte Oberfläche"}
+{"text": "Gehweg ist uneben", "topic": "Defekte Oberfläche"}
+{"text": "riesiges Schlagloch", "topic": "Defekte Oberfläche"}
+{"text": "Bodenplatte wackelt", "topic": "Defekte Oberfläche"}
+{"text": "Asphalt bricht auf", "topic": "Defekte Oberfläche"}
+{"text": "Radweg total holprig", "topic": "Defekte Oberfläche"}
+{"text": "Stolperfalle auf dem Gehweg", "topic": "Defekte Oberfläche"}
+{"text": "lose Pflastersteine", "topic": "Defekte Oberfläche"}
+{"text": "Mondlandschaft", "topic": "Defekte Oberfläche"}
+{"text": "Buckelpiste", "topic": "Defekte Oberfläche"}
+{"text": "Kante auf dem Radweg", "topic": "Defekte Oberfläche"}
+{"text": "Wurzeln heben Gehweg an", "topic": "Defekte Oberfläche"}
+{"text": "hole in the road", "topic": "Defekte Oberfläche"}
+{"text": "Kopfsteinpflaster gelockert", "topic": "Defekte Oberfläche"}
+{"text": "Gehwegplatte gebrochen", "topic": "Defekte Oberfläche"}
+{"text": "Straße löst sich auf", "topic": "Defekte Oberfläche"}
+{"text": "Teer bröselt", "topic": "Defekte Oberfläche"}
+{"text": "Straße wie Schweizer Käse", "topic": "Defekte Oberfläche"}
+{"text": "Bürgersteig hat Löcher", "topic": "Defekte Oberfläche"}
+{"text": "Stufe abgebrochen", "topic": "Defekte Oberfläche"}
+{"text": "Huckel im Radweg", "topic": "Defekte Oberfläche"}
+{"text": "Schotterpiste statt Straße", "topic": "Defekte Oberfläche"}
+{"text": "Treppe bröckelt", "topic": "Defekte Oberfläche"}
+{"text": "Krater vor der Einfahrt", "topic": "Defekte Oberfläche"}
+{"text": "Fahrbahndecke hin", "topic": "Defekte Oberfläche"}
+{"text": "Gehsteig hebt sich", "topic": "Defekte Oberfläche"}
+{"text": "Oa Schlagloch nebam andern", "topic": "Defekte Oberfläche"}
+{"text": "Steinplatte steht hoch", "topic": "Defekte Oberfläche"}
+{"text": "Straßenbelag im Eimer", "topic": "Defekte Oberfläche"}
+{"text": "Gullydeckel liegt lose", "topic": "Defekte Oberfläche"}
+{"text": "Vor meiner Haustür ist ein tiefes Loch in der Straße.", "topic": "Defekte Oberfläche"}
+{"text": "Der Gehweg ist so kaputt, dass ich fast hingefallen bin.", "topic": "Defekte Oberfläche"}
+{"text": "Warum repariert niemand die Schlaglöcher bei uns?", "topic": "Defekte Oberfläche"}
+{"text": "Wo kann ich ein Schlagloch melden?", "topic": "Defekte Oberfläche"}
+{"text": "Wann wird unsere Straße endlich neu geteert?", "topic": "Defekte Oberfläche"}
+{"text": "Ich möchte mich über den schlechten Zustand der Straße beschweren.", "topic": "Defekte Oberfläche"}
+{"text": "Schaut euch mal an, wie der Radweg aussieht, nur Risse.", "topic": "Defekte Oberfläche"}
+{"text": "Unsere Straße sieht aus wie die Oberfläche vom Mond.", "topic": "Defekte Oberfläche"}
+{"text": "Auf dieser Straße wird aus Milch von allein Butter.", "topic": "Defekte Oberfläche"}
+{"text": "Mein Fahrradreifen ist wegen dem Loch im Radweg geplatzt.", "topic": "Defekte Oberfläche"}
+{"text": "Meine Oma ist über eine lose Gehwegplatte gestolpert.", "topic": "Defekte Oberfläche"}
+{"text": "straße hat mehr löcher als teer", "topic": "Defekte Oberfläche"}
+{"text": "Die Baumwurzel drückt den ganzen Radweg nach oben.", "topic": "Defekte Oberfläche"}
+{"text": "Auf diesen krummen Gehwegplatten kippt mir fast der Rollator um.", "topic": "Defekte Oberfläche"}
+{"text": "Der Asphalt vor der Schule ist aufgeplatzt.", "topic": "Defekte Oberfläche"}
+{"text": "In dem Schlagloch kann man bald Karpfen züchten.", "topic": "Defekte Oberfläche"}
+{"text": "Mein Auto braucht neue Stoßdämpfer wegen dieser Straße.", "topic": "Defekte Oberfläche"}
+{"text": "Die Treppe zum Bahnsteig hat abgebrochene Stufen.", "topic": "Defekte Oberfläche"}
+{"text": "De Stroß besteiht nur noch us Löcher.", "topic": "Defekte Oberfläche"}
+{"text": "Do haut's di ja vom Radl bei dene Löcher!", "topic": "Defekte Oberfläche"}
+{"text": "Unser Sträßle isch bloß no a Flickateppich.", "topic": "Defekte Oberfläche"}
+{"text": "Bei uns im Dorf ist die Hauptstraße nur noch Flickwerk.", "topic": "Defekte Oberfläche"}
+{"text": "Vor dem Spielplatz ist ein großes Loch im Gehweg.", "topic": "Defekte Oberfläche"}
+{"text": "Der Kanaldeckel ist abgesackt, bei jedem Auto scheppert es.", "topic": "Defekte Oberfläche"}
+{"text": "Am Marktplatz in Görlitz fehlen etliche Pflastersteine.", "topic": "Defekte Oberfläche"}
+{"text": "Mein Kind ist mit dem Roller am Riss im Boden hängen geblieben.", "topic": "Defekte Oberfläche"}
+{"text": "My wheel broke because of a huge pothole.", "topic": "Defekte Oberfläche"}
+{"text": "Der Radweg ist so wellig, dass mir das Handy rausfliegt.", "topic": "Defekte Oberfläche"}
+{"text": "Jedes Mal klappert mein Gebiss auf dieser Straße.", "topic": "Defekte Oberfläche"}
+{"text": "Neben der Ampel ist der Bordstein weggebrochen.", "topic": "Defekte Oberfläche"}
+{"text": "Die Bodenplatten in der Fußgängerzone kippeln bei jedem Schritt.", "topic": "Defekte Oberfläche"}
+{"text": "Ein Gullydeckel fehlt, da ist nur noch ein offenes Loch.", "topic": "Defekte Oberfläche"}
+{"text": "Mit Stöckelschuhen bleibt man in den Fugen stecken, so kaputt ist das Pflaster.", "topic": "Defekte Oberfläche"}
+{"text": "Hier braucht man eher einen Traktor als ein Auto, lauter Löcher.", "topic": "Defekte Oberfläche"}
+{"text": "Fahrradfahren macht hier keinen Spaß, alles voller Buckel und Risse", "topic": "Defekte Oberfläche"}
+{"text": "Jo Leute die Straße ist komplett zerbröselt", "topic": "Defekte Oberfläche"}
+{"text": "Ick bin jestern üba so ne lose Platte jeflogen.", "topic": "Defekte Oberfläche"}
+{"text": "Der Frost hat die ganze Fahrbahn aufgesprengt.", "topic": "Defekte Oberfläche"}
+{"text": "Der Weg zum Friedhof ist voller tiefer Rillen.", "topic": "Defekte Oberfläche"}
+{"text": "Beim Joggen bin ich auf dem kaputten Gehweg umgeknickt.", "topic": "Defekte Oberfläche"}
+{"text": "Neben dem Container ist die Straße abgesackt.", "topic": "Defekte Oberfläche"}
+{"text": "Der Lkw hat unseren Bürgersteig zertrümmert.", "topic": "Defekte Oberfläche"}
+{"text": "Die Brücke hat lose Bretter, man tritt fast durch.", "topic": "Defekte Oberfläche"}
+{"text": "Auf dem Fußweg stehen die Platten hoch wie kleine Rampen.", "topic": "Defekte Oberfläche"}
+{"text": "Meine Felge ist verbogen, danke an das Schlagloch vor der Tankstelle", "topic": "Defekte Oberfläche"}
+{"text": "Sehr geehrte Damen und Herren, in der Fahrbahn vor unserem Haus hat sich ein tiefes Loch gebildet, das täglich größer wird.", "topic": "Defekte Oberfläche"}
+{"text": "Ich sitze im Rollstuhl und komme auf diesem Gehweg nicht weiter, weil die Platten durch Wurzeln völlig verschoben sind.", "topic": "Defekte Oberfläche"}
+{"text": "Wer morgens noch müde ist, wird auf unserer Straße garantiert wach, so sehr rüttelt es einen durch alle Schlaglöcher.", "topic": "Defekte Oberfläche"}
+{"text": "Am Radweg zwischen den beiden Dörfern ist der Asphalt so aufgerissen, dass ich gestern beinahe über den Lenker geflogen bin.", "topic": "Defekte Oberfläche"}
+{"text": "Mein Mann hat sich letzte Woche den Knöchel gebrochen, weil vor dem Rathaus eine Gehwegplatte lose war.", "topic": "Defekte Oberfläche"}
+{"text": "der gehweg vor der bäckerei ist an einer stelle eingesunken und meine kleine tochter fällt da jedes mal hin", "topic": "Defekte Oberfläche"}
+{"text": "Zwischen Altstadt und Bahnhof in Lübeck ist das Pflaster so locker, dass ich meinen Koffer lieber getragen habe.", "topic": "Defekte Oberfläche"}
+{"text": "Wenn ein Laster über das Schlagloch vor unserem Schlafzimmer donnert, wackeln bei uns im Schrank die Gläser.", "topic": "Defekte Oberfläche"}
+{"text": "Auf dem Zebrastreifen klafft ein richtiges Loch im Boden, da ist heute früh ein Kind mit dem Roller gestürzt.", "topic": "Defekte Oberfläche"}
+{"text": "Der Deckel vom Schacht liegt nicht mehr richtig drin, wenn man drauftritt, kippt er zur Seite weg.", "topic": "Defekte Oberfläche"}
+{"text": "Unser Bürgersteig besteht aus Erde, Resten von Teer und Hoffnung, mit dem Kinderwagen ist das ein echtes Abenteuer.", "topic": "Defekte Oberfläche"}
+{"text": "Schlaglochparade", "topic": "Defekte Oberfläche"}
+{"text": "Gehweg eingebrochen", "topic": "Defekte Oberfläche"}
+{"text": "holperige Strasse", "topic": "Defekte Oberfläche"}
+{"text": "Asphalt voller Krater", "topic": "Defekte Oberfläche"}
+{"text": "Teerdecke aufgeplatzt", "topic": "Defekte Oberfläche"}
+{"text": "Platten wackeln beim Drübergehen", "topic": "Defekte Oberfläche"}
+{"text": "Fußweg wellig wie Meer", "topic": "Defekte Oberfläche"}
+{"text": "In unserer Gasse fehlen schon ganze Reihen vom Pflaster.", "topic": "Defekte Oberfläche"}
+{"text": "Das Loch vor der Garage hat inzwischen einen Namen.", "topic": "Defekte Oberfläche"}
+{"text": "Wer hier Fahrrad fährt, braucht gute Bandscheiben, so holprig ist das.", "topic": "Defekte Oberfläche"}
+{"text": "Achsbruchgefahr, die Zufahrt zum Sportplatz besteht aus Löchern.", "topic": "Defekte Oberfläche"}
+{"text": "Zebrastreifen kaum zu sehen", "topic": "Straßenmarkierung"}
+{"text": "Linien sind weg", "topic": "Straßenmarkierung"}
+{"text": "Mittelstreifen abgefahren", "topic": "Straßenmarkierung"}
+{"text": "Markierung verblasst", "topic": "Straßenmarkierung"}
+{"text": "weiße Striche fehlen", "topic": "Straßenmarkierung"}
+{"text": "Zebra ohne Streifen", "topic": "Straßenmarkierung"}
+{"text": "Haltelinie verschwunden", "topic": "Straßenmarkierung"}
+{"text": "Parkplatzlinien nicht erkennbar", "topic": "Straßenmarkierung"}
+{"text": "Radstreifen unsichtbar", "topic": "Straßenmarkierung"}
+{"text": "Pfeile auf Straße abgenutzt", "topic": "Straßenmarkierung"}
+{"text": "Fahrbahnmarkierung abgeblättert", "topic": "Straßenmarkierung"}
+{"text": "zebrastreifen neu malen", "topic": "Straßenmarkierung"}
+{"text": "Straße braucht neue Linien", "topic": "Straßenmarkierung"}
+{"text": "faded crosswalk", "topic": "Straßenmarkierung"}
+{"text": "Sperrfläche nicht mehr sichtbar", "topic": "Straßenmarkierung"}
+{"text": "Kein Mittelstrich mehr", "topic": "Straßenmarkierung"}
+{"text": "Falsche Pfeile aufgemalt", "topic": "Straßenmarkierung"}
+{"text": "Bodenmarkierung fast weg", "topic": "Straßenmarkierung"}
+{"text": "Tempo 30 am Boden verblasst", "topic": "Straßenmarkierung"}
+{"text": "Zwei verschiedene Linien, verwirrend", "topic": "Straßenmarkierung"}
+{"text": "Striche nachziehen bitte", "topic": "Straßenmarkierung"}
+{"text": "Behindertenparkplatz Symbol verwischt", "topic": "Straßenmarkierung"}
+{"text": "gelbe Linien noch da", "topic": "Straßenmarkierung"}
+{"text": "Radweg nicht mehr markiert", "topic": "Straßenmarkierung"}
+{"text": "Zebrastreifen abgerieben", "topic": "Straßenmarkierung"}
+{"text": "Weiße Farbe ist ab", "topic": "Straßenmarkierung"}
+{"text": "Fußgängerüberweg nicht erkennbar", "topic": "Straßenmarkierung"}
+{"text": "Markierung fehlt komplett", "topic": "Straßenmarkierung"}
+{"text": "Linien krumm gemalt", "topic": "Straßenmarkierung"}
+{"text": "Zickzacklinie weg", "topic": "Straßenmarkierung"}
+{"text": "Parkstreifen neu markieren", "topic": "Straßenmarkierung"}
+{"text": "da san koane Streifen mehr", "topic": "Straßenmarkierung"}
+{"text": "Strichcode statt Zebrastreifen", "topic": "Straßenmarkierung"}
+{"text": "Wo ist der Zebrastreifen?", "topic": "Straßenmarkierung"}
+{"text": "Stoppstreifen nicht zu sehen", "topic": "Straßenmarkierung"}
+{"text": "Abbiegepfeil fast weg", "topic": "Straßenmarkierung"}
+{"text": "Zebrastreifen halb überteert", "topic": "Straßenmarkierung"}
+{"text": "Markierung nach Teeren vergessen", "topic": "Straßenmarkierung"}
+{"text": "Fahrradsymbol abgekratzt", "topic": "Straßenmarkierung"}
+{"text": "Auf der Straße sind keine Linien mehr zu erkennen.", "topic": "Straßenmarkierung"}
+{"text": "Wieso malt keiner die Striche auf der Straße nach?", "topic": "Straßenmarkierung"}
+{"text": "An wen wende ich mich wegen eines verblassten Zebrastreifens?", "topic": "Straßenmarkierung"}
+{"text": "Wann bekommt unser Zebrastreifen endlich neue Farbe?", "topic": "Straßenmarkierung"}
+{"text": "Ich will mich über die fehlenden Linien am Radweg beschweren.", "topic": "Straßenmarkierung"}
+{"text": "Guckt mal, der Zebrastreifen ist nur noch ein grauer Fleck.", "topic": "Straßenmarkierung"}
+{"text": "Das Zebra hat seine Streifen verloren.", "topic": "Straßenmarkierung"}
+{"text": "Autos halten nicht, weil sie den Überweg nicht sehen.", "topic": "Straßenmarkierung"}
+{"text": "Nachts bei Regen sieht man überhaupt keine Fahrbahnlinien.", "topic": "Straßenmarkierung"}
+{"text": "Jeder parkt wie er will, weil die Striche fehlen.", "topic": "Straßenmarkierung"}
+{"text": "die farbe vom zebrastreifen ist komplett abgefahren", "topic": "Straßenmarkierung"}
+{"text": "Der Pfeil auf dem Boden zeigt in die falsche Richtung.", "topic": "Straßenmarkierung"}
+{"text": "Neu geteert, aber keiner hat die Linien wieder draufgemalt.", "topic": "Straßenmarkierung"}
+{"text": "Meine Kinder finden den Zebrastreifen nicht mehr, so blass ist er.", "topic": "Straßenmarkierung"}
+{"text": "Zwei Linien übereinander, eine alt, eine neu, ich bin verwirrt.", "topic": "Straßenmarkierung"}
+{"text": "Der rote Radstreifen ist nur noch rosa Staub.", "topic": "Straßenmarkierung"}
+{"text": "D'r Zebrastreife isch fast nemme zom säha.", "topic": "Straßenmarkierung"}
+{"text": "Dä Zebrastriefe kann mer nit mih sinn!", "topic": "Straßenmarkierung"}
+{"text": "Vom Zebrastreifen is nix mehr übrig, bloß no grau.", "topic": "Straßenmarkierung"}
+{"text": "An der großen Kreuzung in Magdeburg fehlen alle Spurpfeile.", "topic": "Straßenmarkierung"}
+{"text": "Man weiß gar nicht mehr, welche Spur wohin führt.", "topic": "Straßenmarkierung"}
+{"text": "Die Linie zwischen Radweg und Gehweg ist verschwunden.", "topic": "Straßenmarkierung"}
+{"text": "Mit etwas Fantasie erkennt man noch einen Zebrastreifen.", "topic": "Straßenmarkierung"}
+{"text": "Vor dem Kindergarten müsste dringend der Zebrastreifen nachgemalt werden.", "topic": "Straßenmarkierung"}
+{"text": "Wäre nett, wenn jemand mit weißer Farbe vorbeikäme, Mittellinie fehlt.", "topic": "Straßenmarkierung"}
+{"text": "The lines on the road are completely worn off.", "topic": "Straßenmarkierung"}
+{"text": "Die Parkbuchten sind nicht mehr eingezeichnet, es herrscht Chaos.", "topic": "Straßenmarkierung"}
+{"text": "Das Rollstuhlzeichen auf dem Parkplatz ist kaum noch lesbar.", "topic": "Straßenmarkierung"}
+{"text": "Beinahe angefahren worden, weil der Zebrastreifen so verblichen ist.", "topic": "Straßenmarkierung"}
+{"text": "Aufgemalte Dreißig vor der Kita ist verschwunden", "topic": "Straßenmarkierung"}
+{"text": "Der Maler hatte wohl Schluckauf, die Mittellinie ist total schief.", "topic": "Straßenmarkierung"}
+{"text": "Die gelbe Baustellenlinie klebt noch, obwohl längst alles fertig ist.", "topic": "Straßenmarkierung"}
+{"text": "Bei uns im Dorf hat die Straße gar keinen Mittelstreifen mehr.", "topic": "Straßenmarkierung"}
+{"text": "Ohne Haltelinie fährt jeder bis mitten in die Kreuzung.", "topic": "Straßenmarkierung"}
+{"text": "Neben dem Container endet die Radwegmarkierung einfach im Nichts.", "topic": "Straßenmarkierung"}
+{"text": "Alter wo sind die Streifen hin man sieht nix", "topic": "Straßenmarkierung"}
+{"text": "Der Aufdruck BUS auf der Busspur ist abgefahren.", "topic": "Straßenmarkierung"}
+{"text": "Da standn mal weiße Striche, jetz siehste nüscht mehr.", "topic": "Straßenmarkierung"}
+{"text": "Die Markierung für Fahrräder hört mitten auf der Kreuzung auf.", "topic": "Straßenmarkierung"}
+{"text": "Auf dem Parkplatz am See fehlen die Linien.", "topic": "Straßenmarkierung"}
+{"text": "Unser Zebrastreifen spielt Verstecken mit den Autofahrern.", "topic": "Straßenmarkierung"}
+{"text": "Die Leitlinien für Blinde am Bahnsteig sind abgenutzt.", "topic": "Straßenmarkierung"}
+{"text": "Der Winter hat alle Striche von der Straße gefressen.", "topic": "Straßenmarkierung"}
+{"text": "Wird die durchgezogene Linie irgendwann mal erneuert?", "topic": "Straßenmarkierung"}
+{"text": "Guten Morgen, der Zebrastreifen an der Grundschule ist so abgefahren, dass die Autofahrer ihn übersehen und einfach durchfahren. Bitte erneuern Sie ihn vor Schulbeginn.", "topic": "Straßenmarkierung"}
+{"text": "Seit die Straße neu geteert wurde, gibt es weder Mittellinie noch Haltelinie, und an der Kreuzung geht es ziemlich durcheinander.", "topic": "Straßenmarkierung"}
+{"text": "Ich fahre die Strecke jeden Abend im Dunkeln und kann den Fahrbahnrand nicht erkennen, weil die weiße Linie abgenutzt ist.", "topic": "Straßenmarkierung"}
+{"text": "Meine Tochter dachte, da sei gar kein Fußgängerüberweg, und ganz ehrlich, von den Streifen ist auch wirklich nichts mehr übrig.", "topic": "Straßenmarkierung"}
+{"text": "Auf der linken Spur ist ein Pfeil nach rechts aufgemalt, deshalb biegen ständig Leute falsch ab und es wird gehupt.", "topic": "Straßenmarkierung"}
+{"text": "früher war hier mal ein radstreifen, jetzt sieht man nur noch drei weiße punkte und die autos fahren einfach drüber", "topic": "Straßenmarkierung"}
+{"text": "Im Kreisverkehr sind die Linien so blass, dass zwei Autos nebeneinander fahren und sich fast die Spiegel abreißen.", "topic": "Straßenmarkierung"}
+{"text": "Vor dem Seniorenheim in Zwickau braucht der Fußgängerüberweg frische Farbe, die Bewohner werden dort regelmäßig von Autos geschnitten.", "topic": "Straßenmarkierung"}
+{"text": "Könnten Sie bitte die Parkmarkierung in unserer Straße erneuern? Ohne die Striche passen nur noch halb so viele Autos hin.", "topic": "Straßenmarkierung"}
+{"text": "Ein Archäologe hätte seine Freude, unter dem Dreck der Jahre vermutet man hier noch Reste von einem Zebrastreifen.", "topic": "Straßenmarkierung"}
+{"text": "Man hat bei uns eine Dreißig auf die Straße gemalt, obwohl dort fünfzig erlaubt ist, das versteht kein Mensch.", "topic": "Straßenmarkierung"}
+{"text": "Ich hatte einen Riesenschreck, weil mir ein Auto auf meiner Spur entgegenkam, die Mittellinie ist dort komplett weggefahren.", "topic": "Straßenmarkierung"}
+{"text": "Neben dem Spielplatz war mal ein Überweg aufgemalt, die Streifen sind verschwunden und die Kleinen laufen trotzdem dort rüber.", "topic": "Straßenmarkierung"}
+{"text": "Schraffur auf Fahrbahn weg", "topic": "Straßenmarkierung"}
+{"text": "Randlinie nicht mehr da", "topic": "Straßenmarkierung"}
+{"text": "zebra kaum sichtbar", "topic": "Straßenmarkierung"}
+{"text": "Strich in der Mitte fehlt", "topic": "Straßenmarkierung"}
+{"text": "Schild verbogen", "topic": "Defekte Verkehrszeichen"}
+{"text": "schild ist weg", "topic": "Defekte Verkehrszeichen"}
+{"text": "Vorfahrtsschild verdreht", "topic": "Defekte Verkehrszeichen"}
+{"text": "Tempo 30 Schild geklaut", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild unleserlich", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ortsschild gestohlen", "topic": "Defekte Verkehrszeichen"}
+{"text": "Verkehrsschild liegt am Boden", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild voller Moos", "topic": "Defekte Verkehrszeichen"}
+{"text": "road sign is bent", "topic": "Defekte Verkehrszeichen"}
+{"text": "Einbahnstraßenschild falsch rum", "topic": "Defekte Verkehrszeichen"}
+{"text": "Spiegel an Ausfahrt blind", "topic": "Defekte Verkehrszeichen"}
+{"text": "Straßenname nicht lesbar", "topic": "Defekte Verkehrszeichen"}
+{"text": "Parkverbotsschild umgefahren", "topic": "Defekte Verkehrszeichen"}
+{"text": "wegweiser verdreht", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild wackelt im Wind", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild baumelt nur noch", "topic": "Defekte Verkehrszeichen"}
+{"text": "Halteverbotsschild runtergefallen", "topic": "Defekte Verkehrszeichen"}
+{"text": "ausgeblichenes Verkehrsschild", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schilderpfosten krumm", "topic": "Defekte Verkehrszeichen"}
+{"text": "Verkehrsspiegel verstellt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild von Laster gerammt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Sackgassenschild fehlt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild hinterm Baum versteckt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Zebrastreifenschild weggeknickt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild steht aufm Kopf", "topic": "Defekte Verkehrszeichen"}
+{"text": "s Schild isch hee", "topic": "Defekte Verkehrszeichen"}
+{"text": "Beschilderung widersprüchlich", "topic": "Defekte Verkehrszeichen"}
+{"text": "Spielstraßenschild verschwunden", "topic": "Defekte Verkehrszeichen"}
+{"text": "Vorfahrt gewähren umgenietet", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild braucht dringend Seife", "topic": "Defekte Verkehrszeichen"}
+{"text": "Verkehrsschild liegt quer", "topic": "Defekte Verkehrszeichen"}
+{"text": "Straßenschild abgebrochen", "topic": "Defekte Verkehrszeichen"}
+{"text": "Namensschild der Straße weg", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schildermast umgekippt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Stoppschild an der Ecke ist umgefahren worden.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Man kann das Schild vor lauter Ästen nicht lesen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Wieso steht an unserer Straße kein Straßenschild mehr?", "topic": "Defekte Verkehrszeichen"}
+{"text": "Bei wem melde ich ein verbogenes Verkehrsschild?", "topic": "Defekte Verkehrszeichen"}
+{"text": "Wann stellt ihr das umgefallene Schild wieder auf?", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ich beschwere mich über das fehlende Tempo-30-Schild vor der Schule.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Seht euch mal das Schild an, das macht einen Handstand.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Schild verneigt sich vor jedem Auto, so krumm ist es.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Pizzabote findet uns nie, weil das Straßenschild fehlt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Spiegel an der Kurve ist komplett blind.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Jemand hat das Ortsschild als Souvenir mitgenommen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "das schild mit der vorfahrt zeigt in die falsche richtung", "topic": "Defekte Verkehrszeichen"}
+{"text": "Vom Einbahnstraßenschild sieht man nur noch die Rückseite.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ohne das Schild fahren alle verkehrt herum in die Einbahnstraße.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Beinahe Unfall gehabt, das Stoppschild ist völlig zugewachsen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Parkschild ist so ausgeblichen, dass keiner es versteht.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Verkehrsspiegel gegenüber unserer Ausfahrt hat einen Sprung.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Des Schild is umg'fahrn und liegt im Grabn.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Dat Schild hängk nur noch an eener Schruv.", "topic": "Defekte Verkehrszeichen"}
+{"text": "As Taferl vo unsara Straß is verschwundn.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Nach dem Sturm liegt das Verkehrsschild im Vorgarten.", "topic": "Defekte Verkehrszeichen"}
+{"text": "In Regensburg am Hafen ist das Durchfahrtsverbot umgeknickt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Pfosten vom Halteverbot steht schräg wie der Turm von Pisa.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Auf dem Schild sitzt so viel Dreck, man erkennt nichts.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Krankenwagen hat uns nicht gefunden, Straßenschild ist weg.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Schild für den Radweg ist hinter Efeu verschwunden.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Somebody turned the one way sign around.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Neben dem Glascontainer liegt ein umgerissenes Parkverbotsschild.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Achtung-Kinder-Schild ist total zerkratzt und verbogen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ein Schild sagt dreißig, das nächste direkt daneben fünfzig.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Bei uns im Dorf hat der Traktor das Vorfahrtsschild umgenietet.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Spiegel zeigt nur noch den Himmel statt die Straße.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Schild dreht sich im Wind wie ein Wetterhahn.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Jemand hat das Stoppschild mit einer Mülltüte verhüllt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ditt Straßenschild is ab, keener findet uns mehr.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Könnte jemand das schiefe Schild vor der Apotheke geraderücken?", "topic": "Defekte Verkehrszeichen"}
+{"text": "Bitte Schild am Kreisel putzen, ist komplett grün", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Wegweiser zum Krankenhaus zeigt jetzt Richtung Friedhof.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Digga das Schild ist einfach um 180 Grad gedreht", "topic": "Defekte Verkehrszeichen"}
+{"text": "Am Schild fehlt die Hälfte, da steht nur noch die Eins.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Zusatzschild mit den Uhrzeiten ist abgefallen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Schilderpfahl steckt nur noch locker im Boden.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Zwei Schilder an einer Stange, beide bis zur Unkenntlichkeit verblasst.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der große Wegweiser an der Bundesstraße ist umgestürzt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Sehr geehrtes Ordnungsamt, das Verkehrsschild vor der Grundschule ist nach einem Unfall umgeknickt und wird von den Autofahrern nicht mehr wahrgenommen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Unsere Besucher irren regelmäßig durch das ganze Viertel, weil an der Ecke seit Monaten kein Schild mit dem Straßennamen mehr hängt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ich komme aus meiner Einfahrt nur mit Beten raus, weil der Spiegel gegenüber verdreht ist und man nichts sieht.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Wegen dem verdrehten Einbahnstraßenschild kam mir heute schon wieder ein Lieferwagen entgegen, das geht irgendwann richtig schief.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Schild mit dem Tempolimit ist von einem Busch verschluckt worden und seitdem rasen hier alle mit siebzig durch.", "topic": "Defekte Verkehrszeichen"}
+{"text": "da hat einer beim ausparken das schild erwischt und ist einfach weitergefahren, jetzt liegt die stange quer auf dem gehweg", "topic": "Defekte Verkehrszeichen"}
+{"text": "Am Dorfeingang steht unser Ortsschild so schief, dass Fremde schon anhalten, um lustige Fotos davon zu machen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Vor dem Spielplatz wurde das Schild für die Spielstraße abmontiert, und die Autos brettern jetzt ungebremst daran vorbei.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das Halteverbotsschild an der Feuerwehrzufahrt ist so verblichen, dass dort ständig jemand parkt und sich keiner Schuld bewusst ist.", "topic": "Defekte Verkehrszeichen"}
+{"text": "In Schwerin am Marienplatz hängt ein Verkehrsschild nur noch an einer Schraube und könnte jederzeit jemandem auf den Kopf fallen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Hoffentlich passiert nichts, denn das Vorfahrtsschild ist weg und an der Kreuzung meint jetzt jeder, er darf zuerst fahren.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Der Verkehrsspiegel an der engen Kurve ist im Winter immer beschlagen und seit letzter Woche auch noch gesprungen.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Verkehrszeichen kaputt gefahren", "topic": "Defekte Verkehrszeichen"}
+{"text": "Spiegel an Kreuzung fehlt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Stoppschild plattgefahren", "topic": "Defekte Verkehrszeichen"}
+{"text": "Schild vom Sturm abgerissen", "topic": "Defekte Verkehrszeichen"}
+{"text": "Straßennamensschild total verblasst", "topic": "Defekte Verkehrszeichen"}
+{"text": "Warnschild zerkratzt", "topic": "Defekte Verkehrszeichen"}
+{"text": "Pfeilschild zeigt falsch", "topic": "Defekte Verkehrszeichen"}
+{"text": "Das blaue Fußgängerschild liegt seit Tagen im Gebüsch.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Lauter fremde Autos bei uns, das Anliegerschild ist verschwunden.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Kein Navi hilft, wenn an der Ecke das Straßenschild fehlt.", "topic": "Defekte Verkehrszeichen"}
+{"text": "Ewige Baustelle", "topic": "Straßenbaustellen"}
+{"text": "Baustelle verlassen", "topic": "Straßenbaustellen"}
+{"text": "keiner arbeitet auf Baustelle", "topic": "Straßenbaustellen"}
+{"text": "Gehweg wegen Bau gesperrt", "topic": "Straßenbaustellen"}
+{"text": "Baustelle schlecht gesichert", "topic": "Straßenbaustellen"}
+{"text": "Baustelle seit einem Jahr", "topic": "Straßenbaustellen"}
+{"text": "Warnbaken umgekippt", "topic": "Straßenbaustellen"}
+{"text": "Bauzaun blockiert Gehweg", "topic": "Straßenbaustellen"}
+{"text": "baustelle geht nicht voran", "topic": "Straßenbaustellen"}
+{"text": "Vergessene Baustelle", "topic": "Straßenbaustellen"}
+{"text": "Baustellenschilder stehen noch da", "topic": "Straßenbaustellen"}
+{"text": "Baustelle ohne Beleuchtung", "topic": "Straßenbaustellen"}
+{"text": "Straße aufgerissen und verlassen", "topic": "Straßenbaustellen"}
+{"text": "road works never end", "topic": "Straßenbaustellen"}
+{"text": "Umleitung führt ins Nichts", "topic": "Straßenbaustellen"}
+{"text": "schon wieder Baustelle", "topic": "Straßenbaustellen"}
+{"text": "In Baustelle wächst Unkraut", "topic": "Straßenbaustellen"}
+{"text": "Absperrung vergessen", "topic": "Straßenbaustellen"}
+{"text": "Kein Durchkommen wegen Baustelle", "topic": "Straßenbaustellen"}
+{"text": "Wieder alles aufgebuddelt", "topic": "Straßenbaustellen"}
+{"text": "Glasfaser Baustelle chaotisch", "topic": "Straßenbaustellen"}
+{"text": "Baustellenampel vergessen", "topic": "Straßenbaustellen"}
+{"text": "Sandhaufen von Baustelle übrig", "topic": "Straßenbaustellen"}
+{"text": "Do werd ewich baut", "topic": "Straßenbaustellen"}
+{"text": "Baustelle blockiert Einfahrt", "topic": "Straßenbaustellen"}
+{"text": "Baustelle tut sich nix", "topic": "Straßenbaustellen"}
+{"text": "halbfertige Straße", "topic": "Straßenbaustellen"}
+{"text": "Flatterband weggeweht, Baugrube ungesichert", "topic": "Straßenbaustellen"}
+{"text": "Baustellenbrücke wackelt", "topic": "Straßenbaustellen"}
+{"text": "rot-weiße Baken übrig", "topic": "Straßenbaustellen"}
+{"text": "Bagger parkt seit Wochen", "topic": "Straßenbaustellen"}
+{"text": "BER lässt grüßen, Straßenbaustelle", "topic": "Straßenbaustellen"}
+{"text": "Seit Monaten ist die Straße aufgerissen und nichts passiert.", "topic": "Straßenbaustellen"}
+{"text": "Auf der Baustelle habe ich noch nie einen Arbeiter gesehen.", "topic": "Straßenbaustellen"}
+{"text": "Weshalb dauert die Baustelle vor unserer Tür so lange?", "topic": "Straßenbaustellen"}
+{"text": "Wer ist für die schlecht gesicherte Baustelle zuständig?", "topic": "Straßenbaustellen"}
+{"text": "Wann ist die Baustelle in der Innenstadt endlich fertig?", "topic": "Straßenbaustellen"}
+{"text": "Ich beschwere mich über eine Baustelle, auf der niemand arbeitet.", "topic": "Straßenbaustellen"}
+{"text": "Seht euch das mal an, der Bauzaun liegt mitten im Weg.", "topic": "Straßenbaustellen"}
+{"text": "Bis die Baustelle fertig ist, bin ich in Rente.", "topic": "Straßenbaustellen"}
+{"text": "Die Bauarbeiter sind weg, die Absperrungen stehen immer noch da.", "topic": "Straßenbaustellen"}
+{"text": "Der Bagger schläft hier tiefer als unser Kater.", "topic": "Straßenbaustellen"}
+{"text": "Vor lauter Baustellen kommt man aus unserem Viertel nicht raus.", "topic": "Straßenbaustellen"}
+{"text": "baustelle fertig aber die ganzen schilder und zäune stehen noch rum", "topic": "Straßenbaustellen"}
+{"text": "Mein Laden ist wegen der Bauarbeiten kaum noch erreichbar.", "topic": "Straßenbaustellen"}
+{"text": "Nachts ist die Baustelle nicht beleuchtet, ich bin fast reingefallen.", "topic": "Straßenbaustellen"}
+{"text": "Mit dem Kinderwagen muss ich wegen der Baustelle auf die Fahrbahn.", "topic": "Straßenbaustellen"}
+{"text": "Die Umleitung schickt uns einmal um die halbe Stadt.", "topic": "Straßenbaustellen"}
+{"text": "Loch aufgemacht, Zaun drum, und dann nie wieder gesehen.", "topic": "Straßenbaustellen"}
+{"text": "Dä Bou vör d'r Düür nimmp kei Engk!", "topic": "Straßenbaustellen"}
+{"text": "Seit am hoibn Joahr is de Straß aufgrissn und koana arbat.", "topic": "Straßenbaustellen"}
+{"text": "Die Bauschdell wird ond wird net fertig.", "topic": "Straßenbaustellen"}
+{"text": "An der Baustelle fehlt jede Umleitung für Radfahrer.", "topic": "Straßenbaustellen"}
+{"text": "Kaum ist die eine Baustelle weg, buddeln die nächsten.", "topic": "Straßenbaustellen"}
+{"text": "Am Hauptbahnhof Stuttgart wird gebaut, bis meine Enkel groß sind.", "topic": "Straßenbaustellen"}
+{"text": "Die Bretter über der Baugrube wackeln gefährlich.", "topic": "Straßenbaustellen"}
+{"text": "Bei uns im Dorf ist die Hauptstraße seit Ostern gesperrt.", "topic": "Straßenbaustellen"}
+{"text": "Der Bauzaun ist beim Sturm umgekippt und liegt auf dem Gehweg.", "topic": "Straßenbaustellen"}
+{"text": "The construction site has been abandoned for months.", "topic": "Straßenbaustellen"}
+{"text": "Neben dem Spielplatz ist eine Baugrube ohne richtigen Zaun.", "topic": "Straßenbaustellen"}
+{"text": "Die Baustelle hat bald Geburtstag, wir backen schon Kuchen.", "topic": "Straßenbaustellen"}
+{"text": "Drei Firmen, drei Löcher, null Fortschritt in unserer Straße.", "topic": "Straßenbaustellen"}
+{"text": "Die Baken von der letzten Baustelle liegen im Gebüsch.", "topic": "Straßenbaustellen"}
+{"text": "Icke gloob, die ham die Baustelle hier vajessen.", "topic": "Straßenbaustellen"}
+{"text": "Wegen der Bauarbeiten ist alles gesperrt und keiner sagt Bescheid", "topic": "Straßenbaustellen"}
+{"text": "Digga die Baustelle ist älter als mein Führerschein", "topic": "Straßenbaustellen"}
+{"text": "Straße komplett dicht wegen Bau, nirgends steht wie man fahren soll.", "topic": "Straßenbaustellen"}
+{"text": "Die mobile Ampel der Baustelle steht noch, gebaut wird längst nicht mehr.", "topic": "Straßenbaustellen"}
+{"text": "An der Baustelle liegt überall Werkzeug und Kabel offen herum.", "topic": "Straßenbaustellen"}
+{"text": "Der Bauzaun reicht so weit rüber, dass kein Rollstuhl durchpasst.", "topic": "Straßenbaustellen"}
+{"text": "Die Bauarbeiten sind im Winterschlaf und wir im Stau.", "topic": "Straßenbaustellen"}
+{"text": "Um die Baustelle herum fehlt jeder Fußweg, man läuft im Verkehr.", "topic": "Straßenbaustellen"}
+{"text": "Pflaster rausgenommen, Sand reingeschüttet, seither Baustopp.", "topic": "Straßenbaustellen"}
+{"text": "Die Baustelle am Rathaus wurde einfach stehen gelassen.", "topic": "Straßenbaustellen"}
+{"text": "Hallo zusammen, seit September ist vor unserem Haus der Gehweg für neue Leitungen aufgegraben, seit Wochen war aber kein Bauarbeiter mehr da.", "topic": "Straßenbaustellen"}
+{"text": "An der Baustelle ist der Zaun offen, und die Jugendlichen klettern abends in die Grube, da passiert irgendwann etwas Schlimmes.", "topic": "Straßenbaustellen"}
+{"text": "In Koblenz am Rheinufer wurde alles gesperrt, die Umleitung ist nicht ausgeschildert und die Radfahrer fahren im Kreis.", "topic": "Straßenbaustellen"}
+{"text": "die absperrgitter von der baustelle sind schon dreimal umgefallen und liegen jetzt auf dem radweg, irgendwer sollte die mal abholen", "topic": "Straßenbaustellen"}
+{"text": "Das Schild sagt Bauzeit vier Wochen, das Unkraut in der Baugrube sagt eher zwei Jahre.", "topic": "Straßenbaustellen"}
+{"text": "Mein Vater ist im Dunkeln über den Fuß eines Bauzauns gestolpert, weil an der Baustelle keine einzige Warnlampe brennt.", "topic": "Straßenbaustellen"}
+{"text": "Die Firma hat die Straße aufgemacht, zwei Rohre hingelegt und sich dann offenbar in Luft aufgelöst.", "topic": "Straßenbaustellen"}
+{"text": "Bauzaun steht mitten im Weg", "topic": "Straßenbaustellen"}
+{"text": "Baustelle steht still", "topic": "Straßenbaustellen"}
+{"text": "Baustellengitter liegt am Boden", "topic": "Straßenbaustellen"}
+{"text": "Grube nicht abgesperrt", "topic": "Straßenbaustellen"}
+{"text": "Dauerbaustelle nervt", "topic": "Straßenbaustellen"}
+{"text": "Baustellenabsperrung kaputt", "topic": "Straßenbaustellen"}
+{"text": "Zwischen Bauzaun und Hauswand passt kaum noch ein Mensch.", "topic": "Straßenbaustellen"}
+{"text": "Erst reißen sie alles auf, dann kommt keiner wieder.", "topic": "Straßenbaustellen"}
+{"text": "Meine Kunden finden wegen der Straßenbaustelle nicht mehr her.", "topic": "Straßenbaustellen"}
+{"text": "Gibt es für die gesperrte Straße auch eine Umleitung?", "topic": "Straßenbaustellen"}
+{"text": "Auf der Baustelle rosten die Schaufeln schon fest.", "topic": "Straßenbaustellen"}
+{"text": "Die Absperrung an der Baugrube hat der Wind umgeworfen.", "topic": "Straßenbaustellen"}
+{"text": "Baustellenschild steht einsam da, Baustelle ist lange weg.", "topic": "Straßenbaustellen"}
+{"text": "Über die Baugrube führt nur ein dünnes, wackliges Brett.", "topic": "Straßenbaustellen"}
+{"text": "Seit der Sperrung wegen Bauarbeiten kurven alle durch unseren Hof.", "topic": "Straßenbaustellen"}
+{"text": "Hinter dem Bauzaun hat seit Oktober niemand mehr gebuddelt.", "topic": "Straßenbaustellen"}
+{"text": "Straßenlampe geht nicht", "topic": "Straßenbeleuchtung"}
+{"text": "Kein Licht auf Straße", "topic": "Straßenbeleuchtung"}
+{"text": "es ist stockdunkel", "topic": "Straßenbeleuchtung"}
+{"text": "Lampe blinkt ständig", "topic": "Straßenbeleuchtung"}
+{"text": "zu dunkel am Weg", "topic": "Straßenbeleuchtung"}
+{"text": "Straßenlaterne umgefahren", "topic": "Straßenbeleuchtung"}
+{"text": "Lampenschirm der Laterne kaputt", "topic": "Straßenbeleuchtung"}
+{"text": "street light not working", "topic": "Straßenbeleuchtung"}
+{"text": "Lampe schläft", "topic": "Straßenbeleuchtung"}
+{"text": "Licht am Bahnhof aus", "topic": "Straßenbeleuchtung"}
+{"text": "nachts nix zu sehen", "topic": "Straßenbeleuchtung"}
+{"text": "Laternen gehen zu spät an", "topic": "Straßenbeleuchtung"}
+{"text": "Straßenlampen alle aus", "topic": "Straßenbeleuchtung"}
+{"text": "Beleuchtung im Tunnel ausgefallen", "topic": "Straßenbeleuchtung"}
+{"text": "Laterne leuchtet am Tag", "topic": "Straßenbeleuchtung"}
+{"text": "Funzellicht", "topic": "Straßenbeleuchtung"}
+{"text": "Laterne angerostet", "topic": "Straßenbeleuchtung"}
+{"text": "do is zappnduster", "topic": "Straßenbeleuchtung"}
+{"text": "Parkplatz nicht beleuchtet", "topic": "Straßenbeleuchtung"}
+{"text": "Laterne summt laut", "topic": "Straßenbeleuchtung"}
+{"text": "Birne durchgebrannt", "topic": "Straßenbeleuchtung"}
+{"text": "dunkler Schulweg", "topic": "Straßenbeleuchtung"}
+{"text": "Lampe geht dauernd aus", "topic": "Straßenbeleuchtung"}
+{"text": "Finsternis pur", "topic": "Straßenbeleuchtung"}
+{"text": "Kein Licht an Bushaltestelle", "topic": "Straßenbeleuchtung"}
+{"text": "Lampenkopf hängt runter", "topic": "Straßenbeleuchtung"}
+{"text": "Unterführung ohne Licht", "topic": "Straßenbeleuchtung"}
+{"text": "Kabel hängen aus Laterne", "topic": "Straßenbeleuchtung"}
+{"text": "licht weg seit freitag", "topic": "Straßenbeleuchtung"}
+{"text": "Lampe nur halb hell", "topic": "Straßenbeleuchtung"}
+{"text": "Laternenklappe offen", "topic": "Straßenbeleuchtung"}
+{"text": "Die Lampe vor unserem Haus leuchtet nicht mehr.", "topic": "Straßenbeleuchtung"}
+{"text": "Bei uns in der Straße ist abends alles dunkel.", "topic": "Straßenbeleuchtung"}
+{"text": "Wieso ist die Straßenlampe seit Wochen aus?", "topic": "Straßenbeleuchtung"}
+{"text": "An welche Stelle meldet man eine defekte Laterne?", "topic": "Straßenbeleuchtung"}
+{"text": "Wann geht bei uns endlich wieder das Licht an?", "topic": "Straßenbeleuchtung"}
+{"text": "Hiermit beschwere ich mich über die dunkle Straße.", "topic": "Straßenbeleuchtung"}
+{"text": "Kommt mal abends her und schaut, wie finster es ist.", "topic": "Straßenbeleuchtung"}
+{"text": "Die Lampe macht jeden Abend Feierabend, bevor es dunkel wird.", "topic": "Straßenbeleuchtung"}
+{"text": "Unsere Laterne schläft tief und fest, auch nachts.", "topic": "Straßenbeleuchtung"}
+{"text": "Ich habe Angst im Dunkeln, weil keine Laterne leuchtet.", "topic": "Straßenbeleuchtung"}
+{"text": "Meine Kinder trauen sich abends nicht raus, alles ist schwarz.", "topic": "Straßenbeleuchtung"}
+{"text": "die laterne geht an und aus wie in der disco", "topic": "Straßenbeleuchtung"}
+{"text": "Der Mond ist momentan unsere einzige Straßenbeleuchtung.", "topic": "Straßenbeleuchtung"}
+{"text": "Man sieht auf dem Fußweg die Hand vor Augen nicht.", "topic": "Straßenbeleuchtung"}
+{"text": "Mitten am Tag brennen hier alle Laternen, was das kostet!", "topic": "Straßenbeleuchtung"}
+{"text": "Ohne Taschenlampe komme ich nicht mehr bis zur Haustür.", "topic": "Straßenbeleuchtung"}
+{"text": "Der Weg zur Haltestelle ist komplett unbeleuchtet.", "topic": "Straßenbeleuchtung"}
+{"text": "D'Lamp vor'm Haus isch scho wieder ausganga.", "topic": "Straßenbeleuchtung"}
+{"text": "Bei uns brennt scho seit Wochn koa Straßnlatern mehr.", "topic": "Straßenbeleuchtung"}
+{"text": "Et is he esu düster, mer süht nix!", "topic": "Straßenbeleuchtung"}
+{"text": "Do is fei dungl, die Ladern gehd ned.", "topic": "Straßenbeleuchtung"}
+{"text": "Bei uns im Dorf ist ab zehn alles finster.", "topic": "Straßenbeleuchtung"}
+{"text": "Ein Auto hat den Laternenpfahl gerammt, jetzt steht er schräg.", "topic": "Straßenbeleuchtung"}
+{"text": "Im Park in Oldenburg ist nachts keine einzige Lampe an.", "topic": "Straßenbeleuchtung"}
+{"text": "Abends muss ich mit dem Handy leuchten, um den Weg zu sehen.", "topic": "Straßenbeleuchtung"}
+{"text": "Die Glühbirne in der Laterne flackert die ganze Nacht.", "topic": "Straßenbeleuchtung"}
+{"text": "Am Spielplatz sind die Lampen aus und alles ist dunkel.", "topic": "Straßenbeleuchtung"}
+{"text": "Unten am Laternenmast fehlt die Klappe, man sieht die Drähte.", "topic": "Straßenbeleuchtung"}
+{"text": "It's so dark on my way home, no lights.", "topic": "Straßenbeleuchtung"}
+{"text": "Gestern bin ich im Dunkeln gegen einen Pfosten gelaufen, Lampe defekt.", "topic": "Straßenbeleuchtung"}
+{"text": "Vor dem Container ist es dunkel, weil die Laterne kaputt ist.", "topic": "Straßenbeleuchtung"}
+{"text": "Hier ist es dunkler als in einem Bärenhintern.", "topic": "Straßenbeleuchtung"}
+{"text": "Seit der Zeitumstellung gehen die Lampen viel zu spät an.", "topic": "Straßenbeleuchtung"}
+{"text": "Digga man sieht nachts gar nix weil Laterne tot", "topic": "Straßenbeleuchtung"}
+{"text": "Die neue LED blendet so stark, ich kann nicht schlafen.", "topic": "Straßenbeleuchtung"}
+{"text": "Jede zweite Straßenlaterne in unserer Siedlung ist ausgefallen.", "topic": "Straßenbeleuchtung"}
+{"text": "Ick loof abends im Dustern, weil die Laterne spinnt.", "topic": "Straßenbeleuchtung"}
+{"text": "Unter der Brücke bräuchte es dringend eine Lampe.", "topic": "Straßenbeleuchtung"}
+{"text": "Der Radweg am Kanal ist nachts eine schwarze Wand.", "topic": "Straßenbeleuchtung"}
+{"text": "Unsere Laterne brummt wie ein ganzer Bienenstock", "topic": "Straßenbeleuchtung"}
+{"text": "Einbrecher freuen sich, bei uns leuchtet keine Lampe mehr.", "topic": "Straßenbeleuchtung"}
+{"text": "Könnte man am Friedhofsweg bitte ein paar Lichter aufstellen?", "topic": "Straßenbeleuchtung"}
+{"text": "Die Lampe am Zebrastreifen ist aus, Fußgänger sieht man nicht.", "topic": "Straßenbeleuchtung"}
+{"text": "Hallo liebes Bauamt, in unserer Straße sind seit dem letzten Gewitter alle Laternen aus. Könnten Sie bitte jemanden vorbeischicken?", "topic": "Straßenbeleuchtung"}
+{"text": "Meine Frau geht nach der Spätschicht nicht mehr allein vom Bahnhof nach Hause, weil auf dem Weg keine Lampe brennt.", "topic": "Straßenbeleuchtung"}
+{"text": "Wir haben zwar fünf Laternen in der Straße, aber leuchten tut davon nur eine, und die auch nur manchmal.", "topic": "Straßenbeleuchtung"}
+{"text": "Die Straßenlampe direkt vor meinem Schlafzimmer geht alle paar Sekunden an und aus, ich werde bald wahnsinnig.", "topic": "Straßenbeleuchtung"}
+{"text": "bin gestern abend hingefallen weil die lampe am weg nicht geht und man die stufe einfach nicht gesehen hat", "topic": "Straßenbeleuchtung"}
+{"text": "Unsere Laterne ist ein bisschen verwirrt, tagsüber strahlt sie mit der Sonne um die Wette und nachts ist sie aus.", "topic": "Straßenbeleuchtung"}
+{"text": "In Cottbus hinter dem Stadion laufen abends viele Leute durch völlige Dunkelheit, weil die Beleuchtung seit Tagen ausgefallen ist.", "topic": "Straßenbeleuchtung"}
+{"text": "Der Lampenschirm von der Laterne hängt nur noch an einem Draht und schwingt bei Wind über dem Gehweg.", "topic": "Straßenbeleuchtung"}
+{"text": "Auf dem Heimweg vom Training ist es so dunkel, dass meine Tochter lieber abgeholt werden möchte, da fehlen einfach Laternen.", "topic": "Straßenbeleuchtung"}
+{"text": "Heute Nachmittag um zwei haben im ganzen Viertel die Straßenlaternen geleuchtet, abends blieb dann alles dunkel. Irgendwas stimmt da nicht.", "topic": "Straßenbeleuchtung"}
+{"text": "Wir sind extra mit Laternen vom Martinsumzug durch unsere Gasse gelaufen, denn von den echten Laternen leuchtet dort keine einzige.", "topic": "Straßenbeleuchtung"}
+{"text": "Der Mast der Laterne ist unten so durchgerostet, dass ich Angst habe, er kippt beim nächsten Sturm auf den Gehweg.", "topic": "Straßenbeleuchtung"}
+{"text": "Straßenlampe hinüber", "topic": "Straßenbeleuchtung"}
+{"text": "Licht im Fußweg fehlt", "topic": "Straßenbeleuchtung"}
+{"text": "Hier brauchts mehr Licht", "topic": "Straßenbeleuchtung"}
+{"text": "Lampe ging gestern aus", "topic": "Straßenbeleuchtung"}
+{"text": "Laterne gibt Morsezeichen", "topic": "Straßenbeleuchtung"}
+{"text": "Gasse ohne Laternen", "topic": "Straßenbeleuchtung"}
+{"text": "dunkel wie im Keller", "topic": "Straßenbeleuchtung"}
+{"text": "Lampen brennen mittags", "topic": "Straßenbeleuchtung"}
+{"text": "Laternenpfahl umgeknickt", "topic": "Straßenbeleuchtung"}
+{"text": "Straßenlaterne tut nichts", "topic": "Straßenbeleuchtung"}
+{"text": "Abends laufe ich nur noch mit Stirnlampe zum Briefkasten.", "topic": "Straßenbeleuchtung"}
+{"text": "Zwei Laternen hintereinander sind aus, dazwischen ist schwarzes Loch.", "topic": "Straßenbeleuchtung"}
+{"text": "Papa sagt, die Laterne ist kaputt, ich finde es gruselig.", "topic": "Straßenbeleuchtung"}
+{"text": "Poller verbogen", "topic": "Umlaufsperren"}
+{"text": "Pfosten rausgerissen", "topic": "Umlaufsperren"}
+{"text": "Schranke am Weg kaputt", "topic": "Umlaufsperren"}
+{"text": "Absperrpfosten liegt am Boden", "topic": "Umlaufsperren"}
+{"text": "Sperrpfosten weg", "topic": "Umlaufsperren"}
+{"text": "Gitter blockiert Radweg", "topic": "Umlaufsperren"}
+{"text": "Poller wackelt", "topic": "Umlaufsperren"}
+{"text": "umlaufsperre zu schmal", "topic": "Umlaufsperren"}
+{"text": "Komme nicht durchs Gitter", "topic": "Umlaufsperren"}
+{"text": "Metallbügel verbogen", "topic": "Umlaufsperren"}
+{"text": "bollard is missing", "topic": "Umlaufsperren"}
+{"text": "Pfosten mitten im Radweg", "topic": "Umlaufsperren"}
+{"text": "Poller nicht wieder eingesetzt", "topic": "Umlaufsperren"}
+{"text": "Schranke steht immer offen", "topic": "Umlaufsperren"}
+{"text": "Durchgang für Rollstuhl zu eng", "topic": "Umlaufsperren"}
+{"text": "Holzpfosten abgebrochen", "topic": "Umlaufsperren"}
+{"text": "Poller geht nicht runter", "topic": "Umlaufsperren"}
+{"text": "Schikane am Radweg nervt", "topic": "Umlaufsperren"}
+{"text": "Pfosten im Dunkeln unsichtbar", "topic": "Umlaufsperren"}
+{"text": "Umlaufgitter verrostet und locker", "topic": "Umlaufsperren"}
+{"text": "Poller ohne Reflektoren", "topic": "Umlaufsperren"}
+{"text": "Sperrbügel abgerissen", "topic": "Umlaufsperren"}
+{"text": "Slalomgitter weg bitte", "topic": "Umlaufsperren"}
+{"text": "Drehkreuz am Weg klemmt", "topic": "Umlaufsperren"}
+{"text": "Klapppfosten kaputt", "topic": "Umlaufsperren"}
+{"text": "bollerd umgeknickt", "topic": "Umlaufsperren"}
+{"text": "Sperre am Fußweg defekt", "topic": "Umlaufsperren"}
+{"text": "Pfosten lässt sich rausziehen", "topic": "Umlaufsperren"}
+{"text": "Wegsperre nervt Radler", "topic": "Umlaufsperren"}
+{"text": "Schloss am Poller fehlt", "topic": "Umlaufsperren"}
+{"text": "Da Pfostn is umgfahrn", "topic": "Umlaufsperren"}
+{"text": "Schranke klemmt", "topic": "Umlaufsperren"}
+{"text": "Der Poller vor unserem Haus wurde schon wieder umgefahren.", "topic": "Umlaufsperren"}
+{"text": "Mit dem Lastenrad passe ich nicht durch das Gitter.", "topic": "Umlaufsperren"}
+{"text": "Wieso steht mitten auf dem Radweg ein Pfosten?", "topic": "Umlaufsperren"}
+{"text": "Wem sage ich Bescheid, wenn ein Poller fehlt?", "topic": "Umlaufsperren"}
+{"text": "Wann kommt der abgebrochene Pfosten endlich wieder hin?", "topic": "Umlaufsperren"}
+{"text": "Ich möchte mich über das enge Drängelgitter beschweren.", "topic": "Umlaufsperren"}
+{"text": "Seht mal, der Poller liegt flach wie eine Flunder.", "topic": "Umlaufsperren"}
+{"text": "Der Poller hat Rückenschmerzen, er steht total krumm.", "topic": "Umlaufsperren"}
+{"text": "Autos fahren über den Fußweg, seit der Pfosten weg ist.", "topic": "Umlaufsperren"}
+{"text": "Mein Zwillingskinderwagen bleibt jedes Mal in der Sperre stecken.", "topic": "Umlaufsperren"}
+{"text": "Ohne Diät komme ich durch dieses Gitter nicht durch.", "topic": "Umlaufsperren"}
+{"text": "der pfosten am eingang zur fußgängerzone fehlt schon wieder", "topic": "Umlaufsperren"}
+{"text": "Ein Lieferwagen hat zwei Poller auf einmal erwischt.", "topic": "Umlaufsperren"}
+{"text": "Ich bin mit dem Rad voll gegen den Pfosten geknallt.", "topic": "Umlaufsperren"}
+{"text": "Die Absperrung am Parkweg ist aus dem Boden gerissen.", "topic": "Umlaufsperren"}
+{"text": "Der Poller hat gegen einen Laster verloren.", "topic": "Umlaufsperren"}
+{"text": "Rollstuhlfahrer kommen an der Umlaufsperre einfach nicht vorbei.", "topic": "Umlaufsperren"}
+{"text": "Dr Pfoschda isch omgfahra, jetzt fahret älle Audos durch.", "topic": "Umlaufsperren"}
+{"text": "Dä Poller litt om Boddem, do fahre de Autos drüvver.", "topic": "Umlaufsperren"}
+{"text": "Der Pfosten vorm Durchgang is abgebrochn, etz parkn alle drin.", "topic": "Umlaufsperren"}
+{"text": "Am Uferweg in Konstanz fehlen drei Absperrpfosten.", "topic": "Umlaufsperren"}
+{"text": "Die Schranke zum Feldweg hängt nur noch an einem Scharnier.", "topic": "Umlaufsperren"}
+{"text": "Bei uns im Dorf rasen Mopeds durch, weil die Sperre fehlt.", "topic": "Umlaufsperren"}
+{"text": "Zwischen die beiden Bügel passt nicht mal mein Fahrradanhänger.", "topic": "Umlaufsperren"}
+{"text": "Der versenkbare Poller an der Altstadt fährt nicht mehr hoch.", "topic": "Umlaufsperren"}
+{"text": "Die Kette zwischen den Pollern ist gerissen.", "topic": "Umlaufsperren"}
+{"text": "Wäre die Sperre etwas breiter, käme ich mit Rollator durch.", "topic": "Umlaufsperren"}
+{"text": "The gate on the bike path is too narrow for my trailer.", "topic": "Umlaufsperren"}
+{"text": "Vor dem Spielplatz ist der Schutzpfosten umgeknickt.", "topic": "Umlaufsperren"}
+{"text": "Neben dem Container fehlt ein Poller, jetzt parken dort Autos.", "topic": "Umlaufsperren"}
+{"text": "Den grauen Pfosten sieht man nachts auf dem Radweg überhaupt nicht.", "topic": "Umlaufsperren"}
+{"text": "Für Tandems ist dieses Zickzackgitter ein echtes Geduldsspiel.", "topic": "Umlaufsperren"}
+{"text": "Die Umlaufsperre am Bahnübergang ist verbogen und klemmt.", "topic": "Umlaufsperren"}
+{"text": "Ditt Jitter is so eng, da bleibt jeda hängen.", "topic": "Umlaufsperren"}
+{"text": "Alter der Poller ist komplett weggefetzt", "topic": "Umlaufsperren"}
+{"text": "Der Sperrpfosten klappt immer von allein um.", "topic": "Umlaufsperren"}
+{"text": "Rettungswagen kam nicht durch, weil der Pfosten sich nicht öffnen ließ.", "topic": "Umlaufsperren"}
+{"text": "Jemand hat das Schloss am Klapppfosten geknackt.", "topic": "Umlaufsperren"}
+{"text": "Die Poller an der Kirche stehen da wie schlechte Zähne.", "topic": "Umlaufsperren"}
+{"text": "Seit der Umlaufsperre fahre ich lieber einen Umweg.", "topic": "Umlaufsperren"}
+{"text": "Mein Ellenbogen kennt das Gitter am Radweg schon persönlich.", "topic": "Umlaufsperren"}
+{"text": "Durch das neue Metallgitter kommen Eltern mit Buggy kaum durch.", "topic": "Umlaufsperren"}
+{"text": "Sehr geehrte Damen und Herren, am Anfang des Fußwegs fehlt seit mehreren Wochen der Absperrpfosten, sodass ständig Autos dort durchfahren.", "topic": "Umlaufsperren"}
+{"text": "Ich fahre ein Dreirad, weil ich nicht gut laufen kann, und komme an diesen versetzten Gittern überhaupt nicht vorbei.", "topic": "Umlaufsperren"}
+{"text": "Der Poller vor der Garage wurde vom Müllauto umgelegt, liegt jetzt quer auf dem Gehweg und keiner fühlt sich zuständig.", "topic": "Umlaufsperren"}
+{"text": "Unsere Kinder konnten auf dem Weg immer sicher spielen, aber ohne den Pfosten brettern jetzt die Autos durch.", "topic": "Umlaufsperren"}
+{"text": "Wer hat sich ausgedacht, mitten auf einem Radweg eine graue Stange aufzustellen? Gestern ist dort wieder jemand gestürzt.", "topic": "Umlaufsperren"}
+{"text": "die beiden bügel am ende vom weg stehen so dicht zusammen dass man das fahrrad hochheben muss um durchzukommen", "topic": "Umlaufsperren"}
+{"text": "In Trier am Moselufer ist die Schranke seit dem Sommer verbogen, und jetzt nutzen Autofahrer den Radweg als Abkürzung.", "topic": "Umlaufsperren"}
+{"text": "Meine Nachbarin im Elektrorollstuhl muss auf die Hauptstraße ausweichen, weil das Umlaufgitter für sie viel zu eng gebaut ist.", "topic": "Umlaufsperren"}
+{"text": "Seit irgendein Witzbold den Pfosten mitgenommen hat, ist unsere ruhige Gasse die beliebteste Abkürzung im ganzen Ort.", "topic": "Umlaufsperren"}
+{"text": "Beim Absperrgitter an der Unterführung ist eine Stange abgebrochen, da stehen scharfe Kanten raus und man bleibt mit der Jacke hängen.", "topic": "Umlaufsperren"}
+{"text": "Ich habe versucht, mit Fahrrad und Anhänger durch die Sperre zu kommen, und stand am Ende verkeilt wie ein Korken.", "topic": "Umlaufsperren"}
+{"text": "Der umgeknickte Poller ragt auf den Radweg, im Dunkeln ist das lebensgefährlich, bitte ganz schnell entfernen oder ersetzen.", "topic": "Umlaufsperren"}
+{"text": "Poller komplett verschwunden", "topic": "Umlaufsperren"}
+{"text": "Gitter für Kinderwagen unpassierbar", "topic": "Umlaufsperren"}
+{"text": "Eisenpfosten abgesägt", "topic": "Umlaufsperren"}
+{"text": "Absperrgitter umgeworfen", "topic": "Umlaufsperren"}
+{"text": "Fahrradsperre viel zu eng", "topic": "Umlaufsperren"}
+{"text": "Drängelgitter klemmt", "topic": "Umlaufsperren"}
+{"text": "Gittertor am Weg verbogen", "topic": "Umlaufsperren"}
+{"text": "Rad passt nicht durch", "topic": "Umlaufsperren"}
+{"text": "Umlaufsperre abbauen", "topic": "Umlaufsperren"}
+{"text": "Durch die Umlaufsperre kommt man nur mit Bauch einziehen.", "topic": "Umlaufsperren"}
+{"text": "Unsere Rikscha fürs Altenheim bleibt an der Sperre hängen.", "topic": "Umlaufsperren"}
+{"text": "Die Schranke am Waldweg lässt sich nicht mehr schließen.", "topic": "Umlaufsperren"}
+{"text": "Eins von den beiden Gittern am Tunnel ist herausgebrochen.", "topic": "Umlaufsperren"}
+{"text": "Muss das Sperrgitter so eng sein, dass kein Kinderwagen durchgeht?", "topic": "Umlaufsperren"}
+{"text": "Hecke viel zu hoch", "topic": "Kölner Grün"}
+{"text": "Äste versperren den Weg", "topic": "Kölner Grün"}
+{"text": "Rasen nicht gemäht", "topic": "Kölner Grün"}
+{"text": "Baum ist morsch", "topic": "Kölner Grün"}
+{"text": "Brennnesseln am Gehweg", "topic": "Kölner Grün"}
+{"text": "Büsche wuchern", "topic": "Kölner Grün"}
+{"text": "Baum droht zu kippen", "topic": "Kölner Grün"}
+{"text": "tree branch fell down", "topic": "Kölner Grün"}
+{"text": "Ranken greifen nach Radfahrern", "topic": "Kölner Grün"}
+{"text": "Gras kniehoch", "topic": "Kölner Grün"}
+{"text": "Hecke schneiden bitte", "topic": "Kölner Grün"}
+{"text": "Baum verliert Äste", "topic": "Kölner Grün"}
+{"text": "Gebüsch wächst über Gehweg", "topic": "Kölner Grün"}
+{"text": "Zweige schlagen ins Gesicht", "topic": "Kölner Grün"}
+{"text": "Sturmschaden, Ast liegt quer", "topic": "Kölner Grün"}
+{"text": "Bäume haben Durst", "topic": "Kölner Grün"}
+{"text": "Beet zertrampelt", "topic": "Kölner Grün"}
+{"text": "Bank im Park morsch", "topic": "Kölner Grün"}
+{"text": "unkraut wie im dschungel", "topic": "Kölner Grün"}
+{"text": "Lauter Laub auf Gehweg", "topic": "Kölner Grün"}
+{"text": "Eichenprozessionsspinner im Park", "topic": "Kölner Grün"}
+{"text": "Efeu erdrückt Baum", "topic": "Kölner Grün"}
+{"text": "Wiese komplett vertrocknet", "topic": "Kölner Grün"}
+{"text": "Blumenkübel verwelkt", "topic": "Kölner Grün"}
+{"text": "Hecke piekst", "topic": "Kölner Grün"}
+{"text": "abgebrochener Ast", "topic": "Kölner Grün"}
+{"text": "Jungbaum umgeknickt", "topic": "Kölner Grün"}
+{"text": "Baum gefällt, warum?", "topic": "Kölner Grün"}
+{"text": "da Bam is umgfoin", "topic": "Kölner Grün"}
+{"text": "Parkwiese ist Matsch", "topic": "Kölner Grün"}
+{"text": "Grünstreifen total verwildert", "topic": "Kölner Grün"}
+{"text": "Brombeeren wuchern alles zu", "topic": "Kölner Grün"}
+{"text": "Der Baum vor unserem Haus verliert dauernd Äste.", "topic": "Kölner Grün"}
+{"text": "Die Hecke ist so breit, man kommt kaum noch vorbei.", "topic": "Kölner Grün"}
+{"text": "Weshalb mäht im Park keiner mehr den Rasen?", "topic": "Kölner Grün"}
+{"text": "Wem melde ich einen Baum, der bald umfällt?", "topic": "Kölner Grün"}
+{"text": "Wann schneidet endlich jemand die Büsche am Gehweg?", "topic": "Kölner Grün"}
+{"text": "Ich beschwere mich über das Unkraut auf unserem Gehweg.", "topic": "Kölner Grün"}
+{"text": "Guckt mal, der Baum will zu uns ins Wohnzimmer.", "topic": "Kölner Grün"}
+{"text": "Die Linde klopft nachts mit ihren Ästen ans Schlafzimmerfenster.", "topic": "Kölner Grün"}
+{"text": "Ein Haarschnitt würde der Hecke am Gehweg guttun.", "topic": "Kölner Grün"}
+{"text": "Bald brauche ich eine Machete für den Weg zum Bus.", "topic": "Kölner Grün"}
+{"text": "Beim Sturm ist ein dicker Ast auf den Weg gekracht.", "topic": "Kölner Grün"}
+{"text": "der baum steht ganz schräg und wackelt wenn wind geht", "topic": "Kölner Grün"}
+{"text": "Im Park fehlen an der Bank zwei Bretter.", "topic": "Kölner Grün"}
+{"text": "Mir hat ein Zweig fast ins Auge gestochen, bitte Hecke schneiden.", "topic": "Kölner Grün"}
+{"text": "Das Gras vor der Schule ist höher als die Erstklässler.", "topic": "Kölner Grün"}
+{"text": "Auf der Verkehrsinsel wächst das Unkraut bis zur Hüfte.", "topic": "Kölner Grün"}
+{"text": "Die neu gepflanzten Bäume sind schon wieder vertrocknet.", "topic": "Kölner Grün"}
+{"text": "Dä Baum es ömjefalle, dä litt quer üvver'm Wäch.", "topic": "Kölner Grün"}
+{"text": "S'Okraut wachst bei ons scho aus älle Ritza.", "topic": "Kölner Grün"}
+{"text": "Die Heggn is so houch, do siggsd nix mehr.", "topic": "Kölner Grün"}
+{"text": "Am Neckar in Heidelberg liegt ein Baum auf der Wiese.", "topic": "Kölner Grün"}
+{"text": "Bei uns im Dorf ist das Blumenbeet nur noch Gestrüpp.", "topic": "Kölner Grün"}
+{"text": "Wegen der Hecke sehe ich beim Ausfahren keine Autos.", "topic": "Kölner Grün"}
+{"text": "Durch die Brennnesseln verbrennen sich die Kinder die Beine.", "topic": "Kölner Grün"}
+{"text": "Wurde vergessen, die Blumen am Marktplatz zu gießen?", "topic": "Kölner Grün"}
+{"text": "Der alte Kastanienbaum ist hohl und macht mir Angst.", "topic": "Kölner Grün"}
+{"text": "A big tree is leaning over the footpath.", "topic": "Kölner Grün"}
+{"text": "Neben dem Spielplatz ist ein Baum umgestürzt.", "topic": "Kölner Grün"}
+{"text": "Hinter dem Glascontainer wuchert die Hecke auf den Gehweg.", "topic": "Kölner Grün"}
+{"text": "Unsere Parkbank hat nur noch zwei Beine.", "topic": "Kölner Grün"}
+{"text": "Früher Rosenbeet, heute Distelzucht.", "topic": "Kölner Grün"}
+{"text": "Die Büsche fressen langsam den ganzen Gehweg auf.", "topic": "Kölner Grün"}
+{"text": "Kein Schwein mäht den Rasen am Weiher", "topic": "Kölner Grün"}
+{"text": "Ick komm vor lauta Jestrüpp nich mehr uffn Jehweg.", "topic": "Kölner Grün"}
+{"text": "Ey der Busch ist so fett da kommt keiner durch", "topic": "Kölner Grün"}
+{"text": "Abgeschnittene Äste liegen seit Wochen im Stadtpark herum.", "topic": "Kölner Grün"}
+{"text": "Die Äste hängen so tief, dass ich mich bücken muss.", "topic": "Kölner Grün"}
+{"text": "Der Stadtwald ist voller umgestürzter Bäume, Wege blockiert.", "topic": "Kölner Grün"}
+{"text": "Rutschiges Laub liegt zentimeterdick auf dem Weg im Park.", "topic": "Kölner Grün"}
+{"text": "Hier wächst Bärenklau am Weg, davon kriegt man Blasen.", "topic": "Kölner Grün"}
+{"text": "Jemand hat frisch gesetzte Tulpen aus dem Beet gerissen.", "topic": "Kölner Grün"}
+{"text": "Die Sitzbank am Aussichtspunkt ist durchgefault.", "topic": "Kölner Grün"}
+{"text": "Kann bitte jemand den Baum vor dem Balkon zurückschneiden?", "topic": "Kölner Grün"}
+{"text": "Liebes Grünflächenamt, der große Ahorn an unserer Ecke hat nach dem letzten Sturm einen langen Riss im Stamm, und wir machen uns Sorgen.", "topic": "Kölner Grün"}
+{"text": "Meine Kleine fährt mit dem Laufrad im Zickzack, weil die Dornenranken von der Böschung bis auf den Weg reichen.", "topic": "Kölner Grün"}
+{"text": "Ich wollte mich mit meinem Buch in den Park setzen, aber an jeder zweiten Bank fehlt die Lehne oder die Sitzfläche.", "topic": "Kölner Grün"}
+{"text": "Aus dem kleinen Strauch vor meinem Küchenfenster ist ein Urwald geworden, ich muss mittags schon das Licht anmachen.", "topic": "Kölner Grün"}
+{"text": "Die Stadt pflanzt Bäume und lässt sie dann verdursten, die drei jungen Birken am Platz sind schon ganz braun.", "topic": "Kölner Grün"}
+{"text": "bei uns am bach liegt seit dem gewitter ein riesiger baum quer über dem spazierweg und alle klettern drüber", "topic": "Kölner Grün"}
+{"text": "In Weimar an der Allee hängen abgestorbene Äste direkt über dem Gehweg, da möchte man bei Wind lieber nicht durchlaufen.", "topic": "Kölner Grün"}
+{"text": "Wir haben vor der Haustür schon selbst Unkraut gezupft, aber der ganze Grünstreifen ist inzwischen eine einzige Distelwiese.", "topic": "Kölner Grün"}
+{"text": "Vor dem Seniorenheim ist die Hecke so weit auf den Gehweg gewachsen, dass zwei Rollatoren nicht mehr aneinander vorbeikommen.", "topic": "Kölner Grün"}
+{"text": "Ob das Kunst ist oder keiner Zeit hatte, weiß ich nicht, aber die Wiese im Park reicht mir bis zum Bauch.", "topic": "Kölner Grün"}
+{"text": "Ein Ast ist gestern knapp neben mir auf den Weg geknallt, bitte schauen Sie sich den Baum dringend an.", "topic": "Kölner Grün"}
+{"text": "Der Baum an der Bushaltestelle steht seit dem Herbststurm so schief, dass ich dort nicht mehr warten möchte.", "topic": "Kölner Grün"}
+{"text": "Auf dem Friedhofsweg sind die Wurzelschösslinge und Sträucher so dicht, dass meine Schwiegermutter kaum noch zum Grab durchkommt.", "topic": "Kölner Grün"}
+{"text": "Jemand hat an der jungen Eiche im Park die Rinde rundherum abgeschält, das überlebt der Baum doch niemals.", "topic": "Kölner Grün"}
+{"text": "Rosen total vertrocknet", "topic": "Kölner Grün"}
+{"text": "Hecke ragt raus", "topic": "Kölner Grün"}
+{"text": "Picknickbank im Park zerbrochen", "topic": "Kölner Grün"}
+{"text": "Gestrüpp am Fußweg", "topic": "Kölner Grün"}
+{"text": "Dicker Ast abgeknickt", "topic": "Kölner Grün"}
+{"text": "Baum liegt auf Straße", "topic": "Kölner Grün"}
+{"text": "Distelwald am Gehweg", "topic": "Kölner Grün"}
+{"text": "Rasen verbrannt und braun", "topic": "Kölner Grün"}
+{"text": "Sitzbank im Park wackelt", "topic": "Kölner Grün"}
+{"text": "Von der alten Birke fällt bei jedem Wind Holz herunter.", "topic": "Kölner Grün"}
+{"text": "Im Rosenbeet vor der Kirche blüht nur noch Löwenzahn.", "topic": "Kölner Grün"}
+{"text": "Schaukel kaputt gegangen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Rutsche hat ein Loch", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spielplatz sieht schlimm aus", "topic": "Spiel- und Bolzplätze"}
+{"text": "Glasscherben im Sandkasten", "topic": "Spiel- und Bolzplätze"}
+{"text": "Fußballtor ohne Netz", "topic": "Spiel- und Bolzplätze"}
+{"text": "Bolzplatz voller Löcher", "topic": "Spiel- und Bolzplätze"}
+{"text": "Wippe abgebrochen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spielplatz gesperrt, warum?", "topic": "Spiel- und Bolzplätze"}
+{"text": "Karussell quietscht", "topic": "Spiel- und Bolzplätze"}
+{"text": "Sand voller Katzenkot", "topic": "Spiel- und Bolzplätze"}
+{"text": "Kippen im Sandkasten", "topic": "Spiel- und Bolzplätze"}
+{"text": "playground swing broken", "topic": "Spiel- und Bolzplätze"}
+{"text": "Seilbahn am Spielplatz defekt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Tor am Bolzplatz umgekippt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spielhaus ist morsch", "topic": "Spiel- und Bolzplätze"}
+{"text": "Kein Sand mehr da", "topic": "Spiel- und Bolzplätze"}
+{"text": "Schrauben stehen am Klettergerüst raus", "topic": "Spiel- und Bolzplätze"}
+{"text": "Kletternetz gerissen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spielplatzzaun hat Loch", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spritzen auf dem Spielplatz", "topic": "Spiel- und Bolzplätze"}
+{"text": "Bolzplatz unter Wasser", "topic": "Spiel- und Bolzplätze"}
+{"text": "Kinderschaukel ohne Sitz", "topic": "Spiel- und Bolzplätze"}
+{"text": "rutsche voll mit scherben", "topic": "Spiel- und Bolzplätze"}
+{"text": "Federpferdchen abgebrochen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Torpfosten verbogen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spielplatz völlig vermüllt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Hüpfmatte auf Spielplatz gerissen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Schaukelkette gerissen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Da Spuiplatz is a Saustall", "topic": "Spiel- und Bolzplätze"}
+{"text": "Skaterrampe kaputt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Fußballplatz ist reiner Acker", "topic": "Spiel- und Bolzplätze"}
+{"text": "Wasserpumpe am Spielplatz defekt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Ballfangzaun zerrissen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Balancierbalken durchgefault", "topic": "Spiel- und Bolzplätze"}
+{"text": "Die Schaukel auf unserem Spielplatz hängt nur noch an einer Kette.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Auf dem Spielplatz liegen überall Scherben und Kippen.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Wieso ist die Rutsche seit Monaten abgesperrt?", "topic": "Spiel- und Bolzplätze"}
+{"text": "Bei wem melde ich ein kaputtes Spielgerät?", "topic": "Spiel- und Bolzplätze"}
+{"text": "Wann bekommt der Bolzplatz endlich neue Netze?", "topic": "Spiel- und Bolzplätze"}
+{"text": "Ich beschwere mich über den verdreckten Sandkasten.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Schaut mal auf unseren Spielplatz, da ist fast alles kaputt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Mein Sohn hat sich an der Rutsche die Hose aufgerissen.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Das Holzschiff auf dem Spielplatz ist gesunken, sprich morsch.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Die Wippe wippt nicht mehr, sie liegt einfach nur da.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Meine Enkelin weint, weil ihre Lieblingsschaukel abgebaut wurde.", "topic": "Spiel- und Bolzplätze"}
+{"text": "auf dem bolzplatz sind mehr maulwurfshügel als grashalme", "topic": "Spiel- und Bolzplätze"}
+{"text": "Jugendliche trinken abends auf dem Spielplatz und lassen Flaschen liegen.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Beim Torschuss fliegt der Ball auf die Straße, Netz fehlt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Kinder können hier nicht spielen, der Sand ist voller Hundekot.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Vom Kletterturm sind drei Sprossen abgebrochen.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Auf em Spielplatz isch d'Schaukel hee.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Op däm Spillplatz es de Rötsch kapott.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Aufm Spielplatz is die Wippn hi, die Kinder sind drauriich.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Der Spielplatz am Stadtpark in Jena hat seit Wochen keine Schaukel.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Bei uns im Dorf gibt es nur noch einen kaputten Spielplatz.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Das Tor zum Spielplatz schließt nicht und mein Kind rennt raus.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Der Spielplatz sieht aus wie nach einem Piratenüberfall.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Im Sandkasten stehen Pfützen und es riecht komisch.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Am Basketballplatz hängt der Ring nur noch halb am Brett.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Der Gummiboden unter der Schaukel löst sich auf.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Broken glass all over the playground, my kid got hurt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Neben der Rutsche ragt ein rostiger Nagel aus dem Holz.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Meine Zwillinge streiten sich, denn nur eine Schaukel ist noch heil.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Der Rasen auf dem Bolzplatz ist komplett weggespielt, nur Schlamm.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Uffm Spielplatz kannste die Kleenen nich mehr alleene lassen, allet kaputt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Bruder am Bolzer fehlt einfach ein ganzes Tor", "topic": "Spiel- und Bolzplätze"}
+{"text": "Das Drehkarussell dreht sich nicht mehr und blockiert.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Mein Kind hat einen Holzsplitter vom Klettergerüst im Finger.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Könnte man den Sand auf dem Spielplatz mal austauschen?", "topic": "Spiel- und Bolzplätze"}
+{"text": "Der Spielplatz neben dem Container ist voller Müll.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Auf der Seilbahn ist der Sitz abgefallen.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Unser Fußballkäfig hat ein riesiges Loch im Zaun.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Die Holzbrücke am Spielgerüst knarzt und gibt nach.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Der Wackelhase ist umgekippt und schaut traurig in den Sand", "topic": "Spiel- und Bolzplätze"}
+{"text": "Seit dem Sturm liegt ein Tor auf dem Bolzplatz.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Irgendwer hat die Babyschaukel angezündet, alles geschmolzen.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Das Piratenschiff hat kein Steuerrad und kein Seil mehr.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Hier fehlt für die Kleinen ein ordentlicher Spielplatz.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Die Tischtennisplatte am Spielplatz hat kein Netz mehr.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Sehr geehrte Damen und Herren, auf dem Spielplatz ist die Kette der Nestschaukel stark verrostet, ich fürchte, dass sie bald reißt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Meine Tochter hat gestern im Sandkasten eine Spritze gefunden, seitdem gehen wir auf diesen Spielplatz nicht mehr.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Unsere Jungs spielen jeden Tag Fußball auf dem Platz, aber der Boden ist so hart und löchrig, dass ständig jemand umknickt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Ein Spielplatz mit einem Sandkasten ohne Sand und einem Schaukelgerüst ohne Schaukel, das ist schon fast wieder lustig.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Auf dem Bolzplatz in Bottrop wurde der Zaun hinter dem Tor herausgerissen, jetzt landen alle Bälle beim Nachbarn im Garten.", "topic": "Spiel- und Bolzplätze"}
+{"text": "der große kletterturm ist seit den sommerferien mit flatterband zugebunden und keiner erklärt den kindern warum sie da nicht drauf dürfen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Am Klettergerüst fehlt oben ein Brett, letzte Woche ist ein kleiner Junge dort durchgerutscht und hat sich den Arm verstaucht.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Wir Eltern haben schon selbst Scherben aus dem Sandkasten gesiebt, aber am nächsten Wochenende liegen da wieder neue.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Hallo, ich bin zehn und unsere Rutsche ist kaputt. Könnt ihr sie bitte reparieren, damit wir wieder spielen können?", "topic": "Spiel- und Bolzplätze"}
+{"text": "Als ich klein war, war das der schönste Spielplatz der Stadt, heute sind die Geräte verrottet und der Sand stinkt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Schaukelsitz abgerissen", "topic": "Spiel- und Bolzplätze"}
+{"text": "Sandkasten stinkt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Tornetz zerfetzt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Kletterseil durchgeschnitten", "topic": "Spiel- und Bolzplätze"}
+{"text": "Spielplatz ohne Schaukeln", "topic": "Spiel- und Bolzplätze"}
+{"text": "Bolzplatztor verrostet", "topic": "Spiel- und Bolzplätze"}
+{"text": "Sand auf Spielplatz verdreckt", "topic": "Spiel- und Bolzplätze"}
+{"text": "Die Rutsche endet in einem Matschloch.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Auf unserem Bolzplatz spielt nur noch das Unkraut.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Das Wipptier hat seinen Kopf verloren, die Kinder sind entsetzt.", "topic": "Spiel- und Bolzplätze"}
+{"text": "Öffentliches Klo verstopft", "topic": "Sonstiges"}
+{"text": "Toilette am Bahnhof kaputt", "topic": "Sonstiges"}
+{"text": "Wasserspender in Innenstadt kaputt", "topic": "Sonstiges"}
+{"text": "Fahrradständer locker", "topic": "Sonstiges"}
+{"text": "Buswartehäuschen Scheibe kaputt", "topic": "Sonstiges"}
+{"text": "Brückengeländer wackelt", "topic": "Sonstiges"}
+{"text": "Infotafel zerbrochen", "topic": "Sonstiges"}
+{"text": "Stromkasten steht offen", "topic": "Sonstiges"}
+{"text": "Denkmal bröckelt", "topic": "Sonstiges"}
+{"text": "WC dauernd abgeschlossen", "topic": "Sonstiges"}
+{"text": "public toilet disgusting", "topic": "Sonstiges"}
+{"text": "Parkscheinautomat frisst Geld", "topic": "Sonstiges"}
+{"text": "Rathausuhr geht falsch", "topic": "Sonstiges"}
+{"text": "Statue ohne Kopf", "topic": "Sonstiges"}
+{"text": "Dach der Haltestelle undicht", "topic": "Sonstiges"}
+{"text": "wartehäuschen ohne scheibe", "topic": "Sonstiges"}
+{"text": "Bücherschrank kaputt", "topic": "Sonstiges"}
+{"text": "Geländer durchgerostet", "topic": "Sonstiges"}
+{"text": "Verteilerkasten umgefahren", "topic": "Sonstiges"}
+{"text": "Stadtplan im Schaukasten verblichen", "topic": "Sonstiges"}
+{"text": "Klo stinkt bestialisch", "topic": "Sonstiges"}
+{"text": "Sitz an Haltestelle abgebrochen", "topic": "Sonstiges"}
+{"text": "Brunnen voller Algen", "topic": "Sonstiges"}
+{"text": "Stadtmauer bröckelt", "topic": "Sonstiges"}
+{"text": "bike rack broken", "topic": "Sonstiges"}
+{"text": "Trinkwasserspender tropft dauernd", "topic": "Sonstiges"}
+{"text": "Zaun am Rathaus umgefallen", "topic": "Sonstiges"}
+{"text": "koa Wasser im Dorfbrunnen", "topic": "Sonstiges"}
+{"text": "Toilette ohne Papier", "topic": "Sonstiges"}
+{"text": "Bushäuschen zerstört", "topic": "Sonstiges"}
+{"text": "Schaukasten eingeschlagen", "topic": "Sonstiges"}
+{"text": "Das öffentliche Klo am Markt ist immer zu.", "topic": "Sonstiges"}
+{"text": "In der Bahnhofstoilette funktioniert die Spülung nicht.", "topic": "Sonstiges"}
+{"text": "Weshalb fließt aus dem Brunnen kein Wasser mehr?", "topic": "Sonstiges"}
+{"text": "An wen melde ich einen offenen Stromkasten?", "topic": "Sonstiges"}
+{"text": "Wann ist der Trinkbrunnen endlich wieder in Betrieb?", "topic": "Sonstiges"}
+{"text": "Ich beschwere mich über die ekelhafte Toilette am Park.", "topic": "Sonstiges"}
+{"text": "Schaut euch mal das Geländer an der Brücke an, total rostig.", "topic": "Sonstiges"}
+{"text": "Man müsste mal, aber das Klo ist zugesperrt.", "topic": "Sonstiges"}
+{"text": "Der Brunnen am Marktplatz ist trocken wie die Sahara.", "topic": "Sonstiges"}
+{"text": "Unserem Ritter auf dem Marktplatz hat jemand den Arm abgebrochen.", "topic": "Sonstiges"}
+{"text": "Bei Regen wird man im Bushäuschen nasser als draußen.", "topic": "Sonstiges"}
+{"text": "am stromkasten fehlt die tür und die kabel gucken raus", "topic": "Sonstiges"}
+{"text": "Der Fahrradständer vor dem Hallenbad ist aus dem Boden gerissen.", "topic": "Sonstiges"}
+{"text": "Im Wartehäuschen sind alle Scheiben eingeschlagen, es zieht furchtbar.", "topic": "Sonstiges"}
+{"text": "Mein Sohn hat sich am offenen Stromkasten fast einen Schlag geholt.", "topic": "Sonstiges"}
+{"text": "Auf der Infotafel im Hafen ist die Karte komplett zerkratzt.", "topic": "Sonstiges"}
+{"text": "Dr Bronna laufd nemme, do kommt koi Tropfa Wassr.", "topic": "Sonstiges"}
+{"text": "Dat Klo am Maat es ald widder zo.", "topic": "Sonstiges"}
+{"text": "Des Gländer an der Brüggn wackelt wie a Lämmerschwanz.", "topic": "Sonstiges"}
+{"text": "Die Toilette am Hafen in Emden ist seit Ostern geschlossen.", "topic": "Sonstiges"}
+{"text": "Das Brückengeländer hat eine Lücke, da könnte ein Kind durchfallen.", "topic": "Sonstiges"}
+{"text": "Unser Dorfbrunnen spuckt nur noch braunes Wasser.", "topic": "Sonstiges"}
+{"text": "Der Automat fürs Parken nimmt weder Karte noch Münzen.", "topic": "Sonstiges"}
+{"text": "Es gibt viel zu wenig Fahrradständer vor der Schwimmhalle.", "topic": "Sonstiges"}
+{"text": "Die Bank im Wartehäuschen ist rausgerissen, Oma muss stehen.", "topic": "Sonstiges"}
+{"text": "Neben dem Spielplatz ist die Toilette komplett verstopft.", "topic": "Sonstiges"}
+{"text": "An der Bücherzelle klemmt die Tür, keiner kommt an die Bücher.", "topic": "Sonstiges"}
+{"text": "Aus dem Hydranten läuft seit gestern pausenlos Wasser.", "topic": "Sonstiges"}
+{"text": "Ick muss dringend, aba ditt Klo is ma wieda kaputt.", "topic": "Sonstiges"}
+{"text": "Die Bronzefigur am Rathausplatz wurde vom Sockel gerissen", "topic": "Sonstiges"}
+{"text": "Leute die öffentliche Toilette ist einfach nur eklig", "topic": "Sonstiges"}
+{"text": "Am Kriegerdenkmal fallen die Buchstaben ab.", "topic": "Sonstiges"}
+{"text": "Unter der Brücke hängt ein Stück vom Geländer lose herunter.", "topic": "Sonstiges"}
+{"text": "Die Handtrockner auf dem Stadtklo gehen seit Jahren nicht.", "topic": "Sonstiges"}
+{"text": "Am Brunnen spritzt das Wasser überallhin, nur nicht ins Becken.", "topic": "Sonstiges"}
+{"text": "Fahrradboxen am Bahnhof lassen sich nicht mehr abschließen.", "topic": "Sonstiges"}
+{"text": "Unser Maibaumständer am Dorfplatz ist komplett durchgerostet", "topic": "Sonstiges"}
+{"text": "Der graue Kasten von der Telefonleitung liegt umgekippt am Weg.", "topic": "Sonstiges"}
+{"text": "Hier regnet es durchs Dach der Bushaltestelle.", "topic": "Sonstiges"}
+{"text": "Am Aussichtsturm ist das Fernrohr abgebrochen.", "topic": "Sonstiges"}
+{"text": "Vom Schutzgeländer am Bach fehlt ein ganzes Stück.", "topic": "Sonstiges"}
+{"text": "Sehr geehrte Damen und Herren, die öffentliche Toilette am Busbahnhof ist seit über einem Monat gesperrt, und es gibt weit und breit keine andere.", "topic": "Sonstiges"}
+{"text": "Bei der Hitze wollte ich am Trinkbrunnen meine Flasche auffüllen, aber es kam nur ein trauriges Röcheln und kein Wasser.", "topic": "Sonstiges"}
+{"text": "Ich habe mein Fahrrad an den Bügel vor dem Rathaus gehängt, und danach hatte ich den Bügel in der Hand.", "topic": "Sonstiges"}
+{"text": "An der Haltestelle vor dem Krankenhaus gibt es kein Dach mehr, die Patienten stehen dort bei jedem Wetter im Regen.", "topic": "Sonstiges"}
+{"text": "das geländer am fluss ist an einer stelle durchgebrochen und wenn sich da jemand anlehnt liegt er im wasser", "topic": "Sonstiges"}
+{"text": "Die Kinder werfen Kieselsteine in den Stromverteiler, weil die Klappe seit Tagen offen steht, das ist doch lebensgefährlich!", "topic": "Sonstiges"}
+{"text": "In Quedlinburg am Marktplatz ist die Tafel mit der Stadtgeschichte abgebrochen, die Touristen stehen ratlos vor zwei leeren Pfosten.", "topic": "Sonstiges"}
+{"text": "Unser alter Brunnen hat inzwischen einen eigenen Teich drumherum, weil das Becken einen Riss hat und ausläuft.", "topic": "Sonstiges"}
+{"text": "Der Mann aus Stein vor dem Museum hat seine Nase verloren, könnte man die vielleicht wieder ankleben?", "topic": "Sonstiges"}
+{"text": "Auf der Behindertentoilette in der Innenstadt lässt sich die Tür nicht abschließen, das ist für alle Beteiligten sehr unangenehm.", "topic": "Sonstiges"}
+{"text": "Der Fahrradständer an der Stadtbücherei ist so verbogen, dass höchstens noch ein Einrad hineinpasst.", "topic": "Sonstiges"}
+{"text": "Stadtklo überschwemmt", "topic": "Sonstiges"}
+{"text": "Notrufsäule außer Betrieb", "topic": "Sonstiges"}
+{"text": "Sockel vom Denkmal gerissen", "topic": "Sonstiges"}
+{"text": "Automat am Parkplatz defekt", "topic": "Sonstiges"}
+{"text": "Pissoir am Park defekt", "topic": "Sonstiges"}
+{"text": "Fahrradbügel abgebrochen", "topic": "Sonstiges"}
+{"text": "Springbrunnen abgestellt", "topic": "Sonstiges"}
+{"text": "Glasdach vom Wartehäuschen gesprungen", "topic": "Sonstiges"}
+{"text": "Wasserspiel am Platz kaputt", "topic": "Sonstiges"}
+{"text": "Wo soll man hier aufs Klo, wenn das WC gesperrt ist?", "topic": "Sonstiges"}
+{"text": "Das Reiterdenkmal hat einen großen Riss im Sockel.", "topic": "Sonstiges"}
+{"text": "Der Fahrradständer hat sich gelöst und liegt auf der Seite.", "topic": "Sonstiges"}
+{"text": "Unsere Bushaltestelle hat seit dem Sturm kein Dach mehr.", "topic": "Sonstiges"}
+{"text": "The drinking fountain in the square has no water.", "topic": "Sonstiges"}
+{"text": "Am Geländer über dem Bach fehlen zwei Stangen.", "topic": "Sonstiges"}
+{"text": "An der öffentlichen Toilette ist das Waschbecken von der Wand gerissen.", "topic": "Sonstiges"}

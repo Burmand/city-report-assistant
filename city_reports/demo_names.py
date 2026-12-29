@@ -54,7 +54,7 @@ NORMAL_WORDS = {
     "S", "Im Park", "Auf der Höhe", "Am Rande", "Die Drei", "Die Zwei", "Weiler", "Im Teich", "Am Marktplatz",
     "Am Kindergarten", "Am Bahnhof", "Rathaus", "Universität", "Feuerwache", "Wildpark", "Freie Erde", "Schule", "Kirche",
     "Friedhof", "Krankenhaus", "Sportplatz", "Im Garten", "Am Wald", "Stadtautobahn", "Wolke", "Hundeschule",
-    "Friedenswald", "Wasserwerk", 
+    "Friedenswald", "Wasserwerk", "Schulbus", "Marktbrunnen", "Wasserspeier", "Buch", "Haar", "Motten", "Rain", "Train", "Wehr",
     "Großer Baum", "Großes Fass", "Alter Teich", "Großer Teich", "Grüner Teich", "Großer Stern", "Kleiner Stern", "Brunnen II",
     "Brunnen mit Fontäne", "Am Turm", "Am Schein", "Unteres Tor", "Oberes Tor", "Blaue Terrasse", "Bezirk Mitte",
     "Ludwig van Beethoven", "Deutsche Eiche", "Farngarten", "Säufer", "Weißer", "Feld", "Süd", "Hunde-Freilauffläche",

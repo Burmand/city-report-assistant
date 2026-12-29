@@ -1,5 +1,5 @@
 // The TF-IDF category model, calculated in the browser
-// It does the same steps as scikit-learn in city_reports/tfidf.py
+// It does the same steps as scikit-learn in city_reports/demo_model.py
 
 // Below this score the first category was right in only about half of the tuning reports
 const SURE_FROM = 0.5;
@@ -113,5 +113,5 @@ export function classify(model, message, spell = (word) => word) {
 
   // "Hier liegt" has no word that speaks for a topic
   const sure = isSure(results) && (results[0].category === NO_TOPIC || importantWords.length > 0);
-  return { results: results.map(({ category, score, points }) => ({ category, score, points })), sure, importantWords, knownPieces: counts.size };
+  return { results: results.map(({ category, score, points }) => ({ category, score, points })), sure, importantWords };
 }

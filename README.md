@@ -24,7 +24,7 @@ I started with a small language model and compared it with simpler methods on 20
 |---|---|---|---|---|
 | Language model (qwen2.5:3b) | 0.58 | 0.57 | **35 of 46** | 48 |
 | First classifier and danger rules | 0.73 | 0.72 | 20 of 46 | **9** |
-| Current version | **0.75** | **0.75** | 34 of 46 | 14 |
+| Current version | **0.74** | **0.74** | 34 of 46 | 14 |
 
 The current version uses TF-IDF with logistic regression for the topic, rules for the place, and rules plus a second small model for the danger. The topic model learned from 64,550 older reports, and the language model only got instructions and six examples. On 17,260 newer reports, it reaches an accuracy of 0.84 and a macro F1 of 0.78.
 

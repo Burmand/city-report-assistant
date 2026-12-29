@@ -1,0 +1,503 @@
+{
+  "patterns": {
+    "is": {
+      "{the} {way} ist {x}": 9,
+      "{way} {x}": 4,
+      "{the} {way} {near} ist {x}": 4,
+      "{near} ist {the} {way} {x}": 2,
+      "warum ist {the} {way} {x}?": 1,
+      "wieso ist {the} {way} so {x}?": 1,
+      "ich finde, {the} {way} ist {x}": 1,
+      "mich nervt, dass {the} {way} {x} ist": 1,
+      "mir fällt auf, dass {the} {way} {x} ist": 1,
+      "schlimm, wie {x} {the} {way} ist": 1,
+      "schaut mal, wie {x} {the} {way} ist": 1
+    },
+    "there": {
+      "{on} {way} {x}": 15,
+      "{near} {x}": 3,
+      "hier {x}": 2
+    },
+    "do": {
+      "bitte {a} {way} {x}": 2,
+      "bitte {way} {x}": 2,
+      "{way} {x}": 2,
+      "{a} {way} bitte mal {x}": 1,
+      "kann mal jemand {a} {way} {x}?": 1,
+      "man müsste {a} {way} mal {x}": 1,
+      "können Sie {a} {way} {x}?": 1,
+      "könnt ihr {a} {way} {x}?": 1,
+      "die Stadt soll {a} {way} {x}": 1
+    },
+    "short": {
+      "{x}": 6,
+      "{x} {on} {way}": 4
+    },
+    "whole": {
+      "{x}": 1
+    },
+    "own_things": {
+      "{x} ist kaputt": 4,
+      "{x} ist dreckig": 1,
+      "{x} geht nicht": 2,
+      "{x} ist defekt": 1,
+      "{x} wurde geklaut": 1,
+      "{x} muss repariert werden": 1
+    },
+    "broken_things": {
+      "{x} kaputt": 4,
+      "{x} defekt": 2,
+      "{x} geht nicht": 2
+    }
+  },
+  "frames": {
+    "{}": 8,
+    "{}.": 2,
+    "{}!": 1,
+    "{} {near}": 2,
+    "{near} {}": 1,
+    "{}, {near}": 1,
+    "Hallo, {}": 1,
+    "Hallo, {} Danke!": 1,
+    "Guten Tag, {}.": 1,
+    "Leider: {}": 1,
+    "Achtung, {}": 1,
+    "Bei uns: {}": 1,
+    "{} seit Wochen": 1,
+    "{} seit gestern": 1,
+    "schon wieder: {}": 1,
+    "Ich möchte melden: {}": 1,
+    "Ich möchte etwas melden. {}": 1,
+    "Mir ist aufgefallen: {}": 1,
+    "Mich nervt: {}": 1,
+    "Ich wohne hier und {}": 1,
+    "Können Sie helfen? {}": 1,
+    "Wer ist zuständig? {}": 1,
+    "{}, bitte kümmern Sie sich": 1,
+    "{} Wann passiert da was?": 1,
+    "Meine Kinder gehen hier lang. {}": 1,
+    "Mein Problem: {}": 1,
+    "Ich möchte mich beschweren: {}": 1,
+    "Jeden Tag das Gleiche: {}": 1,
+    "Schaut euch das mal an: {}": 1,
+    "{} Vielen Dank": 1,
+    "{} und niemand kümmert sich": 1,
+    "{} und keiner macht was": 1,
+    "{} Wann wird das gemacht?": 1,
+    "{} Wann wird das endlich gemacht?": 1,
+    "Hallo, {} Danke und viele Grüße": 1,
+    "{} Bitte kümmern Sie sich darum.": 1,
+    "{}, seit ich hier wohne": 1,
+    "{}, meine Kinder haben Angst": 1,
+    "{} So geht das nicht weiter.": 1,
+    "{} Das ist doch nicht normal.": 1,
+    "Schaut euch das mal an: {}": 1,
+    "{} Bitte beheben.": 1
+  },
+  "near": [
+    "vor meinem Haus", "vor unserem Haus", "vor der Haustür", "bei uns", "bei mir um die Ecke", "vor der Schule",
+    "in meiner Straße", "neben dem Supermarkt", "am Bahnhof", "hinter der Kirche", "vor dem Rathaus", "in Bayreuth",
+    "in der Innenstadt", "gegenüber der Universität", "vor meinem Büro", "vor unserer Firma", "neben dem Spielplatz",
+    "am Park", "in unserem Viertel", "an der Bushaltestelle"
+  ],
+  "ways": [
+    "f Straße auf", "m Gehweg auf", "m Bürgersteig auf", "m Radweg auf", "m Fahrradweg auf", "m Weg auf", "m Fußweg auf",
+    "f Fahrbahn auf", "f Einfahrt in", "m Parkplatz auf", "f Kreuzung an", "f Brücke auf", "f Treppe auf", "m Platz auf",
+    "m Marktplatz auf", "f Unterführung in", "f Fußgängerzone in", "f Hauptstraße auf", "f Gasse in", "f Kurve in",
+    "f Autobahn auf", "f Landstraße auf", "m Kreisverkehr in", "m Schulweg auf", "m Straßenrand an"
+  ],
+  "areas": [
+    "m Park in", "f Wiese auf", "m Wald in", "n Ufer an", "f Grünanlage in", "m Bahnhof an", "m Eingang an",
+    "f Innenstadt in", "f Stadt in", "f Altstadt in", "f Siedlung in", "m Hof in", "f Gegend in", "n Viertel in",
+    "m Tunnel in", "f Schule an", "f Nachbarschaft in", "f Bushaltestelle an", "f Haltestelle an"
+  ],
+  "topics": {
+    "Wilder Müll": {
+      "count": 1300,
+      "is": [
+        "dreckig", "total dreckig", "sehr dreckig", "so dreckig", "ziemlich dreckig", "schmutzig", "sehr schmutzig",
+        "verschmutzt", "stark verschmutzt", "verdreckt", "völlig verdreckt", "vermüllt", "total vermüllt",
+        "komplett vermüllt", "zugemüllt", "voller Müll", "voll Müll", "voller Dreck", "voller Abfall", "voller Scherben",
+        "voller Kippen", "eklig", "versifft", "unsauber", "nicht sauber", "ein Saustall", "eine Müllhalde",
+        "völlig vermüllt", "ganz vermüllt", "wieder vermüllt", "sehr vermüllt", "extrem dreckig", "nur noch dreckig",
+        "richtig dreckig", "immer dreckig", "extrem verschmutzt", "total verschmutzt", "total versifft", "ekelhaft",
+        "nicht gereinigt", "nie gereinigt", "seit Wochen nicht gereinigt", "ungepflegt und voller Müll", "siffig",
+        "zugemüllt und dreckig"
+      ],
+      "there": [
+        "ist es dreckig", "ist alles dreckig", "ist alles vermüllt", "ist es schmutzig", "sieht es dreckig aus",
+        "liegt Müll", "liegt überall Müll", "liegt Dreck", "liegt so viel Dreck", "liegt Abfall", "liegt Sperrmüll",
+        "liegen Müllsäcke", "liegen Scherben", "liegt Glas", "liegen Kippen", "liegt eine Matratze",
+        "steht ein altes Sofa", "steht ein Kühlschrank", "liegt Bauschutt", "liegen alte Reifen", "liegt Hundekot",
+        "liegen Essensreste", "stinkt es", "stinkt es nach Müll", "riecht es nach Urin", "muss sauber gemacht werden",
+        "wird nie sauber gemacht", "wird nicht gekehrt", "ist alles versifft", "ist alles verschmutzt",
+        "ist es total vermüllt", "ist es vermüllt", "liegt eine Tüte mit Müll", "liegt Taubenkot", "liegt Erbrochenes",
+        "liegt eine tote Ratte", "liegt eine tote Katze", "liegt ein totes Tier", "sind die Mülltonnen umgefallen",
+        "liegen Spritzen", "ist der Mülleimer voll", "quillt der Mülleimer über", "muss gereinigt werden",
+        "wird nie gereinigt", "wird nie geputzt", "liegt eine kaputte Flasche", "liegt überall Glas",
+        "ist so viel Dreck", "müsste mal aufgeräumt werden", "muss aufgeräumt werden", "räumt keiner auf",
+        "macht keiner sauber", "wird nicht sauber gehalten", "werfen Leute ihren Müll hin", "schmeißen alle ihren Müll hin"
+      ],
+      "do": [
+        "reinigen", "säubern", "sauber machen", "fegen", "kehren", "putzen", "vom Müll befreien"
+      ],
+      "short": [
+        "Müll", "Dreck", "Schmutz", "Abfall", "Sperrmüll", "Unrat", "wilder Müll", "Müllhaufen", "Matratze",
+        "altes Sofa", "Bauschutt", "Scherben", "Glasscherben", "Kippen", "Hundekacke", "Pizzakartons", "alte Reifen",
+        "so viel Müll", "alles dreckig", "alles voller Müll", "überall Dreck", "überall Müll", "alles vermüllt",
+        "Müll liegt rum", "keiner räumt den Müll weg", "Straßenreinigung kommt nicht", "hier wurde lange nicht gekehrt",
+        "vermüllt", "dreckig", "schmutzig", "versifft", "Sauerei", "so eine Sauerei", "Schweinerei",
+        "so eine Schweinerei", "was für ein Saustall", "Hundescheiße", "Hundekot", "Hundehaufen", "Taubenkot",
+        "Erbrochenes", "Kotze", "tote Ratte", "tote Taube", "Glas", "Glassplitter", "zerbrochene Flasche",
+        "Mülleimer voll", "Mülleimer quillt über", "Mülltonne umgefallen", "Mülltonnen umgekippt", "Verpackungen",
+        "Plastikmüll", "Spritzen gefunden", "Reinigung nötig", "Reinigung bitte", "alles vollgepinkelt",
+        "alles total vermüllt", "überall vermüllt", "der ganze Ort ist vermüllt", "die ganze Stadt ist vermüllt", "alles hier ist vermüllt",
+        "es ist alles vermüllt"
+      ],
+      "whole": [
+        "trash everywhere", "garbage", "dirty street", "dirty sidewalk", "trash on the street", "the street is dirty",
+        "litter in the park", "illegal dumping"
+      ]
+    },
+    "Defekte Oberfläche": {
+      "count": 1000,
+      "only_on_ways": true,
+      "is": [
+        "kaputt", "total kaputt", "ganz kaputt", "beschädigt", "stark beschädigt", "uneben", "sehr uneben", "holprig",
+        "löchrig", "voller Löcher", "voller Schlaglöcher", "voller Risse", "aufgerissen", "aufgeplatzt", "abgesackt",
+        "marode", "ein Flickenteppich", "in schlechtem Zustand", "eine Buckelpiste", "eine Stolperfalle",
+        "nicht mehr befahrbar", "im Eimer", "im Arsch", "am Arsch", "hinüber", "völlig hinüber", "Schrott",
+        "wie ein Schweizer Käse", "eine Kraterlandschaft", "eine Mondlandschaft", "eine einzige Rüttelpiste",
+        "komplett zerstört", "sehr schlecht", "in katastrophalem Zustand", "richtig kaputt", "schon lange kaputt",
+        "wieder kaputt", "völlig kaputt", "einfach nur kaputt", "voller Krater", "total holprig", "brüchig"
+      ],
+      "there": [
+        "ist ein Loch", "ist ein tiefes Loch", "ist ein Schlagloch", "sind Schlaglöcher", "sind viele Löcher",
+        "ist ein Riss", "ist eine Kante", "ist eine Platte locker", "wackelt eine Platte", "fehlt ein Stein",
+        "fehlt Pflaster", "steht eine Platte hoch", "ist der Asphalt kaputt", "ist das Pflaster locker",
+        "ist der Boden abgesackt", "klappert der Kanaldeckel", "fehlt der Gullydeckel",
+        "drücken Wurzeln den Asphalt hoch", "stolpert man über Platten", "ist ein Krater", "ist ein riesiger Krater",
+        "ist alles kaputt", "macht man sich das Rad kaputt", "bröckelt der Asphalt", "muss repariert werden",
+        "muss dringend repariert werden", "muss neu gemacht werden"
+      ],
+      "do": [
+        "reparieren", "ausbessern", "neu machen", "asphaltieren", "sanieren", "flicken"
+      ],
+      "short": [
+        "Loch", "Schlagloch", "riesiges Schlagloch", "tiefes Loch", "Löcher", "Stolperfalle", "lose Gehwegplatte",
+        "Gehwegplatten locker", "Pflaster kaputt", "Asphalt aufgeplatzt", "Kanaldeckel klappert", "Gullydeckel fehlt",
+        "Bordstein abgebrochen", "Schlaglöcher überall", "Straßenschäden", "kaputte Straße", "schlechter Belag",
+        "bin über eine Platte gestolpert", "Krater", "Mondlandschaft", "Kraterlandschaft", "Buckelpiste", "Rüttelpiste",
+        "Achsbruch", "Schweizer Käse", "Straße kaputt", "Gehweg kaputt", "kaputter Gehweg", "kaputter Weg",
+        "kaputter Radweg", "Radweg kaputt"
+      ],
+      "whole": [
+        "broken sidewalk", "the road is damaged", "damaged road", "pothole", "hole in the road", "broken pavement"
+      ]
+    },
+    "Straßenbeleuchtung": {
+      "count": 550,
+      "is": [
+        "dunkel", "zu dunkel", "sehr dunkel", "total dunkel", "stockdunkel", "nachts dunkel", "nicht beleuchtet",
+        "unbeleuchtet", "schlecht beleuchtet", "kaum beleuchtet", "stockfinster"
+      ],
+      "there": [
+        "ist es dunkel", "ist es zu dunkel", "ist es nachts stockdunkel", "ist kein Licht", "gibt es kein Licht",
+        "geht das Licht nicht", "geht die Laterne nicht", "geht die Lampe nicht", "ist die Laterne aus",
+        "ist die Laterne kaputt", "flackert die Lampe", "brennt keine Lampe", "sieht man nachts nichts",
+        "brennt das Licht den ganzen Tag", "fehlt Beleuchtung"
+      ],
+      "do": [
+        "besser beleuchten", "beleuchten"
+      ],
+      "short": [
+        "Laterne kaputt", "Laterne aus", "Laterne defekt", "Lampe kaputt", "Lampe geht nicht", "Licht kaputt",
+        "Licht geht nicht", "Licht flackert", "Straßenlaterne defekt", "Straßenlampe aus", "Beleuchtung ausgefallen",
+        "kein Licht", "alles dunkel", "zu dunkel", "Laterne flackert", "Laterne brennt am Tag", "drei Laternen aus",
+        "Laternenmast schief", "Straßenlicht kaputt", "Straßenlicht aus", "Licht aus"
+      ],
+      "whole": [
+        "broken street light", "streetlight not working", "street lamp is out", "too dark at night"
+      ]
+    },
+    "Ampel defekt": {
+      "count": 320,
+      "there": [
+        "geht die Ampel nicht", "ist die Ampel kaputt", "ist die Ampel aus", "ist die Ampel ausgefallen",
+        "blinkt die Ampel nur gelb", "bleibt die Ampel rot", "wird die Ampel nie grün",
+        "ist das grüne Licht der Ampel kaputt"
+      ],
+      "short": [
+        "Ampel kaputt", "Ampel defekt", "Ampel geht nicht", "Ampel aus", "Ampel ausgefallen",
+        "die Ampel funktioniert nicht", "Fußgängerampel kaputt", "Fußgängerampel geht nicht", "Ampel spinnt",
+        "Ampel blinkt gelb", "Ampel bleibt rot", "Ampelknopf kaputt", "Ampel verdreht", "Ampel tot", "Ampel im Eimer",
+        "Ampeldrücker kaputt"
+      ],
+      "whole": [
+        "broken traffic light", "traffic light not working"
+      ]
+    },
+    "Ampelschaltung": {
+      "count": 220,
+      "there": [
+        "ist die Ampel zu kurz grün", "ist die Ampel zu lange rot", "wartet man ewig an der Ampel",
+        "schaltet die Ampel zu schnell um", "ist die Grünphase zu kurz", "fehlt eine grüne Welle",
+        "schafft man es nicht bei Grün rüber"
+      ],
+      "short": [
+        "Ampel zu kurz grün", "Ampel zu lange rot", "ewig rot", "Grünphase zu kurz", "Rotphase zu lang",
+        "schlechte Ampelschaltung", "Ampel schaltet zu schnell", "keine grüne Welle", "Fußgängerampel zu kurz",
+        "man wartet ewig an der Ampel", "Ampel schlecht geschaltet", "rote Welle", "nur rote Ampeln",
+        "Ampelphase zu kurz"
+      ]
+    },
+    "Straßenmarkierung": {
+      "count": 300,
+      "only_on_ways": true,
+      "there": [
+        "sieht man die Linien nicht mehr", "fehlt die Markierung", "ist die Markierung weg",
+        "ist die Markierung verblasst", "fehlen die Striche", "ist der Zebrastreifen kaum zu sehen",
+        "ist die Farbe abgefahren", "müssen die Linien neu gemalt werden"
+      ],
+      "do": [
+        "neu markieren"
+      ],
+      "short": [
+        "Zebrastreifen verblasst", "Zebrastreifen kaum zu sehen", "Zebrastreifen weg", "Markierung fehlt",
+        "Markierung weg", "Linien nicht mehr sichtbar", "Fahrbahnmarkierung abgefahren", "Radwegmarkierung fehlt",
+        "Striche auf der Straße weg", "weiße Linien verblasst", "Parkplatzmarkierung fehlt",
+        "Pfeile auf der Straße nicht zu sehen"
+      ]
+    },
+    "Defekte Verkehrszeichen": {
+      "count": 320,
+      "there": [
+        "ist ein Schild umgefallen", "ist das Schild kaputt", "fehlt ein Schild", "steht ein Schild schief",
+        "liegt ein Verkehrsschild", "ist das Stoppschild weg", "ist das Straßenschild verdreht",
+        "kann man das Schild nicht lesen", "ist der Verkehrsspiegel kaputt"
+      ],
+      "short": [
+        "Schild kaputt", "Schild umgefallen", "Schild fehlt", "Schild verdreht", "Schild schief",
+        "Verkehrsschild umgeknickt", "Straßenschild weg", "Stoppschild umgefahren", "Schild nicht lesbar",
+        "Halteverbotsschild fehlt", "Verkehrszeichen verbogen", "Schild dreckig", "Schild zugewachsen",
+        "Verkehrsspiegel zerbrochen"
+      ],
+      "whole": [
+        "stop sign missing", "broken sign"
+      ]
+    },
+    "Straßenbaustellen": {
+      "count": 300,
+      "only_on_ways": true,
+      "is": [
+        "seit Monaten eine Baustelle", "wegen Bauarbeiten gesperrt", "seit Wochen aufgerissen und keiner arbeitet",
+        "eine ewige Baustelle"
+      ],
+      "there": [
+        "ist eine Baustelle", "ist seit Monaten Baustelle", "steht noch die Absperrung", "stehen noch Baken rum",
+        "ist die Baustelle schlecht abgesichert", "arbeitet niemand an der Baustelle", "wird ewig gebaut",
+        "stehen vergessene Baustellenschilder"
+      ],
+      "short": [
+        "Baustelle", "Dauerbaustelle", "Baustelle seit Monaten", "Baustelle nicht abgesichert",
+        "Baustelle ohne Arbeiter", "Baustelle blockiert Gehweg", "Absperrung vergessen", "Bauzaun umgefallen",
+        "Baustelle wird nicht fertig", "Umleitung schlecht ausgeschildert"
+      ]
+    },
+    "Graffiti": {
+      "count": 320,
+      "is": [
+        "beschmiert", "voller Graffiti", "mit Farbe besprüht", "vollgesprüht", "vollgeschmiert"
+      ],
+      "there": [
+        "ist alles beschmiert", "ist die Wand besprüht", "sind Graffitis", "hat jemand die Mauer beschmiert",
+        "sind Schmierereien", "kleben überall Sticker"
+      ],
+      "short": [
+        "Graffiti", "Graffiti an der Wand", "Graffiti am Haus", "Schmierereien", "Geschmiere an der Mauer",
+        "Hakenkreuz an der Wand", "Wand beschmiert", "Hauswand besprüht", "Mauer vollgeschmiert", "Stromkasten besprüht",
+        "Aufkleber überall", "Fassade beschmiert", "Schild voller Aufkleber", "Brücke besprüht", "Gekritzel an der Wand",
+        "hässliches Gekritzel"
+      ],
+      "whole": [
+        "graffiti on the wall"
+      ]
+    },
+    "Schrottfahrräder": {
+      "count": 280,
+      "there": [
+        "steht ein altes Fahrrad", "liegt ein kaputtes Fahrrad", "stehen alte Fahrräder", "rostet ein Fahrrad",
+        "liegt ein Fahrrad ohne Räder", "steht ein verlassenes Fahrrad", "stehen Schrotträder"
+      ],
+      "short": [
+        "altes Fahrrad", "kaputtes Fahrrad", "Fahrrad ohne Räder", "Schrottfahrrad", "Schrottrad", "Fahrradleiche",
+        "verrostetes Fahrrad", "Fahrräder ohne Sattel", "verlassenes Rad am Zaun", "Fahrradständer voller Schrott",
+        "Fahrrad steht seit Monaten da", "Fahrradfriedhof", "kaputtes Lastenrad", "zwei kaputte Räder"
+      ],
+      "whole": [
+        "abandoned bike", "old bike"
+      ]
+    },
+    "Schrott-Kfz": {
+      "count": 300,
+      "only_on_ways": true,
+      "there": [
+        "steht ein altes Auto", "steht ein kaputtes Auto", "steht ein Auto ohne Kennzeichen",
+        "steht seit Monaten ein Auto", "steht ein Autowrack", "rostet ein Auto", "steht ein abgemeldetes Auto",
+        "steht ein alter Anhänger"
+      ],
+      "short": [
+        "altes Auto", "Schrottauto", "Auto ohne Kennzeichen", "Auto ohne Nummernschild", "Autowrack",
+        "abgemeldetes Auto", "kaputtes Auto", "verrostetes Auto", "Auto mit platten Reifen", "alter Wohnwagen",
+        "abgemeldeter Roller", "Auto steht seit Monaten da", "Autofriedhof", "Schrotthaufen auf vier Rädern",
+        "ausgeschlachtetes Auto", "kaputter Opel", "alter VW ohne Kennzeichen", "Rostlaube"
+      ],
+      "whole": [
+        "abandoned car", "old car"
+      ]
+    },
+    "Gully verstopft": {
+      "count": 320,
+      "only_on_ways": true,
+      "is": [
+        "überschwemmt", "bei Regen überflutet", "bei Regen unter Wasser"
+      ],
+      "there": [
+        "ist der Gully verstopft", "ist der Gully voll", "läuft das Wasser nicht ab", "steht das Wasser",
+        "ist nach Regen alles überschwemmt", "ist eine riesige Pfütze", "stinkt der Gully", "ist der Abfluss dicht"
+      ],
+      "short": [
+        "Gully verstopft", "Gulli voll", "Gully läuft über", "Gully dicht", "Gully voller Laub", "Kanal verstopft",
+        "Abfluss am Straßenrand verstopft", "Wasser läuft nicht ab", "riesige Pfütze", "Regenwasser staut sich",
+        "Gully stinkt", "Straße überschwemmt", "See auf der Straße", "Gulli dicht"
+      ],
+      "whole": [
+        "blocked drain", "flooded street"
+      ]
+    },
+    "Altkleider- und Glascontainer": {
+      "count": 200,
+      "there": [
+        "ist der Glascontainer voll", "ist der Altkleidercontainer voll", "läuft der Glascontainer über",
+        "liegen Flaschen neben dem Glascontainer", "liegen Säcke neben dem Altkleidercontainer"
+      ],
+      "short": [
+        "Glascontainer voll", "Altglascontainer überfüllt", "Altkleidercontainer voll", "Kleidercontainer kaputt",
+        "Glascontainer nicht geleert", "Müll am Glascontainer", "Container für Altglas quillt über",
+        "Müll neben dem Altkleidercontainer"
+      ]
+    },
+    "Umlaufsperren": {
+      "count": 220,
+      "only_on_ways": true,
+      "there": [
+        "fehlt ein Poller", "ist der Poller umgefahren", "ist die Schranke kaputt", "ist das Drängelgitter zu eng",
+        "kommt man mit dem Lastenrad nicht durch das Gitter", "steht die Schranke offen"
+      ],
+      "short": [
+        "Poller fehlt", "Poller umgefahren", "Poller kaputt", "Schranke kaputt", "Schranke defekt",
+        "Drängelgitter zu eng", "Umlaufsperre verbogen", "Absperrpfosten umgeknickt", "Sperrgitter kaputt",
+        "mit Kinderwagen nicht durch das Gitter", "Pfosten locker"
+      ]
+    },
+    "Kölner Grün": {
+      "count": 420,
+      "is": [
+        "zugewachsen", "total zugewachsen", "überwuchert", "voller Unkraut", "von Büschen zugewachsen"
+      ],
+      "there": [
+        "liegt ein Baum", "ist ein Baum umgefallen", "hängt ein Ast runter", "wächst alles zu", "wuchert das Unkraut",
+        "ist die Hecke zu hoch", "ist das Gras zu hoch", "ist die Parkbank kaputt", "ist die Bank morsch",
+        "sind die Bäume vertrocknet", "muss der Rasen gemäht werden"
+      ],
+      "short": [
+        "Baum umgefallen", "umgestürzter Baum", "Ast abgebrochen", "Hecke zu hoch", "Hecke wächst auf den Weg",
+        "Unkraut überall", "Büsche schneiden", "Rasen nicht gemäht", "Parkbank kaputt", "Bank im Park morsch",
+        "Park ungepflegt", "Baum ist krank", "Blumenbeet vertrocknet", "Gebüsch zu groß", "Baum wächst ins Fenster",
+        "Bäume brauchen Wasser", "Bäume verdursten", "Baum droht umzufallen"
+      ],
+      "whole": [
+        "fallen tree"
+      ]
+    },
+    "Spiel- und Bolzplätze": {
+      "count": 300,
+      "short": [
+        "Schaukel kaputt", "Rutsche kaputt", "Klettergerüst defekt", "Spielplatz kaputt", "Spielplatz dreckig",
+        "Spielplatz verschmutzt", "Spielplatz gesperrt", "Scherben im Sandkasten", "Sandkasten dreckig", "Wippe defekt",
+        "Bolzplatz kaputt", "Tor am Bolzplatz kaputt", "Basketballkorb fehlt",
+        "auf dem Spielplatz ist die Schaukel kaputt", "auf dem Spielplatz liegen Scherben",
+        "auf dem Spielplatz ist alles kaputt", "auf dem Spielplatz fehlt eine Schaukel",
+        "der Spielplatz ist total dreckig", "Spielgerät wackelt", "unser Spielplatz ist kaputt",
+        "der Spielplatz ist ungepflegt", "Schaukel abgehängt", "Rutsche hat ein Loch"
+      ],
+      "whole": [
+        "broken swing"
+      ]
+    },
+    "Sonstiges": {
+      "count": 200,
+      "there": [
+        "ist der Parkautomat kaputt", "ist der Brunnen aus", "ist der Brunnen kaputt",
+        "ist die öffentliche Toilette kaputt", "ist die öffentliche Toilette dreckig"
+      ],
+      "short": [
+        "Parkscheinautomat defekt", "Parkautomat kaputt", "Parkautomat nimmt kein Geld", "Brunnen kaputt",
+        "Brunnen ohne Wasser", "Trinkbrunnen geht nicht", "öffentliche Toilette kaputt", "öffentliches WC geschlossen",
+        "Parkscheinautomat geht nicht"
+      ]
+    },
+    "Kein passendes Thema": {
+      "count": 1800,
+      "is": [
+        "zugeparkt", "ständig zugeparkt", "zu laut", "zu voll", "schön", "sehr schön", "hässlich", "zu eng", "vereist",
+        "glatt", "langweilig", "super", "sehr sauber", "in Ordnung", "weit weg", "neu", "cool", "für Radfahrer verboten"
+      ],
+      "there": [
+        "parken ständig Autos", "parken alle falsch", "ist es zu laut", "ist immer Stau", "rasen die Autos",
+        "war ein Unfall", "läuft laute Musik", "sind Tauben", "sind Ratten", "gibt es keine Parkplätze", "ist es glatt",
+        "liegt Schnee", "wurde mein Fahrrad gestohlen", "bellt ein Hund", "trinken Jugendliche", "fehlt ein Radweg",
+        "gibt es nichts zu tun", "ist alles in Ordnung", "ist es schön", "stehen E-Scooter im Weg", "fährt kein Bus",
+        "wohnt mein Chef"
+      ],
+      "short": [
+        "Lärm", "Falschparker", "laute Musik", "Stau", "zu viele Autos", "Raser", "kein Parkplatz", "Unfall",
+        "Straßenfest", "Stromausfall", "Wasserrohrbruch", "zu viel Verkehr", "Strafzettel bekommen",
+        "Geldbeutel gefunden", "Schildkröte gefunden", "Katze entlaufen", "Schlüssel verloren"
+      ],
+      "whole": [
+        "Bus kommt nicht", "Bahn verspätet", "Nachbar ist laut", "Handy geklaut", "Wohnung zu teuer", "Hallo", "Test",
+        "funktioniert das", "was kann das Programm", "wie geht das", "guten Morgen", "schönes Wetter", "alles gut",
+        "mein Chef nervt", "ich habe Hunger", "ich suche einen Job", "wer hat das gebaut", "mir ist langweilig",
+        "ich habe eine Frage", "ich brauche einen Termin", "mein Auto springt nicht an", "ich will umziehen",
+        "meine Wohnung ist zu klein", "Fahrrad gestohlen", "mein Fahrrad ist weg", "Auto abgeschleppt",
+        "mein Auto wurde abgeschleppt", "mein Reifen ist platt", "ich habe einen Platten", "Autopanne",
+        "Bank geschlossen", "die Bank hat zu", "Sparkasse geschlossen", "Supermarkt zu", "Laternenumzug", "keine Gefahr",
+        "alles sauber", "alles repariert", "der Müll ist weg", "der Müll wurde abgeholt", "die Straße ist sauber",
+        "die Straße wurde repariert", "das Loch ist weg", "die Ampel geht wieder", "die Ampel funktioniert",
+        "die Ampel funktioniert gut", "die Laterne brennt wieder", "die Laterne leuchtet schön", "der Gully ist frei",
+        "die Schaukel ist toll", "ein schöner Baum", "schöner Park", "Loch im Haushalt", "Loch in der Hose",
+        "Loch im Zahn", "Gebühren zu hoch", "Müllgebühren zu hoch", "Steuern zu hoch", "Trinkwasser schmeckt komisch",
+        "Schulklo dreckig", "Toilette in der Schule dreckig", "Mensa dreckig", "Kantine schlecht", "schlechtes Essen",
+        "schlechter Service", "unfreundliches Personal", "ist das eine Demo", "ist die Seite echt", "bist du eine KI",
+        "ist das ChatGPT", "does this work", "hello", "too much noise", "my car is broken", "nice weather",
+        "Man kann hier nichts machen", "ich bin müde", "mein Kollege nervt", "mein Freund ist blöd", "Gehweg zu schmal",
+        "LKW fahren durch unsere Straße", "Gelber Sack nicht abgeholt", "die Ampel funktioniert super",
+        "die Laterne geht wieder", "die Straße ist wieder sauber", "die Bank wurde überfallen", "Fassade bröckelt",
+        "schlechtes Wetter", "Deutschland ist schlimm", "kaputt", "geht nicht", "keine Ahnung", "alles schlecht"
+      ],
+      "own_things": [
+        "mein Auto", "mein Bad", "mein Bildschirm", "meine Brille", "mein Computer", "mein Drucker", "mein Fahrrad",
+        "mein Fernseher", "mein Handy", "meine Küche", "mein Leben", "mein Roller", "mein Rücken", "meine Uhr",
+        "meine Wohnung", "mein Zimmer", "mein Laptop", "meine Heizung", "mein Herz", "mein Knie", "mein Chef",
+        "meine Waschmaschine", "mein Kühlschrank", "mein Haus"
+      ],
+      "broken_things": [
+        "Haus", "Dach", "Haustür", "Fenster", "Heizung", "Drucker", "Kaffeemaschine", "Fernseher", "Bushäuschen",
+        "Haltestelle", "Anzeigetafel", "Packstation", "Ladesäule", "Aufzug", "Rolltreppe", "Geldautomat", "Bankautomat",
+        "Snackautomat", "Rolltor", "Garage", "Klingel", "Internet", "WLAN", "App", "Webseite", "Computer", "Denkmal",
+        "Telefonzelle"
+      ]
+    }
+  }
+}

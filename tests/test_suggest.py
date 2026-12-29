@@ -23,7 +23,7 @@ def test_clear_report_has_nothing_to_check():
     [
         ("Auf dem Radweg am Musterplatz ist ein tiefes Loch.", "possible danger"),
         ("Hier liegen seit Tagen Müllsäcke und ein altes Sofa.", "no place found"),
-        ("Im Musterweg 7 ist der Pfosten umgeknickt.", "category not sure"),
+        ("Im Musterweg 7 ist das Ding umgeknickt.", "category not sure"),
         ("Mein Nachbar in der Musterstraße 7 hört jede Nacht laute Musik.", "no fitting category found"),
     ],
 )

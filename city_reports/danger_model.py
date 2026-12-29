@@ -26,7 +26,7 @@ def main() -> None:
     harmless = [message for message in messages if message["topic"] in HARMLESS_TOPICS and message["text"] not in known]
     texts = remove_places([item["text"] for item in items + harmless])
     labels = [item["danger"] for item in items] + ["no"] * len(harmless)
-    model = train_model(texts, labels, [1.0] * len(items) + [HARMLESS_WEIGHT] * len(harmless), MIN_TEXTS)
+    model = train_model(texts, labels, [1.0] * len(items) + [HARMLESS_WEIGHT] * len(harmless), min_texts=MIN_TEXTS)
     save_small_model(model, DANGER_FILE)
     print(f"Learned from {len(items)} labelled texts, {labels.count('yes')} of them with danger, and {len(harmless)} harmless messages")
 

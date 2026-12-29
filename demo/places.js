@@ -20,6 +20,8 @@ const NO_NAME = new RegExp("^(" + [
   "(bahn|deich|erd|haupt|schutz|stadt|staub|strassen)*damm", "(erd|kra|larmschutz|schutz|stadt|uber|ur)*wall", "(autobahn|grun|sicherheits)*gurtel", "(allee)",
   "(barfuss|fuss|garten|lehr|natur|trampel|wald|waldlehr)*pfad",
   ".*(her|sper|ger|dichtungs|gummi|metall|schlussel|baumschutz|spur|er|kleber|ohr|finger|reifen|stahl|beton|baum)ring|ring|gering|e?hering|sparring|(b|sp)ring|boxring|dichtring|absperring",
+  // "Kletterspielplatz", "Kopfsteinpflasterstraße"
+  "(?!beispiel).*(spiel|rasen|skater|boule|container)platz", ".*(pflaster|asphalt|schotter|platten)(weg|strasse)", ".*sharing|monitoring|rettungsring",
   "durchweg|unterweg|weg|platz", "traurhalle",
 ].join("|") + ")$");
 // Before "Straße" or "Platz" these words are no name: "diese Straße", "kein Platz"
@@ -37,6 +39,12 @@ const SMALL = new Set((
   "wieder wir wird wo zebrastreifen zu zum zur zwei"
 ).split(" "));
 
+// "Dreckige Straße" is no name either. A list, because "Leipziger" and "Jülicher" end like "schmutziger" and "gefährlicher"
+const DESCRIBES = /^(?:dreckig|schmutzig|holprig|lochrig|staubig|matschig|rutschig|eklig|ruhig|einzig|wichtig|gefahrlich|hasslich|schrecklich|furchtbar|marod|uneben|sauber|unsauber|schon|voll|leer|eigen|glatt|nass|kurvig|steinig|laut|bekannt|schlimm)e[nr]?$/;
+
+// "Mülleimer Straße" is a bin in the street
+const THINGS = /(?:eimer|container|rader|gitter|poller|locher|lichter|schilder|sticker|aufkleber|koffer|keller|scooter|roller|laster|anhanger|wasser|wetter|hunger|arger|fehler|splitter|trummer|bretter|blatter|raser|sprayer|camper|fernseher|teller|pflaster|ungeziefer|polster|bagger|immer|leider|wieder|hier|unser|dieser|jeder|welcher|bitter|sicher|super)$/;
+
 // "am alten Markt", "auf der inneren Kanalstraße"
 const withoutEnding = (key) => key.replace(/^(innere|aussere|alte|neue|hohe|lange|grosse|kleine|breite|obere|untere)[nrs]/, "$1");
 
@@ -52,8 +60,12 @@ export const BUILDING = "(?:" + [
   "\\p{L}+(?:halle|gebäude|gebaeude|markt|center|zentrum)", "(?:alten|alters|senioren|pflege|tier|jugend|studenten)(?:heim|zentrum)", "(?:frei|hallen|schwimm)bad", "(?:finanz|arbeits|bürger|buerger|landrats|ordnungs)amt",
   "(?:spiel|sport|bolz|markt|dorf|camping|\\p{L}*ball)platz", "(?:park|kranken|gast|wirts|kauf|festspiel)haus",
   "uni|campus|mensa|audimax|bib|kita|post|sparkasse|volksbank|polizei|feuerwehr|bäcker(?:ei)?|baecker(?:ei)?|metzger(?:ei)?|friseur|kiosk|hotel|restaurant|café|cafe|kneipe|disco|club|kino|imbiss|dönerladen|stadion|zoo|schloss|burg|denkmal|hbf|zob|tunnel|fußgängerzone|fussgängerzone|stadtmitte|skatepark|stadtpark|park|flughafen|\\p{L}*weiher|see|teich|cafete|cafeteria|kantine|schulhof|mcdonalds|mcces|mäcces",
+  // Parts of a town: "Im Zentrum ist es dunkel"
+  "zentrum|city|(?:stadt|orts|dorf)(?:kern|mitte|rand)|orts(?:eingang|ausgang)|(?:industrie|gewerbe|wohn|neubau)gebiet",
   // "Schuleingang" and "Bahnhofsvorplatz" belong to the building
 ].join("|") + ")(?:s?(?:eingang|ausgang|parkplatz|vorplatz|gelände))?";
+// These are only places after "im", "am" or "auf dem". "Ich finde keinen Parkplatz" names none
+const OPEN_PLACE = "(?:\\p{L}*parkplatz|tiefgarage|\\p{L}*wald|fluss|bach|ufer|strand|markt|dorf|ort|\\p{L}*siedlung|nachbarschaft|stadtteil|stadtviertel|viertel|(?:innen|hinter)?hof|autobahn|kreisverkehr|bahnübergang|bahnsteig|brunnen|naturschutzgebiet|(?:bus|warte)häuschen)";
 // Short names of universities. "Müll an der LMU" needs no town
 const SHORT_NAME = "(?:TU|TH|FH|LMU|TUM|RWTH|FAU|KIT|BTU|HTW|HAW)";
 const SHOP = "rewe|aldi|lidl|edeka|penny|netto|norma|kaufland|rossmann|dm|obi|hornbach|bauhaus|ikea|mcdonalds|mcdonald's|burger king|starbucks|saturn|mediamarkt|media markt|karstadt|galeria|douglas|hit|globus|real|toom|hagebau|decathlon|h&m|c&a|deichmann|kfc|subway|aral|sparkasse|trinkgut|dennree|alnatura|denns|kik|tedi|action|woolworth|müller|dhl";
@@ -141,8 +153,10 @@ function findAll(text, { names, koeln, short }) {
       const isStreet = STREET_ENDING.test(part.at(-1).key);
       // Without a capital letter, a single word such as "flora" needs the right word before it: "in nippes", "am eigelstein"
       const wordsBefore = ["district", "town"].includes(kind) ? BEFORE_DISTRICT : kind === "other" ? [] : BEFORE_STOP;
+      // "In der Nähe von Rotmaincenter"
+      const isNear = before === "von" && words[i - 2]?.key === "nahe";
       // On a phone, many people write everything in small letters. Then small letters say nothing
-      const smallOk = allSmall && (kind === "district" || ["am", "im", "in", "beim"].includes(before));
+      const smallOk = allSmall && (kind === "district" || ["am", "im", "in", "beim"].includes(before) || isNear);
       // "Uni Bayreuth", "95444 Bayreuth", "Musterstraße 5, Bayreuth"
       const inFront = words[i - (before === "von" ? 2 : 1)]?.text ?? "";
       const belongsToPlace = kind === "town" && (TOWN_FOLLOWS.test(inFront) || places.length > 0 && SAME_PLACE.test(text.slice(places.at(-1).end, words[i].start)));
@@ -152,8 +166,8 @@ function findAll(text, { names, koeln, short }) {
       // "ein Loch im Feld" does not mean the street "Im Feld"
       if (/^(?:im feld|am damm)$/.test(keys.join(" ")) && !capital(part[0]) && !/^ \d/.test(text.slice(part[1].end))) continue;
       const isShort = words.length <= 6;
-      if (kind === "town" && !BEFORE_TOWN.includes(before) && !belongsToPlace && !(size === 1 && isShort)) continue;
-      if (kind === "other" && size === 1 && !BEFORE_PLACE.includes(before) && !isShort && last < words.length - 1) continue;
+      if (kind === "town" && !BEFORE_TOWN.includes(before) && !isNear && !belongsToPlace && !(size === 1 && isShort)) continue;
+      if (kind === "other" && size === 1 && !BEFORE_PLACE.includes(before) && !isNear && !isShort && last < words.length - 1) continue;
       found = { last, kind };
     }
     // 2. A word with a street ending: "Musterstraße", "muster str"
@@ -169,7 +183,12 @@ function findAll(text, { names, koeln, short }) {
         } else if (last === i + 1 && /^(strasse|weg|platz|allee|ring|gasse|ufer|damm|markt|gurtel|wall|brucke|park|hauptstrasse|landstrasse|kanalstrasse)$/.test(key)) {
           const first = words[i];
           // "Berliner Straße", "berliner str", "Klaus Straße"
-          if (!SMALL.has(first.key) && first.text.length > 2 && !NO_NAME.test(first.key) && /^\p{L}+$/u.test(first.text) &&
+          // Without a sign that it is a name, "Sperrmüll Straße" or "Verdreckter Weg" would lose the problem itself
+          const fromTown = /er$/.test(first.key) && ["", "e", "en"].some((end) => names.has(first.key.replace(/er$/, end)));
+          // "Verdreckter Straße" is wrong German, so "Wetzlarer Straße" must be a name, also with a spelling mistake
+          const feminine = /(?:strasse|allee|gasse)$/.test(key) && /er$/.test(first.key) && capital(first) && !THINGS.test(first.key);
+          const isName = fromTown || feminine || /^\.?\s?\d{1,3}(?!\d)|^\.?\s?(?:ecke|\/)/i.test(text.slice(words[last].end)) || /^(der|die|zur|ecke|zwischen)$/.test(words[i - 1]?.key ?? "");
+          if (isName && !SMALL.has(first.key) && !DESCRIBES.test(first.key) && first.text.length > 2 && !NO_NAME.test(first.key) && /^\p{L}+$/u.test(first.text) &&
               (/(er|isch|ische)$/.test(first.key) && (capital(first) || /strasse$/.test(key)) || capital(first) && capital(words[last]) && /^(strasse|allee)$/.test(key) && !/(te|ten|ter)$/.test(first.key) && !/^(ampel|laterne|mull|licht|schild|auto|loch|gully)/.test(first.key))) found = { last, kind: "street" };
         } else if (last > i + 1 && /-/.test(text.slice(words[i].end, words[last].start)) && /^(strasse|weg|platz|allee|ring|gasse|ufer|damm|markt|brucke|park)$/.test(key) &&
                    !/\s/.test(text.slice(words[i].start, words[last].end))) found = { last, kind: "street" };
@@ -218,8 +237,8 @@ const BUILDING_IN_FRONT = new RegExp(`(?:^|(?<=[\\s(,]))(?:${BUILDING}|${SHORT_N
 const BUILDING_BEHIND = new RegExp(`^,?\\s+(?:${NEAR}\\s+)?${BUILDING}(?![\\p{L}-])`, "iu");
 // 1. "vor der Mensa", "am Spielplatz neben der Kirche". 2. "Eingang der Mensa", "Weg zur Uni". 3. "zwischen Bahnhof und Rathaus"
 const WITHOUT_NAME = new RegExp(`(?<!\\p{L})(?:${NEAR}|\\p{L}*(?:weg|eingang|einfahrt|parkplatz|treppe|kreuzung|straße|strasse) (?:zur|zum|der|des|vom|von der)|zwischen(?= (?:de[rm] )?${BUILDING} und ))\\s+(?:(?:unser|mein|ein)(?:er|em)\\s+|de[rm]\\s+)?` +
-  `((?:${BUILDING}|(?:LMU|RWTH|FAU|TUM|KIT))(?:\\s+(?:${NEAR}|der|des|vom|und(?: de[rm])?)\\s+${BUILDING})*)(?![\\p{L}-])`, "iu");
-const ENGLISH = /(?<!\p{L})(?:in front of|at|near|behind|next to|in|on) the ((?:train |bus |gas )?(?:library|university|school|station|stop|supermarket|church|park|playground|bridge|cafeteria|kindergarten|hospital))(?!\p{L})/iu;
+  `((?:${BUILDING}|${OPEN_PLACE}|(?:LMU|RWTH|FAU|TUM|KIT))(?:\\s+(?:${NEAR}|der|des|vom|und(?: de[rm])?)\\s+${BUILDING})*)(?![\\p{L}-])`, "iu");
+const ENGLISH = /(?<!\p{L})(?:in front of|at|near|behind|next to|in|on) the ((?:train |bus |gas |city |town )?(?:cent(?:er|re)|parking lot|forest|library|university|school|station|stop|supermarket|church|park|playground|bridge|cafeteria|kindergarten|hospital))(?!\p{L})/iu;
 // "licht kaputt schule", "Tankstelle alles voll Müll", but not "Wo bleibt meine Post"
 const FIRST_OR_LAST = new RegExp(`^(?:${BUILDING}|köln|koeln)(?=[.!?\\s]*$|\\s)|(?<!(?:^|\\s)(?:der|die|das|den|dem|ein|eine|kein|keine|mein|meine|unser|unsere|zur|zum|von|vom|nach)\\s+)(?<=\\s)(?:${BUILDING}|köln|koeln)(?=[.!?\\s]*$)`, "iu");
 // "in Musterdorf" can be a town that is not in the list. After "in" without "der" or "dem", these words are no towns
@@ -232,6 +251,11 @@ const UNKNOWN_TOWN = /(?<!\p{L})[Ii]n ([A-ZÄÖÜ][a-zäöüß]{2,}(?:-[A-ZÄÖ�
 // In a long report, "in" stands before too many other words
 const SHORT_MESSAGE = 12;
 
+// "vor meinem Haus", "in unserer Straße", "bei uns im Hof": the visitor said where, but nobody can find it
+export const LITTLE_PLACE = "(?<!\\p{L})(?:(?:vor|hinter|neben|in|an|bei|gegenüber(?: von)?|auf) (?:mein|unser)(?:e[rm]|m) (?:haus|wohnhaus|haustür|tür|wohnung|stra(?:ß|ss)e|garten|garage|einfahrt|grundstück|hof|innenhof|firma|büro|laden|geschäft|arbeit|viertel|dorf|ort|stadt|siedlung|gegend|nachbarschaft|balkon|fenster|eingang)|" +
+  "(?:vor|an) der haustür|(?:vor|hinter|neben) dem haus(?: (?:nr\\.?|nummer) ?\\d+)?|vorm haus|(?:bei|neben) (?:uns|mir) (?:um die ecke|vor der (?:haus)?tür|vorm haus|im (?:hof|innenhof|garten|viertel|ort|dorf)|in der (?:straße|strasse|nähe|nachbarschaft|siedlung)))(?!\\p{L})";
+const LITTLE = new RegExp(LITTLE_PLACE, "iu");
+
 // The last chance if the message has no known name. The page and the app ask for more if the place has no name
 function findPlaceWithoutName(text) {
   const words = text.match(/\p{L}+/gu)?.length ?? 0;
@@ -241,8 +265,11 @@ function findPlaceWithoutName(text) {
     if (town) return { start: town.index + 3, end: town.index + town[0].length, hasName: !/^k(?:ö|oe)ln$/i.test(town[1]) };
   }
   const found = text.match(WITHOUT_NAME) ?? text.match(ENGLISH);
-  if (found) return { start: found.index + found[0].length - found[1].length, end: found.index + found[0].length, hasName: false };
-  const word = words <= SHORT_MESSAGE / 2 && text.match(FIRST_OR_LAST);
+  const little = text.match(LITTLE);
+  const end = found && found.index + found[0].length;
+  // "Bei uns im Ort" is one part, not only "Ort"
+  if (found && !(little && little.index < end && little.index + little[0].length >= end)) return { start: end - found[1].length, end, hasName: false };
+  const word = little ?? (words <= SHORT_MESSAGE / 2 && text.match(FIRST_OR_LAST));
   return word ? { start: word.index, end: word.index + word[0].length, hasName: false } : null;
 }
 
